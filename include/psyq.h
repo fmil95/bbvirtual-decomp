@@ -9,6 +9,7 @@
 #include "common.h"
 
 /* ---- LIBC2 ---- */
+s32 abs(s32 n); /* inlined by the compiler */
 void* bzero();
 void* memcpy();
 void* memset();
@@ -70,6 +71,23 @@ typedef struct {
 
 typedef struct {
     u32 tag;
+    u8 r0, g0, b0, code;
+    s16 x0, y0;
+    u8 u0, v0;
+    u16 clut;
+    s16 x1, y1;
+    u8 u1, v1;
+    u16 tpage;
+    s16 x2, y2;
+    u8 u2, v2;
+    u16 pad1;
+    s16 x3, y3;
+    u8 u3, v3;
+    u16 pad2;
+} POLY_FT4;
+
+typedef struct {
+    u32 tag;
     u32 code[1];
 } DR_TPAGE;
 
@@ -88,6 +106,12 @@ typedef struct {
     ((((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3FF) >> 6) | (((y) & 0x200) << 2))
 #define getClut(x, y) (((y) << 6) | (((x) >> 4) & 0x3F))
 #define setSprt8(p) setlen(p, 3), setcode(p, 0x74)
+#define setXY4(p, _x0, _y0, _x1, _y1, _x2, _y2, _x3, _y3)               \
+    (p)->x0 = _x0, (p)->y0 = _y0, (p)->x1 = _x1, (p)->y1 = _y1, \
+    (p)->x2 = _x2, (p)->y2 = _y2, (p)->x3 = _x3, (p)->y3 = _y3
+#define setUV4(p, _u0, _v0, _u1, _v1, _u2, _v2, _u3, _v3)               \
+    (p)->u0 = _u0, (p)->v0 = _v0, (p)->u1 = _u1, (p)->v1 = _v1, \
+    (p)->u2 = _u2, (p)->v2 = _v2, (p)->u3 = _u3, (p)->v3 = _v3
 #define setRGB0(p, _r0, _g0, _b0) (p)->r0 = _r0, (p)->g0 = _g0, (p)->b0 = _b0
 
 s32 ResetGraph(s32 mode);
@@ -99,6 +123,12 @@ DRAWENV* SetDefDrawEnv(DRAWENV* env, s32 x, s32 y, s32 w, s32 h);
 DISPENV* SetDefDispEnv(DISPENV* env, s32 x, s32 y, s32 w, s32 h);
 s32 ClearImage(RECT* rect, u8 r, u8 g, u8 b);
 s32 LoadImage(RECT* rect, u32* p);
+s32 MoveImage(RECT* rect, s32 x, s32 y);
+void SetPolyFT4(POLY_FT4* p);
+void SetSemiTrans(void* p, s32 abe);
+void SetShadeTex(void* p, s32 tge);
+u16 GetTPage(s32 tp, s32 abr, s32 x, s32 y);
+void AddPrim(void* ot, void* p);
 u32* ClearOTag(u32* ot, s32 n);
 void DrawOTag(u32* p);
 void FntLoad(s32 tx, s32 ty);

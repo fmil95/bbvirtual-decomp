@@ -51,17 +51,77 @@ extern u8 D_8008DB78[0x7800];  /* SNDnnnn.VH */
 extern u8 D_80095378[0xBB800]; /* SNDnnnn.VB, then SPRTnnnn.PST, or the movie buffers */
 extern VnmModule D_80150BF0;   /* GAMEnnnn.BIN */
 
+/* An object of the scene. */
+typedef struct {
+    u8 direction;
+    u8 turn;  /* direction it is turning to */
+    u8 delay;
+    s32 x, y;   /* 16.16 */
+    s32 dx, dy;
+    DVECTOR target; /* where it walks to */
+    s32 steps;  /* left to the target */
+    VnmObject* object;
+    u32 anim;   /* index in object->anims */
+    VnmAnim* animPtr;
+    u32 frame;
+    u32 timer;
+    s32 unk30[4];
+} Actor;
+
+/* A line between two floor rectangles the player can cross. */
+typedef struct {
+    s16 x, y;
+    s16 length;
+    u8 vertical;
+    DVECTOR middle;
+} Edge;
+
+/* A floor rectangle and its neighbours. */
+typedef struct Area {
+    VnmRect rect;
+    u8 visited;
+    u32 linkCount;
+    struct Area* links[16];
+    Edge* near[32]; /* lines to the links on this side */
+    Edge* far[32];  /* and on the other side */
+} Area;
+
 /* State of the adventure (saved to the memory card). */
 typedef struct {
     s32 unk0[9];
-    s32 state;     /* 24 */
-    u32 scene;     /* 28 */
-    s32 lastScene; /* 2C */
-    s32 nextScene; /* 30: scene to change to */
-    u8 unk34[0x50 - 0x34];
-    s32 item;      /* 50: selected item */
-    u8 unk54[0x4924 - 0x54];
-    s32 time;      /* 4924 */
+    u32 state;          /* 24 */
+    u32 scene;          /* 28 */
+    s32 lastScene;      /* 2C */
+    s32 nextScene;      /* 30: scene to change to */
+    u32 cursorSprite;   /* 34 */
+    DVECTOR cursor;     /* 38: position in the scene */
+    u32 verb;           /* 3C: 4 = use item */
+    u32 targetKind;     /* 40: what the cursor points at */
+    u32 target;         /* 44 */
+    DVECTOR menuPos;    /* 48: center of the verb menu */
+    s32 pointedItem;    /* 4C */
+    s32 item;           /* 50: selected item */
+    s32 item2;          /* 54 */
+    u32 background;     /* 58 */
+    DVECTOR scroll;     /* 5C */
+    DVECTOR scrollTarget; /* 60 */
+    s32 speech[4];      /* 64 */
+    u32 eventFrame;     /* 74 */
+    VnmEvent* event;    /* 78 */
+    VnmCommand* command; /* 7C */
+    u32 commandIndex;   /* 80 */
+    Actor* player;      /* 84 */
+    Actor* beavis;      /* 88 */
+    DVECTOR walkTarget; /* 8C: floor under the cursor */
+    u32 autoEventCount; /* 90: events that run without the player */
+    VnmEvent* autoEvents[8]; /* 94 */
+    u8 loops[8];        /* B4: loops that are playing */
+    Actor actors[256];  /* BC */
+    u8 items[50];       /* 40BC */
+    u8 shownItems[50];  /* 40EE */
+    u8 flags[2000];     /* 4120 */
+    u8 visited[52];     /* 48F0 */
+    s32 time;           /* 4924 */
 } GameState;
 
 extern GameState D_80088D20;
@@ -166,6 +226,6 @@ s32 func_8001D800(s32 sound);
 
 /* random.c */
 void func_8002BE34(u16 seed);
-u32 func_8002BE40(u32 range);
+u16 func_8002BE40(u16 range);
 
 #endif /* GAME_H */

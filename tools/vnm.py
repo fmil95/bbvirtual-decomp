@@ -209,6 +209,7 @@ class Module:
 YAML = """name: {name}
 sha1: {sha1}
 options:
+  generate_asm_macros_files: False  # the headers belong to main.yaml
   basename: {base}
   target_path: {path}
   elf_path: build/{base}/{base}.elf

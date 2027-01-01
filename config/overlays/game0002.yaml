@@ -1,6 +1,7 @@
 name: GAME0002.BIN
 sha1: e46d88de6a6463571746d266844d82430ce8c237
 options:
+  generate_asm_macros_files: False  # the headers belong to main.yaml
   basename: game0002
   target_path: ROOM/02/GAME0002.BIN
   elf_path: build/game0002/game0002.elf

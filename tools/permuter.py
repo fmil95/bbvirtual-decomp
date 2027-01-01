@@ -84,7 +84,7 @@ def main() -> None:
         'in=$1 out=$3\n'
         f"cd {shlex.quote(str(ROOT))}\n"
         'tools/gcc-2.7.2/cc1 -quiet -mcpu=3000 -mgas -msoft-float -fgnu-linker -G8 -O2 < "$in" 2> /dev/null \\\n'
-        f"  | {shlex.quote(PYTHON)} tools/maspsx/maspsx.py --aspsx-version=2.56 --expand-div --use-comm-section -G8 \\\n"
+        f"  | {shlex.quote(PYTHON)} tools/aspsx.py --aspsx-version=2.56 --expand-div --use-comm-section -G8 \\\n"
         f'  | mipsel-linux-gnu-as {" ".join(AS_FLAGS)} -o "$out"\n'
     )
     comp.chmod(0o755)

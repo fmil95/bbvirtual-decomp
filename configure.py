@@ -123,7 +123,7 @@ rule script
                 # INCLUDE_ASM pulls in .s files the C preprocessor never sees
                 asm = ROOT / "asm" / t.name / "nonmatchings" / Path(src).relative_to("src").with_suffix("")
                 deps = " ".join(str(p.relative_to(ROOT)) for p in sorted(asm.glob("*.s")))
-                w(f"build {obj}: cc {src} | tools/cc.sh {deps}\n  g = {t.g}\n")
+                w(f"build {obj}: cc {src} | tools/cc.sh tools/aspsx.py {deps}\n  g = {t.g}\n")
             else:
                 w(f"build {obj}: as {src} | include/macro.inc include/labels.inc\n")
         ld = f"linker/{t.name}.ld"

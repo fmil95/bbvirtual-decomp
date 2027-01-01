@@ -14,18 +14,20 @@
  */
 
 #include "common.h"
+#include "psyq.h" /* DVECTOR */
 
 #define VNM_MAGIC 0x1A4D4E56 /* "VNM\x1A" */
 #define VNM_VERSION 0x80000000
 
 typedef struct {
-    s16 x, y, w, h;
+    s16 x, y;
+    u16 w, h;
 } VnmRect;
 
 /* One screen of the scene, and where walking off it leads. */
 typedef struct {
-    s16 x, y;         /* scroll position */
-    s8 target[8];     /* background each exit leads to, -1 = none */
+    DVECTOR scroll;
+    u8 target[8];     /* background each exit leads to */
     VnmRect exit[8];
 } VnmBackground;
 
@@ -117,7 +119,7 @@ typedef struct {
     u16 op;
     u16 object;
     u32 time; /* frame of the event it runs on */
-    s16 x, y;
+    DVECTOR pos;
     u32 arg;
 } VnmCommand;
 

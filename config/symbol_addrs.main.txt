@@ -531,3 +531,13 @@ DsSyncCallback = 0x80045A3C; // type:func
 DsReadyCallback = 0x80045A50; // type:func
 DsDataCallback = 0x80045A64; // type:func
 // psyq:end
+
+// scene.c
+D_80088D20 = 0x80088D20; // size:0x4928
+D_80164DE8 = 0x80164DE8; // size:0x4928
+D_80045BB0 = 0x80045BB0; // size:0xC8
+D_80045C78 = 0x80045C78; // size:0x18
+D_80045C90 = 0x80045C90; // size:0x30
+
+// start of the memory __SN_ENTRY_POINT clears; the symbol comes from the linker script
+main_SBSS_START = 0x800604C8;

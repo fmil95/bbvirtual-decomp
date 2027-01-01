@@ -69,7 +69,26 @@ void func_8001D5A4(u32 a, u32 b, u32* out) {
     *out = result;
 }
 
-INCLUDE_ASM("../asm/main/nonmatchings/files", func_8001D608);
+/* Square root of a 20.12 number. */
+void func_8001D608(u32 value, u32* out) {
+    unsigned long long rest = (unsigned long long)value << 12;
+    unsigned long long root = 0;
+    unsigned long long bit = 0x4000000000000000LL;
+    s32 i = 0;
+
+    while (rest != 0 && i < 32) {
+        root >>= 2;
+        if (rest >= (root << 2) + bit) {
+            rest -= (root << 2) + bit;
+            root = (root << 1) + bit;
+        } else {
+            root <<= 1;
+        }
+        bit >>= 2;
+        i++;
+    }
+    *out = root >> (32 - i);
+}
 
 void func_8001D73C(s32 time) {
     D_8005F7FC = time - VSync(-1);

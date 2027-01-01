@@ -55,14 +55,14 @@ segments:
     subsegments:
       # Object boundaries: every object has its own cluster of $gp variables
       # and its own strings + jump tables run in .rodata.
-      - [0x800, rodata, scene]
+      - [0x800, .rodata, scene]
       - [0xA64, .rodata, pst]
       - [0xAF4, .rodata, memcard]
       - [0xE70, .rodata, files]
       - [0xF18, rodata, minigame_a]
-      - [0xFC4, rodata, minigame_b]
-      - [0x1080, rodata, minigame_c]
-      - [0x1110, rodata, minigame_d]
+      - [0xFC4, .rodata, minigame_b]
+      - [0x1080, .rodata, minigame_c]
+      - [0x1110, .rodata, minigame_d]
       - [0x1154, rodata, psyq/rodata_libs]
 
       - [0x2398, c, main]
@@ -262,10 +262,12 @@ segments:
       - [0x3623c, asm, psyq/libds/dscb]
       # psyq:end
 
-      - [0x36288, data, data]
+      - [0x36288, data, main]
+      - [0x363B0, .data, scene]
+      - [0x36550, data, data]
       - [0x3BE3C, data, psyq/data_libs]
       - [0x4FEC8, .sdata, main]
-      - [0x4FEEC, sdata, scene]
+      - [0x4FEEC, .sdata, scene]
       - [0x4FF1C, .sdata, screen]
       - [0x4FF20, .sdata, pad]
       - [0x4FFC8, .sdata, pst]
@@ -273,11 +275,16 @@ segments:
       - [0x4FFF4, .sdata, memcard]
       - [0x4FFFC, .sdata, files]
       - [0x50000, sdata, minigames]
+      - [0x50780, .sdata, minigame_c]
       - [0x507D8, sdata, psyq/sdata_libs]
       - [0x50CC0, .sdata, random]
-      - {start: 0x50CC8, type: sbss, vram: 0x800604C8, name: scene}
+      - {start: 0x50CC8, type: .sbss, vram: 0x800604C8, name: scene}
       - {start: 0x50CC8, type: .sbss, vram: 0x800604F8, name: sound}
       - {start: 0x50CC8, type: .sbss, vram: 0x80060504, name: xa}
       - {start: 0x50CC8, type: .sbss, vram: 0x80060538, name: memcard}
-      - {start: 0x50CC8, type: bss, vram: 0x8006053C, name: bss}
+      - {start: 0x50CC8, type: sbss, vram: 0x8006053C, name: minigame_a}
+      - {start: 0x50CC8, type: .sbss, vram: 0x80060598, name: minigame_b}
+      - {start: 0x50CC8, type: .sbss, vram: 0x8006063C, name: minigame_c}
+      - {start: 0x50CC8, type: .sbss, vram: 0x80060658, name: minigame_d}
+      - {start: 0x50CC8, type: bss, vram: 0x800606E0, name: bss}
   - [0x51000]
