@@ -59,7 +59,7 @@ segments:
       - [0xA64, .rodata, pst]
       - [0xAF4, .rodata, memcard]
       - [0xE70, .rodata, files]
-      - [0xF18, rodata, minigame_a]
+      - [0xF18, .rodata, minigame_a]
       - [0xFC4, .rodata, minigame_b]
       - [0x1080, .rodata, minigame_c]
       - [0x1110, .rodata, minigame_d]
@@ -282,7 +282,7 @@ segments:
       - {start: 0x50CC8, type: .sbss, vram: 0x800604F8, name: sound}
       - {start: 0x50CC8, type: .sbss, vram: 0x80060504, name: xa}
       - {start: 0x50CC8, type: .sbss, vram: 0x80060538, name: memcard}
-      - {start: 0x50CC8, type: sbss, vram: 0x8006053C, name: minigame_a}
+      - {start: 0x50CC8, type: .sbss, vram: 0x8006053C, name: minigame_a}
       - {start: 0x50CC8, type: .sbss, vram: 0x80060598, name: minigame_b}
       - {start: 0x50CC8, type: .sbss, vram: 0x8006063C, name: minigame_c}
       - {start: 0x50CC8, type: .sbss, vram: 0x80060658, name: minigame_d}
