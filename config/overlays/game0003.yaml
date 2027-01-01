@@ -1,0 +1,37 @@
+name: GAME0003.BIN
+sha1: 5adc14cb2ce81ed28461be04771bf023f27c5b9c
+options:
+  basename: game0003
+  target_path: ROOM/03/GAME0003.BIN
+  elf_path: build/game0003/game0003.elf
+  base_path: ../..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/game0003
+  src_path: src
+  build_path: build/game0003
+  asset_path: assets/game0003
+
+  ld_script_path: linker/game0003.ld
+  ld_dependencies: False
+  ld_align_segment_vram_end: False
+  ld_align_section_vram_end: False
+  undefined_funcs_auto_path: linker/undefined_funcs_auto.game0003.txt
+  undefined_syms_auto_path: linker/undefined_syms_auto.game0003.txt
+
+  find_file_boundaries: False
+  o_as_suffix: True
+  section_order: [".data"]
+  subalign: 4
+
+# A VNM scene module: data only. It contains no code and no PsyQ library
+# objects. Its pointers are file offsets, hence vram 0.
+segments:
+  - name: game0003
+    type: code
+    start: 0x0
+    vram: 0x0
+    subsegments:
+      - [0x0, .data, overlays/game0003]
+  - [0xc0d8]

@@ -1,0 +1,37 @@
+name: GAME0044.BIN
+sha1: 28a87a9adfc930d663cd627d16cd925fc7431b0d
+options:
+  basename: game0044
+  target_path: ROOM/44/GAME0044.BIN
+  elf_path: build/game0044/game0044.elf
+  base_path: ../..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/game0044
+  src_path: src
+  build_path: build/game0044
+  asset_path: assets/game0044
+
+  ld_script_path: linker/game0044.ld
+  ld_dependencies: False
+  ld_align_segment_vram_end: False
+  ld_align_section_vram_end: False
+  undefined_funcs_auto_path: linker/undefined_funcs_auto.game0044.txt
+  undefined_syms_auto_path: linker/undefined_syms_auto.game0044.txt
+
+  find_file_boundaries: False
+  o_as_suffix: True
+  section_order: [".data"]
+  subalign: 4
+
+# A VNM scene module: data only. It contains no code and no PsyQ library
+# objects. Its pointers are file offsets, hence vram 0.
+segments:
+  - name: game0044
+    type: code
+    start: 0x0
+    vram: 0x0
+    subsegments:
+      - [0x0, .data, overlays/game0044]
+  - [0xf14]

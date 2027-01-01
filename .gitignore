@@ -1,0 +1,21 @@
+# Original game files (copyrighted, never commit)
+/SLPS_*
+/ROOM/
+/XAS/
+
+# Generated
+/asm/
+/assets/
+/linker/
+/build/
+/build.ninja
+/.ninja_*
+__pycache__/
+
+# Tools
+/.venv/
+/tools/gcc-*/
+/tools/psyq_signatures/
+
+/.claude/
+/.vscode/

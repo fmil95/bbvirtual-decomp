@@ -1,0 +1,14 @@
+splat64[mips]==0.50.1
+spimdisasm==1.42.5
+# m2c
+pycparser
+graphviz
+# asm-differ
+colorama
+watchdog
+Levenshtein
+cxxfilt
+# decomp-permuter
+toml
+pynacl
+attrs
