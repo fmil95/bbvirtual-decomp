@@ -1,0 +1,66 @@
+[
+ {
+  "date": "2027-01-01T00:02:41Z",
+  "commit": "0e51f1a1d3893efeb4afa388dee95d5ef65de20b",
+  "categories": {
+   "all": {
+    "code_percent": 20.5355,
+    "functions_percent": 42.4581,
+    "data_percent": 97.8387
+   },
+   "main": {
+    "code_percent": 20.5355,
+    "functions_percent": 42.4581,
+    "data_percent": 5.2355
+   }
+  }
+ },
+ {
+  "date": "2027-01-01T01:51:23Z",
+  "commit": "6dc24c370685678327aea0664801643cf3e1d8aa",
+  "categories": {
+   "all": {
+    "code_percent": 83.7939,
+    "functions_percent": 89.9441,
+    "data_percent": 97.9652
+   },
+   "main": {
+    "code_percent": 83.7939,
+    "functions_percent": 89.9441,
+    "data_percent": 10.7832
+   }
+  }
+ },
+ {
+  "date": "2027-01-01T03:32:17Z",
+  "commit": "4ed333550e688f78b56a025c0f04f82255d87724",
+  "categories": {
+   "all": {
+    "code_percent": 99.739,
+    "functions_percent": 99.7207,
+    "data_percent": 97.9791
+   },
+   "main": {
+    "code_percent": 99.739,
+    "functions_percent": 99.7207,
+    "data_percent": 11.3933
+   }
+  }
+ },
+ {
+  "date": "2027-01-01T03:35:56Z",
+  "commit": "",
+  "categories": {
+   "all": {
+    "code_percent": 100.0,
+    "functions_percent": 100.0,
+    "data_percent": 100.0
+   },
+   "main": {
+    "code_percent": 100.0,
+    "functions_percent": 100.0,
+    "data_percent": 100.0
+   }
+  }
+ }
+]

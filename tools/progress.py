@@ -103,6 +103,9 @@ def main() -> None:
         args.report.write_text(json.dumps({
             "measures": measures(total),
             "categories": [{"id": r["id"], "name": r["name"], "measures": measures(r)} for r in results],
+            "files": [{"id": f"file_{n}", "name": f"{n}.c",
+                       "measures": {"matched_code": b, "total_code": bt, "matched_functions": f, "total_functions": ft}}
+                      for n, (b, bt, f, ft) in results[0]["files"].items()],
         }, indent=1) + "\n")
         print(f"progress: wrote {args.report}")
         return

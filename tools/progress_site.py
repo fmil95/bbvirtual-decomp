@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
 Build the progress site from the progress report (tools/progress.py --report
-build/progress.json). Published with GitHub Pages.
+build/progress.json). `ninja site` writes it to docs/, which is committed: the
+README shows the badges from there, and GitHub Pages can serve the folder.
 
     progress_site.py site REPORT OUTDIR [--history HISTORY.json] [--commit SHA] [--repo OWNER/NAME]
         Writes OUTDIR/index.html, progress.json, history.json and
         badges/<category>_{code,functions,data}.svg (category "all" = whole project).
-        The new data point is appended to the given history (if any).
+        A data point is appended to the given history when the numbers changed.
 
     progress_site.py summary REPORT [--base BASE_REPORT.json]
         Prints a Markdown table (for $GITHUB_STEP_SUMMARY), with deltas against BASE if given.
@@ -42,7 +43,7 @@ def load_report(path):
     with open(path) as f:
         d = json.load(f)
     cats = [("all", "All", d.get("measures", {}))]
-    for c in d.get("categories", []):
+    for c in d.get("categories", []) + d.get("files", []):
         cats.append((c["id"], c.get("name", c["id"]), c.get("measures", {})))
     out = []
     for cid, name, m in cats:
@@ -161,9 +162,10 @@ def write_site(args):
     entry = {
         "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "commit": args.commit or "",
-        "categories": {c["id"]: {k: round(c[k], 4) for k in ("code_percent", "functions_percent", "data_percent")} for c in cats},
+        "categories": {c["id"]: {k: round(c[k], 4) for k in ("code_percent", "functions_percent", "data_percent")}
+                       for c in cats if c["id"] in ("all", "main")},
     }
-    if not history or history[-1].get("commit") != entry["commit"] or not entry["commit"]:
+    if not history or history[-1]["categories"] != entry["categories"]:
         history.append(entry)
 
     with open(os.path.join(args.outdir, "history.json"), "w") as f:
@@ -171,9 +173,17 @@ def write_site(args):
     with open(args.report) as src, open(os.path.join(args.outdir, "progress.json"), "w") as dst:
         dst.write(src.read())
 
-    rows = [
-        f"<tr><td>{html.escape(NAMES.get(c['id'], c['name']))}</td>{''.join(cell(c, k) for k, _ in KINDS)}</tr>"
-        for c in cats]
+    def rows(pick, kinds):
+        out = []
+        for c in cats:
+            if not pick(c):
+                continue
+            badges = " ".join(f'<img alt="{k}" src="badges/{c["id"]}_{k}.svg?v={c[k + "_percent"]:.2f}">' for k in kinds if c[f"total_{k}"])
+            out.append(f"<tr><td>{html.escape(NAMES.get(c['id'], c['name']))}</td>{''.join(cell(c, k) for k in kinds)}<td>{badges}</td></tr>")
+        return "".join(out)
+
+    def is_file(c):
+        return c["id"].startswith("file_")
 
     repo = html.escape(args.repo or "")
     commit = html.escape(args.commit or "")
@@ -185,20 +195,24 @@ def write_site(args):
 :root{{--bg:#fff;--fg:#1b1f23;--muted:#6a737d;--grid:#e1e4e8;--accent:#2f81f7;--bar:#e1e4e8}}
 @media (prefers-color-scheme: dark){{:root{{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--grid:#30363d;--accent:#58a6ff;--bar:#30363d}}}}
 body{{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:960px;margin:0 auto;padding:16px}}
+a{{color:var(--accent)}}
 table{{border-collapse:collapse;width:100%}} td,th{{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:middle}}
 .bar{{display:inline-block;width:120px;height:8px;background:var(--bar);border-radius:4px;margin-right:8px;vertical-align:middle}}
 .bar span{{display:block;height:100%;background:var(--accent);border-radius:4px}}
 .muted{{color:var(--muted)}} .wrap{{overflow-x:auto}} .small{{font-size:12px;color:var(--muted)}}
 </style></head><body>
 <h1>Beavis and Butt-Head in Virtual Stupidity (PS1) Decompilation Progress</h1>
-<p class=muted>Last updated {entry['date']} &middot; commit {commit_link} &middot; <a href="progress.json">progress.json</a> &middot; <a href="history.json">history.json</a></p>
-<h2>Game code</h2>
+<p class=muted>Last updated {entry['date']}{' &middot; commit ' + commit_link if commit else ''} &middot; <a href="progress.json">progress.json</a> &middot; <a href="history.json">history.json</a></p>
+<h2>Matched code (whole project)</h2>
 {chart_svg(history, "code_percent")}
-<h2>By file</h2>
+<h2>SLPS_012.19 by source file</h2>
+<div class=wrap><table><thead><tr><th>File</th><th>Code</th><th>Functions</th><th>Badges</th></tr></thead>
+<tbody>{rows(is_file, ("code", "functions"))}</tbody></table></div>
+<h2>By category</h2>
 <p class=muted>SLPS_012.19 holds all of the game's code; the PsyQ libraries linked into it are not counted.
 The GAME00nn.BIN overlays are scene scripts for its engine and contain data only.</p>
-<div class=wrap><table><thead><tr><th>File</th><th>Code</th><th>Functions</th><th>Data</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div>
+<div class=wrap><table><thead><tr><th>Category</th><th>Code</th><th>Functions</th><th>Data</th><th>Badges</th></tr></thead>
+<tbody>{rows(lambda c: not is_file(c), ("code", "functions", "data"))}</tbody></table></div>
 </body></html>
 """
     with open(os.path.join(args.outdir, "index.html"), "w") as f:

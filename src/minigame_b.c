@@ -64,8 +64,7 @@ extern Anim D_8004846C;
 extern Anim D_8004848C;
 extern Anim D_800484AC;
 extern Anim D_800484CC;
-extern s32 D_80048524; /* backgrounds */
-extern s32 D_80048528;
+extern Scenery D_800484EC;
 extern s32 D_80048530[15]; /* speed of the spit */
 extern s32 D_8004856C[8];  /* speed of the ball in each direction */
 extern s32 D_8004858C[8];
@@ -680,8 +679,8 @@ s32 func_80022D34(DrawSprite* list, u32* count) {
             n++;
         }
     }
-    if (D_80048524 != 0) {
-        DRAW(list, n, D_80048524, 0, 0, 0)
+    if (D_800484EC.backgrounds[0] != 0) {
+        DRAW(list, n, D_800484EC.backgrounds[0], 0, 0, 0)
         n++;
     }
     if (D_800605AC) {
@@ -726,8 +725,8 @@ s32 func_80023194(DrawSprite* list, u32* count) {
             n++;
         }
     }
-    if (D_80048528 != 0) {
-        DRAW(list, n, D_80048528, 0, 0, 0)
+    if (D_800484EC.backgrounds[1] != 0) {
+        DRAW(list, n, D_800484EC.backgrounds[1], 0, 0, 0)
         n++;
     }
     *count = n;
@@ -751,8 +750,8 @@ s32 func_800232C8(DrawSprite* list, u32* count) {
             n++;
         }
     }
-    if (D_80048524 != 0) {
-        DRAW(list, n, D_80048524, 0, 0, 0)
+    if (D_800484EC.backgrounds[0] != 0) {
+        DRAW(list, n, D_800484EC.backgrounds[0], 0, 0, 0)
         n++;
     }
     DRAW(list, n, D_800482EC.sprites[0], 230, 18, 2000)

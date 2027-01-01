@@ -57,14 +57,13 @@ extern Anim D_800474FC;
 extern Anim D_8004751C; /* title screen */
 extern Anim D_8004753C;
 extern Anim D_8004755C;
-extern s32 D_800475B4; /* backgrounds */
-extern s32 D_800475B8;
+extern Scenery D_8004757C;
 extern s32 D_800475C0[14]; /* position in each frame of the players in front */
 extern s32 D_800475F8[14];
 extern Anim* D_80047630[3]; /* players in front, facing right */
 extern Anim* D_8004763C[3]; /* and left */
 extern s32 D_80047668[6]; /* sounds */
-extern s32 D_80047680[2];
+extern s32 D_80047680[5];
 extern s32 D_80047694[];
 extern u8 D_80048684[28]; /* sound of each voice, of the spitting game */
 extern s32 D_8005FC08[2];
@@ -466,8 +465,8 @@ s32 func_8001E2AC(DrawSprite* list, u32* count) {
         DRAW(list, n, D_8004749C.sprites[D_80060580 % 10], 29, 198, 2000)
         n++;
     }
-    if (D_800475B4 != 0) {
-        DRAW(list, n, D_800475B4, 0, 0, 0)
+    if (D_8004757C.backgrounds[0] != 0) {
+        DRAW(list, n, D_8004757C.backgrounds[0], 0, 0, 0)
         n++;
     }
     DRAW(list, n, D_8004731C.sprites[0], 9, 53, 500)
@@ -506,8 +505,8 @@ s32 func_8001E8D8(DrawSprite* list, u32* count) {
             n++;
         }
     }
-    if (D_800475B8 != 0) {
-        DRAW(list, n, D_800475B8, 0, 0, 0)
+    if (D_8004757C.backgrounds[1] != 0) {
+        DRAW(list, n, D_8004757C.backgrounds[1], 0, 0, 0)
         n++;
     }
     *count = n;
@@ -527,8 +526,8 @@ s32 func_8001EA0C(DrawSprite* list, u32* count) {
             n++;
         }
     }
-    if (D_800475B4 != 0) {
-        DRAW(list, n, D_800475B4, 0, 0, 0)
+    if (D_8004757C.backgrounds[0] != 0) {
+        DRAW(list, n, D_8004757C.backgrounds[0], 0, 0, 0)
         n++;
     }
     DRAW(list, n, D_800474BC.sprites[0], 36, 32, 2000)

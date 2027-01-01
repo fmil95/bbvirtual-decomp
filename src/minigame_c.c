@@ -1,17 +1,9 @@
-#include "game.h"
+#include "minigame.h"
 
 /*
  * The air guitar: play notes with one of three guitars, record them and play
  * them back.
  */
-
-typedef struct {
-    s32 unk0;
-    u32 count;
-    u32* sprites;
-    u16* durations;
-    s32 unk10[4];
-} Anim;
 
 typedef struct {
     s32 visible;
@@ -22,11 +14,6 @@ typedef struct {
     s32 timer;
     s32 unk20[2];
 } Sprite;
-
-typedef struct {
-    s32 note;
-    VnmRect rect;
-} Key;
 
 typedef struct {
     u8 note; /* NOTE_OFF, NOTE_END or key */
@@ -92,18 +79,12 @@ extern Anim D_80048F24;
 extern Anim D_80048F44;
 extern Anim D_80048F64;
 extern Anim D_80048F84;
-extern s32 D_80048FDC; /* backgrounds */
-extern s32 D_80048FE0;
+extern Scenery D_80048FA4;
 extern Key D_80048FE8[13];
 extern VnmRect D_80049084[11]; /* buttons */
 extern DVECTOR D_800490DC[56]; /* positions of the sprites */
-extern struct {
-    s32 x, y, frame;
-} D_800491BC[13]; /* pressed keys */
-extern struct {
-    s32 frame;
-    s32 flash;
-} D_80049258[13]; /* hand on the guitar for each key */
+extern KeySprite D_800491BC[13]; /* pressed keys */
+extern HandSprite D_80049258[13]; /* hand on the guitar for each key */
 static Sprite* D_8006063C;
 static u32 D_80060640; /* sprites */
 static VnmRect D_80060644; /* handle of the slider */
@@ -703,8 +684,8 @@ s32 func_80027058(DrawSprite* list, u32* count) {
             n++;
         }
     }
-    if (D_80048FDC != 0) {
-        list[n].sprite = D_80048FDC;
+    if (D_80048FA4.backgrounds[0] != 0) {
+        list[n].sprite = D_80048FA4.backgrounds[0];
         list[n].x = 0;
         list[n].y = 0;
         list[n].depth = 0;
@@ -737,8 +718,8 @@ s32 func_800273FC(DrawSprite* list, u32* count) {
             n++;
         }
     }
-    if (D_80048FE0 != 0) {
-        list[n].sprite = D_80048FE0;
+    if (D_80048FA4.backgrounds[1] != 0) {
+        list[n].sprite = D_80048FA4.backgrounds[1];
         list[n].x = 0;
         list[n].y = 0;
         list[n].depth = 0;

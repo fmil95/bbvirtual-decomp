@@ -145,7 +145,7 @@ rule script
     w(f"build progress: script | {every}\n  script = tools/progress.py\n  what = PROGRESS\n")
     w(f"build report: script | {every}\n  script = tools/progress.py --report build/progress.json\n  what = REPORT\n")
     w("build site: script | report\n"
-      "  script = tools/progress_site.py site build/progress.json build/site\n  what = SITE\n\n")
+      "  script = tools/progress_site.py site build/progress.json docs --history docs/history.json --repo fmil95/bbvirtual-decomp\n  what = SITE\n\n")
     w("default check\n")
     (ROOT / "build.ninja").write_text("".join(out))
 

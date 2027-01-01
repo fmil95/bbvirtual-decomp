@@ -91,29 +91,129 @@ typedef struct {
 
 extern MemCard D_8006E6C8;
 
-extern MenuItem D_80045D90[]; /* title */
-extern MenuItem D_80046010[];
-extern MenuItem D_80046090[];
-extern MenuItem D_80046110[];
-extern MenuItem D_80046190[];
-extern MenuItem D_80046210[];
-extern MenuItem D_80046290[];
-extern MenuItem D_80046310[];
-extern MenuItem D_80046390[];
-extern MenuItem D_80046410[];
-extern MenuItem D_80046490[];
-extern MenuItem D_80046510[];
-extern MenuItem D_80046590[];
-extern MenuItem D_80046610[];
-extern MenuItem D_80046690[];
-extern MenuItem D_80046710[];
-extern MenuItem D_80046790[];
-extern MenuItem D_80046810[];
-extern MenuItem D_80046890[]; /* empty slot, used slot, digits of its time */
-extern Menu D_80046910;
-extern Menu D_8004691C;
-extern Menu D_80046928;
-extern Menu D_80046934;
+void func_8001239C();
+void func_8001B378();
+
+/* Title screen */
+MenuItem D_80045D90[8] = {
+    { 124, 190, 35, 1, 1 },
+};
+
+MenuItem D_80045E10[8] = {
+    { 112, 30, 0, 1, 1 },
+    { 119, 70, 41, 1, 1 },
+    { 122, 100, 38, 1, 1 },
+    { 132, 130, 39, 1, 1 },
+    { 120, 160, 40, 1, 1 },
+};
+
+MenuItem D_80045E90[8] = {
+    { 112, 30, 30, 1, 1 },
+    { 135, 70, 32, 1, 1 },
+    { 135, 100, 31, 1, 1 },
+    { 130, 130, 33, 1, 1 },
+    { 131, 160, 29, 1, 1 },
+};
+
+MenuItem D_80045F10[8] = {
+    { 132, 30, 37, 1, 1 },
+    { 121, 70, 42, 1, 1 },
+    { 121, 100, 43, 1, 1 },
+    { 131, 130, 29, 1, 1 },
+};
+
+MenuItem D_80045F90[8] = {
+    { 120, 30, 48, 1, 1 },
+    { 91, 70, 44, 1, 1 },
+    { 101, 100, 45, 1, 1 },
+    { 95, 130, 46, 1, 1 },
+    { 108, 160, 47, 1, 1 },
+    { 131, 190, 29, 1, 1 },
+};
+
+MenuItem D_80046010[8] = {
+    { 122, 30, 38, 1, 1 },
+};
+
+MenuItem D_80046090[8] = {
+    { 135, 30, 20, 1, 1 },
+};
+
+MenuItem D_80046110[8] = {
+    { 135, 30, 21, 1, 1 },
+    { 83, 150, 22, 1, 1 },
+};
+
+MenuItem D_80046190[8] = {
+    { 79, 76, 13, 1, 1 },
+};
+
+MenuItem D_80046210[8] = {
+    { 59, 76, 14, 1, 1 },
+};
+
+MenuItem D_80046290[8] = {
+    { 59, 76, 15, 1, 1 },
+};
+
+MenuItem D_80046310[8] = {
+    { 60, 76, 16, 1, 1 },
+};
+
+MenuItem D_80046390[8] = {
+    { 87, 76, 17, 1, 1 },
+};
+
+MenuItem D_80046410[8] = {
+    { 87, 76, 18, 1, 1 },
+};
+
+MenuItem D_80046490[8] = {
+    { 110, 76, 19, 1, 1 },
+};
+
+MenuItem D_80046510[8] = {
+    { 78, 76, 34, 1, 1 },
+};
+
+MenuItem D_80046590[8] = {
+    { 78, 76, 23, 1, 1 },
+};
+
+MenuItem D_80046610[8] = {
+    { 85, 76, 24, 1, 1 },
+};
+
+MenuItem D_80046690[8] = {
+    { 109, 76, 26, 1, 1 },
+};
+
+MenuItem D_80046710[8] = {
+    { 60, 76, 27, 1, 1 },
+};
+
+MenuItem D_80046790[8] = {
+    { 60, 76, 27, 1, 1 },
+};
+
+MenuItem D_80046810[8] = {
+    { 123, 76, 28, 1, 1 },
+};
+
+/* Empty slot, used slot, digits of its time */
+MenuItem D_80046890[8] = {
+    { 115, 70, 25, 1, 1 },
+    { 59, 70, 12, 1, 1 },
+    { 155, 70, 0, 1, 1 },
+    { 168, 70, 0, 1, 1 },
+    { 220, 70, 0, 1, 1 },
+    { 233, 70, 0, 1, 1 },
+};
+
+Menu D_80046910 = { 4, D_80045E10, func_8001B378 };
+Menu D_8004691C = { 4, D_80045E90, func_8001239C };
+Menu D_80046928 = { 3, D_80045F10, func_8001B378 };
+Menu D_80046934 = { 5, D_80045F90, func_8001B378 };
 
 s32 D_8005F7F4 = 0; /* waiting for MemCardAccept */
 s32 D_8005F7F8 = 0; /* failures in a row */

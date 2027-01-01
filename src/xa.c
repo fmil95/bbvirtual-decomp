@@ -11,7 +11,8 @@ static s32 D_8006052C;
 static u32 D_80060530;     /* last frame */
 static u32* D_80060534;    /* ring buffer */
 
-extern u32 D_80045D5C[]; /* length of each movie */
+/* Length of each movie */
+u32 D_80045D5C[13] = { 374, 528, 252, 446, 3310, 588, 186, 1807, 1476, 1381, 96, 246, 970 };
 
 s32 func_8001B114();
 s32 func_8001B1B8(u32** frame);

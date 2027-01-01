@@ -1,0 +1,502 @@
+{
+ "measures": {
+  "matched_code": 107268,
+  "total_code": 107268,
+  "matched_functions": 358,
+  "total_functions": 358,
+  "matched_data": 1236092,
+  "total_data": 1236092
+ },
+ "categories": [
+  {
+   "id": "main",
+   "name": "SLPS_012.19",
+   "measures": {
+    "matched_code": 107268,
+    "total_code": 107268,
+    "matched_functions": 358,
+    "total_functions": 358,
+    "matched_data": 28192,
+    "total_data": 28192
+   }
+  },
+  {
+   "id": "game0001",
+   "name": "GAME0001.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 64004,
+    "total_data": 64004
+   }
+  },
+  {
+   "id": "game0002",
+   "name": "GAME0002.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 38644,
+    "total_data": 38644
+   }
+  },
+  {
+   "id": "game0003",
+   "name": "GAME0003.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 49368,
+    "total_data": 49368
+   }
+  },
+  {
+   "id": "game0004",
+   "name": "GAME0004.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 56528,
+    "total_data": 56528
+   }
+  },
+  {
+   "id": "game0005",
+   "name": "GAME0005.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 64180,
+    "total_data": 64180
+   }
+  },
+  {
+   "id": "game0006",
+   "name": "GAME0006.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 77184,
+    "total_data": 77184
+   }
+  },
+  {
+   "id": "game0007",
+   "name": "GAME0007.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 11216,
+    "total_data": 11216
+   }
+  },
+  {
+   "id": "game0008",
+   "name": "GAME0008.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 58764,
+    "total_data": 58764
+   }
+  },
+  {
+   "id": "game0009",
+   "name": "GAME0009.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 42068,
+    "total_data": 42068
+   }
+  },
+  {
+   "id": "game0010",
+   "name": "GAME0010.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 30888,
+    "total_data": 30888
+   }
+  },
+  {
+   "id": "game0011",
+   "name": "GAME0011.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 55560,
+    "total_data": 55560
+   }
+  },
+  {
+   "id": "game0012",
+   "name": "GAME0012.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 73240,
+    "total_data": 73240
+   }
+  },
+  {
+   "id": "game0013",
+   "name": "GAME0013.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 47168,
+    "total_data": 47168
+   }
+  },
+  {
+   "id": "game0014",
+   "name": "GAME0014.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 35284,
+    "total_data": 35284
+   }
+  },
+  {
+   "id": "game0015",
+   "name": "GAME0015.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 35872,
+    "total_data": 35872
+   }
+  },
+  {
+   "id": "game0016",
+   "name": "GAME0016.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 35684,
+    "total_data": 35684
+   }
+  },
+  {
+   "id": "game0017",
+   "name": "GAME0017.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 57500,
+    "total_data": 57500
+   }
+  },
+  {
+   "id": "game0018",
+   "name": "GAME0018.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 44496,
+    "total_data": 44496
+   }
+  },
+  {
+   "id": "game0019",
+   "name": "GAME0019.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 32192,
+    "total_data": 32192
+   }
+  },
+  {
+   "id": "game0020",
+   "name": "GAME0020.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 28532,
+    "total_data": 28532
+   }
+  },
+  {
+   "id": "game0021",
+   "name": "GAME0021.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 54464,
+    "total_data": 54464
+   }
+  },
+  {
+   "id": "game0022",
+   "name": "GAME0022.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 62232,
+    "total_data": 62232
+   }
+  },
+  {
+   "id": "game0023",
+   "name": "GAME0023.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 65080,
+    "total_data": 65080
+   }
+  },
+  {
+   "id": "game0024",
+   "name": "GAME0024.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 29224,
+    "total_data": 29224
+   }
+  },
+  {
+   "id": "game0025",
+   "name": "GAME0025.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 9092,
+    "total_data": 9092
+   }
+  },
+  {
+   "id": "game0026",
+   "name": "GAME0026.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 41716,
+    "total_data": 41716
+   }
+  },
+  {
+   "id": "game0044",
+   "name": "GAME0044.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 3860,
+    "total_data": 3860
+   }
+  },
+  {
+   "id": "game0045",
+   "name": "GAME0045.BIN",
+   "measures": {
+    "matched_code": 0,
+    "total_code": 0,
+    "matched_functions": 0,
+    "total_functions": 0,
+    "matched_data": 3860,
+    "total_data": 3860
+   }
+  }
+ ],
+ "files": [
+  {
+   "id": "file_main",
+   "name": "main.c",
+   "measures": {
+    "matched_code": 1752,
+    "total_code": 1752,
+    "matched_functions": 13,
+    "total_functions": 13
+   }
+  },
+  {
+   "id": "file_scene",
+   "name": "scene.c",
+   "measures": {
+    "matched_code": 25860,
+    "total_code": 25860,
+    "matched_functions": 44,
+    "total_functions": 44
+   }
+  },
+  {
+   "id": "file_screen",
+   "name": "screen.c",
+   "measures": {
+    "matched_code": 2648,
+    "total_code": 2648,
+    "matched_functions": 13,
+    "total_functions": 13
+   }
+  },
+  {
+   "id": "file_pad",
+   "name": "pad.c",
+   "measures": {
+    "matched_code": 2580,
+    "total_code": 2580,
+    "matched_functions": 28,
+    "total_functions": 28
+   }
+  },
+  {
+   "id": "file_pst",
+   "name": "pst.c",
+   "measures": {
+    "matched_code": 2684,
+    "total_code": 2684,
+    "matched_functions": 12,
+    "total_functions": 12
+   }
+  },
+  {
+   "id": "file_sound",
+   "name": "sound.c",
+   "measures": {
+    "matched_code": 1944,
+    "total_code": 1944,
+    "matched_functions": 16,
+    "total_functions": 16
+   }
+  },
+  {
+   "id": "file_xa",
+   "name": "xa.c",
+   "measures": {
+    "matched_code": 1312,
+    "total_code": 1312,
+    "matched_functions": 6,
+    "total_functions": 6
+   }
+  },
+  {
+   "id": "file_memcard",
+   "name": "memcard.c",
+   "measures": {
+    "matched_code": 8316,
+    "total_code": 8316,
+    "matched_functions": 40,
+    "total_functions": 40
+   }
+  },
+  {
+   "id": "file_files",
+   "name": "files.c",
+   "measures": {
+    "matched_code": 1236,
+    "total_code": 1236,
+    "matched_functions": 19,
+    "total_functions": 19
+   }
+  },
+  {
+   "id": "file_minigame_a",
+   "name": "minigame_a.c",
+   "measures": {
+    "matched_code": 17112,
+    "total_code": 17112,
+    "matched_functions": 36,
+    "total_functions": 36
+   }
+  },
+  {
+   "id": "file_minigame_b",
+   "name": "minigame_b.c",
+   "measures": {
+    "matched_code": 16780,
+    "total_code": 16780,
+    "matched_functions": 45,
+    "total_functions": 45
+   }
+  },
+  {
+   "id": "file_minigame_c",
+   "name": "minigame_c.c",
+   "measures": {
+    "matched_code": 10024,
+    "total_code": 10024,
+    "matched_functions": 29,
+    "total_functions": 29
+   }
+  },
+  {
+   "id": "file_minigame_d",
+   "name": "minigame_d.c",
+   "measures": {
+    "matched_code": 14916,
+    "total_code": 14916,
+    "matched_functions": 55,
+    "total_functions": 55
+   }
+  },
+  {
+   "id": "file_random",
+   "name": "random.c",
+   "measures": {
+    "matched_code": 104,
+    "total_code": 104,
+    "matched_functions": 2,
+    "total_functions": 2
+   }
+  }
+ ]
+}

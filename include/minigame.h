@@ -3,15 +3,50 @@
 
 #include "game.h"
 
-typedef struct {
+typedef struct Anim {
     s32 unk0;
     u32 count; /* frames */
     u32* sprites;
     u16* durations;
-    s32 unk10;
+    VnmRect** unk10; /* always empty */
     VnmRect** hitboxes;
-    s32 unk18[2];
+    s32* unk18; /* always empty */
+    struct Anim* unk1C;
 } Anim;
+
+/* Every minigame has one of these after its animations. */
+typedef struct {
+    u32 unk0[13];
+    Anim* anim;
+    s32 backgrounds[3]; /* sprites */
+} Scenery;
+
+/* Air guitar: where to draw a pressed key, and the hand that plays it. */
+typedef struct {
+    s32 x, y, frame;
+} KeySprite;
+
+typedef struct {
+    s32 frame;
+    s32 flash;
+} HandSprite;
+
+typedef struct {
+    s32 note;
+    VnmRect rect;
+} Key;
+
+/* Insects: speed in a direction, and the food to protect. */
+typedef struct {
+    s32 dx, dy;
+} Speed;
+
+typedef struct {
+    Anim* anim;
+    Anim* unk4;
+    Anim* carried;
+    s32 x, y;
+} Food;
 
 /* The time in milliseconds. */
 #define TIME (VSync(-1) * 50 / 3)

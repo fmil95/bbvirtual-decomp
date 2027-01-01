@@ -1,19 +1,9 @@
-#include "game.h"
+#include "minigame.h"
 
 /*
  * The bug shooter: burn the insects that come for the food with a magnifying
  * glass.
  */
-
-typedef struct {
-    s32 unk0;
-    u32 count;
-    u32* sprites;
-    u16* durations;
-    s32 unk10;
-    VnmRect** hitboxes;
-    s32 unk18[2];
-} Anim;
 
 /* Sprite.kind; 1 to 5 are insects */
 #define KIND_NONE 0
@@ -61,13 +51,6 @@ typedef struct {
     s32 inCorner;
 } Sprite;
 
-/* Time in units of 1/1000 s */
-#define TIME (VSync(-1) * 50 / 3)
-
-#define SCREEN_TITLE 0
-#define SCREEN_PLAY 1
-#define SCREEN_BONUS 2
-#define SCREEN_OVER 3
 
 #define FIRST_FOOD 3
 #define FIRST_FREE 12
@@ -78,13 +61,6 @@ typedef struct {
     (s).anim = a;                    \
     (s).frame = 0;                   \
     (s).timer = (s).anim->durations[0];
-
-#define DRAW(l, n, s, _x, _y, d)     \
-    (l)[n].sprite = s;               \
-    (l)[n].x = _x;                   \
-    (l)[n].y = _y;                   \
-    (l)[n].depth = d;                \
-    (l)[n].brightness = 128;
 
 extern Anim D_8004AD7C; /* bomb */
 extern Anim D_8004B0FC; /* smoke */
@@ -101,17 +77,9 @@ extern Anim D_8004B25C;
 extern Anim D_8004B27C;
 extern Anim D_8004B29C;
 extern Anim D_8004B2BC;
-extern s32 D_8004B314; /* backgrounds */
-extern s32 D_8004B318;
-extern struct {
-    s32 dx, dy;
-} D_8004B320[16]; /* speed in each direction, then while carrying */
-extern struct {
-    Anim* anim;
-    Anim* unk4;
-    Anim* carried;
-    s32 x, y;
-} D_8004B3A0[9]; /* food */
+extern Scenery D_8004B2DC;
+extern Speed D_8004B320[16]; /* speed in each direction, then while carrying */
+extern Food D_8004B3A0[9]; /* food */
 extern Anim* D_8004B52C[18];
 extern Anim** D_8004B5BC[6]; /* animations of each insect */
 extern s32 D_8004B5D4[6]; /* points for each insect */
@@ -1339,8 +1307,8 @@ s32 func_8002B174(DrawSprite* list, u32* count) {
     s32 x;
 
     n = 0;
-    if (D_8004B314 != 0) {
-        DRAW(list, n, D_8004B314, D_800606C4, D_800606C8, 0)
+    if (D_8004B2DC.backgrounds[0] != 0) {
+        DRAW(list, n, D_8004B2DC.backgrounds[0], D_800606C4, D_800606C8, 0)
         n++;
     }
     for (i = 1; i < D_8006065C; i++) {
@@ -1429,8 +1397,8 @@ s32 func_8002B7A0(DrawSprite* list, u32* count) {
     u32 i;
 
     n = 0;
-    if (D_8004B318 != 0) {
-        DRAW(list, n, D_8004B318, 0, 0, 0)
+    if (D_8004B2DC.backgrounds[1] != 0) {
+        DRAW(list, n, D_8004B2DC.backgrounds[1], 0, 0, 0)
         n++;
     }
     for (i = 0; i < D_8006065C; i++) {

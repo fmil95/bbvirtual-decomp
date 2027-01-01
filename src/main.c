@@ -2,6 +2,10 @@
 
 extern DrawSprite D_80060738[];
 
+char D_80045A88[256] = ".\\"; /* unused, like the two below */
+char D_80045B88[20] = "Beavis & Butt-head";
+char D_80045B9C[20] = "BEAVIS_AND_BUTTHEAD";
+
 s32 D_8005F6C8 = 0;
 s32 D_8005F6CC = 1; /* running */
 DrawSprite* D_8005F6D0 = D_80060738;

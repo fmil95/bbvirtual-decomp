@@ -3,7 +3,7 @@
 DrawBuffer* D_8005F71C = NULL; /* buffer being drawn */
 
 extern DrawBuffer D_8006E078[2];
-extern MenuState D_80045D50;
+MenuState D_80045D50 = { NULL, NULL, 0 };
 
 #define ADD_SPRITE(_sprite, _x, _y, _depth, _brightness)      \
     D_8005F6D0[D_8005F6D4].sprite = _sprite;                  \
