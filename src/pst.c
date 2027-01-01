@@ -133,7 +133,6 @@ void func_80019DE0(PstModule* module) {
 }
 
 /* Upload the CLUTs. */
-#ifdef NON_MATCHING
 void func_80019EFC(PstModule* module) {
     s32 i = 0;
     s32 w = 256;
@@ -151,14 +150,13 @@ void func_80019EFC(PstModule* module) {
     for (i = 0; i < module->cluts16; i++) {
         s32 x = (i % 16) * 16;
         s32 y = i / 16 + 480;
-        u16 clut = getClut(x, module->cluts256 + y);
+        s32 row;
 
-        D_8006E1E8[i + module->cluts256] = clut;
+        x = (x >> 4) & 0x3F;
+        row = module->cluts256 + y;
+        D_8006E1E8[i + module->cluts256] = (row << 6) | x;
     }
 }
-#else
-INCLUDE_ASM("../asm/main/nonmatchings/pst", func_80019EFC);
-#endif
 
 /* Draw a list of sprites, which also gets sorted. */
 s32 func_8001A014(DrawSprite* list, u32 count, void* ptr) {
