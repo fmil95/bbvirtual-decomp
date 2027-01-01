@@ -4,7 +4,7 @@ A matching decompilation of the PlayStation version of _Beavis and Butt-Head in 
 
 ## Progress
 
-[![Code](docs/badges/all_code.svg)](docs/progress.json) [![Functions](docs/badges/all_functions.svg)](docs/progress.json) [![Data](docs/badges/all_data.svg)](docs/progress.json)
+[![Code](docs/badges/all_code.svg)](https://fmil95.github.io/bbvirtual-decomp/) [![Functions](docs/badges/all_functions.svg)](https://fmil95.github.io/bbvirtual-decomp/) [![Data](docs/badges/all_data.svg)](https://fmil95.github.io/bbvirtual-decomp/)
 
 | File | Purpose | Status |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ A matching decompilation of the PlayStation version of _Beavis and Butt-Head in 
 
 The PsyQ libraries linked into the executable aren't counted. They are split into their own objects (`psyq/` in [config/main.yaml](config/main.yaml)) and stay in assembly.
 
-The chart with the history is [docs/index.html](docs/index.html). `ninja site` updates it and the badges from a matching build.
+The full chart, with the history, is at [fmil95.github.io/bbvirtual-decomp](https://fmil95.github.io/bbvirtual-decomp/). `ninja site` updates it and the badges in `docs/` from a matching build; commit and push them to publish.
 
 ### About the overlays
 
