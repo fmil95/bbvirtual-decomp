@@ -17,6 +17,13 @@ same tools.
 - A size in `config/symbol_addrs.main.txt` makes splat write `D_80088D20 + off`, and m2c then uses the field names.
 - `tools/aspsx.py` wraps maspsx to fix a nop before `lbu $2,table($2)` when `table` is small data, and the branch in 64-bit shifts.
 
+## Headers
+- Each `src/x.c` has an `include/x.h` with its types, defines, variables and prototypes, and each overlay has one in
+  `include/overlays/`. `psyq.h`, `vnm.h` (overlay format), `minigame.h` (shared by the minigames) and `common.h` are shared.
+- `static` variables, tables and inline functions stay in the .c file. In a header, every file that includes it would get
+  its own copy, which moves .sbss.
+- `tools/vnm.py --force` rewrites both the .c and the .h of the overlays.
+
 ## Compiler behaviour (GCC 2.7.2, ASPSX 2.56, -O2 -G8)
 - `$gp` access only for variables defined in the same file; `extern` gives lui/lo. `sym+offset` uses `$gp` only if the
   symbol is `static`.

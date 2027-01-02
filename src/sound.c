@@ -1,17 +1,7 @@
-#include "game.h"
-
-/* Entry of XALIST.BIN; the first one holds the number of entries. */
-typedef struct {
-    u16 length; /* in units of 32 sectors */
-    u8 file;
-    u8 channel;
-} XaEntry;
-
-typedef struct {
-    s32 sound; /* -1 = free */
-    s32 loop;
-    s32 delay; /* frames before its state is looked at */
-} Voice;
+#include "sound.h"
+#include "psyq.h"
+#include "main.h"
+#include "files.h"
 
 s32 D_8005F7E4 = 0;      /* started */
 s32 D_8005F7E8 = -1;     /* VAB id */
@@ -21,9 +11,6 @@ XaEntry* D_8005F7F0 = NULL; /* XA sound playing */
 static s32 D_800604F8; /* its first sector */
 static s32 D_800604FC; /* its last sector */
 static s32 D_80060500; /* sector being read */
-
-extern Voice D_8006E368[24];
-extern DslFILE D_8006E488[24];
 
 s32 func_8001A65C(u32 num) {
     u8 filter[4];

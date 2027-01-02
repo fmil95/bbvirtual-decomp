@@ -1,7 +1,11 @@
 #ifndef MINIGAME_H
 #define MINIGAME_H
 
-#include "game.h"
+#include "common.h"
+#include "psyq.h"
+#include "vnm.h"
+
+/* What the four minigames share. */
 
 typedef struct Anim {
     s32 unk0;
@@ -21,33 +25,6 @@ typedef struct {
     s32 backgrounds[3]; /* sprites */
 } Scenery;
 
-/* Air guitar: where to draw a pressed key, and the hand that plays it. */
-typedef struct {
-    s32 x, y, frame;
-} KeySprite;
-
-typedef struct {
-    s32 frame;
-    s32 flash;
-} HandSprite;
-
-typedef struct {
-    s32 note;
-    VnmRect rect;
-} Key;
-
-/* Insects: speed in a direction, and the food to protect. */
-typedef struct {
-    s32 dx, dy;
-} Speed;
-
-typedef struct {
-    Anim* anim;
-    Anim* unk4;
-    Anim* carried;
-    s32 x, y;
-} Food;
-
 /* The time in milliseconds. */
 #define TIME (VSync(-1) * 50 / 3)
 
@@ -59,10 +36,16 @@ typedef struct {
     (list)[n].depth = _depth;                  \
     (list)[n].brightness = 128;
 
+/* The kind of a free sprite. */
+#define KIND_NONE 0
+
 /* The screens of a minigame. */
 #define SCREEN_TITLE 0
 #define SCREEN_PLAY 1
 #define SCREEN_BONUS 2
 #define SCREEN_OVER 3
+
+/* The current screen; the tennis game and the bug shooter share it. */
+extern u32 D_80060724;
 
 #endif /* MINIGAME_H */

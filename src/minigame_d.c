@@ -1,94 +1,23 @@
+#include "minigame_d.h"
+#include "psyq.h"
+#include "vnm.h"
+#include "main.h"
+#include "screen.h"
+#include "pad.h"
+#include "pst.h"
+#include "sound.h"
+#include "files.h"
+#include "random.h"
 #include "minigame.h"
+#include "minigame_c.h"
+#include "minigame_d_data.h"
 
 /*
  * The bug shooter: burn the insects that come for the food with a magnifying
  * glass.
  */
 
-/* Sprite.kind; 1 to 5 are insects */
-#define KIND_NONE 0
-#define KIND_TITLE 2
-#define KIND_FLY 5     /* carries a bomb */
-#define KIND_FOOD 6
-#define KIND_SMOKE 7
-#define KIND_BOMB 8
-#define KIND_NEW_BOMB 9
-
-/* Sprite.state */
-#define STATE_ATTACK 1
-#define STATE_GRAB 2
-#define STATE_CARRY 3
-#define STATE_BURN 4
-#define STATE_BURNT 6
-#define STATE_GHOST 7
-#define STATE_STUNNED 8
-#define STATE_FOOD 9   /* food */
-#define STATE_GRABBED 10
-#define STATE_CARRIED 11
-#define STATE_GONE 13
-
-typedef struct {
-    u32 kind;
-    s32 x, y;       /* 16.16 */
-    s32 depth;
-    s32 dx, dy;
-    Anim* anim;
-    u32 frame;
-    s32 timer;
-    s32 other;      /* food it carries, or insect carrying it */
-    s32 carrying;   /* 0 or 8, offset in the animations */
-    s16 direction;
-    u16 state;
-    u16 side;       /* of the screen it came from */
-    u16 heat;
-    u16 smokeTimer;
-    u16 stunTimer;
-    s32 burning;
-    Anim* oldAnim;  /* before being stunned */
-    s32 oldFrame;
-    s32 oldTimer;
-    u16 oldState;
-    s32 inCorner;
-} Sprite;
-
-
-#define FIRST_FOOD 3
-#define FIRST_FREE 12
-
-#define FIXED(n) ((n) << 16)
-
-#define SET_ANIM(s, a)               \
-    (s).anim = a;                    \
-    (s).frame = 0;                   \
-    (s).timer = (s).anim->durations[0];
-
-extern Anim D_8004AD7C; /* bomb */
-extern Anim D_8004B0FC; /* smoke */
-extern Anim D_8004B11C; /* magnifying glass */
-extern Anim D_8004B13C;
-extern Anim D_8004B15C;
-extern Anim D_8004B19C;
-extern Anim D_8004B1BC;
-extern Anim D_8004B1DC;
-extern Anim D_8004B1FC;
-extern Anim D_8004B21C; /* digits */
-extern Anim D_8004B23C;
-extern Anim D_8004B25C;
-extern Anim D_8004B27C;
-extern Anim D_8004B29C;
-extern Anim D_8004B2BC;
-extern Scenery D_8004B2DC;
-extern Speed D_8004B320[16]; /* speed in each direction, then while carrying */
-extern Food D_8004B3A0[9]; /* food */
-extern Anim* D_8004B52C[18];
-extern Anim** D_8004B5BC[6]; /* animations of each insect */
-extern s32 D_8004B5D4[6]; /* points for each insect */
-extern s32 D_8004B5EC[4]; /* sounds */
-extern s32 D_8004B5FC[3];
-extern s32 D_8004B608[3];
-extern s32 D_8004B614[10];
-
-static Sprite* D_80060658;
+static InsectSprite* D_80060658;
 static u32 D_8006065C; /* sprites */
 static s32 D_80060660;
 static s32 D_80060664; /* time until the game over screen closes */
@@ -123,8 +52,6 @@ static u32 D_800606D4; /* score */
 static s32 D_800606D8; /* time until the next fly */
 static s32 D_800606DC; /* time shaking */
 u32 D_80060724; /* screen */
-extern s32 D_800779E0[5]; /* insects of each kind */
-extern s32 D_800779F4[5]; /* and their limits */
 
 /* Set up the title screen. */
 void func_800283F0() {
@@ -323,7 +250,7 @@ s32 func_800288E0() {
     if (!func_80019C54(D_80095378, sizeof(D_80095378))) {
         return 0;
     }
-    D_80060658 = (Sprite*)&D_80150BF0;
+    D_80060658 = (InsectSprite*)&D_80150BF0;
     D_80060724 = SCREEN_TITLE;
     func_80028844();
     func_8002867C();
@@ -575,7 +502,6 @@ s32 func_8002941C(s32 i) {
 void func_80029470(s32 i) {
     s16 direction;
     Anim** anims;
-
 
     direction = func_8002BE40(3) - 1 + D_80060658[i].direction;
     if (direction < 0) {
@@ -870,7 +796,7 @@ void func_80029DA4(s32 bomb) {
 s32 func_8002A160(s32 insect, u32* food) {
     VnmRect* box;
     VnmRect* box2;
-    Sprite* s;
+    InsectSprite* s;
     s32 ax0, ax1, ay0, ay1;
     s32 x0, x1, y0, y1;
     u32 i;
@@ -884,7 +810,7 @@ s32 func_8002A160(s32 insect, u32* food) {
         ay0 = (D_80060658[insect].y >> 16) + box->y;
         ay1 = ay0 + box->h;
         for (i = FIRST_FOOD; !found && i < FIRST_FREE; i++) {
-            s = (Sprite*)(i * sizeof(Sprite) + (u32)D_80060658);
+            s = (InsectSprite*)(i * sizeof(InsectSprite) + (u32)D_80060658);
             box2 = D_80060658[insect].anim->hitboxes[s->frame];
             x0 = (s->x >> 16) + box2->x;
             x1 = x0 + box2->w;
@@ -1035,22 +961,6 @@ void func_8002A4B4(s32 buttons) {
         }
     }
 }
-
-#define MOVE_CURSOR(_x, _y)          \
-    D_80060658[0].x = _x;            \
-    D_80060658[0].y = _y;            \
-    if (D_80060658[0].x >= 320) {    \
-        D_80060658[0].x = 319;       \
-    }                                \
-    if (D_80060658[0].y >= 240) {    \
-        D_80060658[0].y = 239;       \
-    }                                \
-    if (D_80060658[0].x < 0) {       \
-        D_80060658[0].x = 0;         \
-    }                                \
-    if (D_80060658[0].y < 0) {       \
-        D_80060658[0].y = 0;         \
-    }
 
 /* Run a frame of the game. */
 s32 func_8002A750(s32 x, s32 y, s32 buttons) {

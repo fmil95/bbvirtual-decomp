@@ -1,25 +1,18 @@
-#include "game.h"
+#include "scene.h"
+#include "psyq.h"
+#include "vnm.h"
+#include "main.h"
+#include "screen.h"
+#include "pad.h"
+#include "pst.h"
+#include "sound.h"
+#include "files.h"
+#include "minigame_a.h"
+#include "minigame_b.h"
+#include "minigame_c.h"
+#include "minigame_d.h"
 
-extern s32 D_8005F6CC;
-extern s32 D_8005F6DC;
-extern VnmRect D_80061C78[128]; /* floor rectangles */
-extern VnmRect D_80062078[128];
-extern VnmRect D_80062478[128];
-extern Area D_80062878[]; /* the floor as a graph */
-extern Edge D_8006D078[];
-extern Edge* D_8006DC78[];              /* lines crossed on the way to the target */
 s32 D_8006072C;                         /* actors an event needs in place before it starts */
-extern u32 D_8008DB58[];                /* the actors, */
-extern DVECTOR D_80150B78[];            /* where they have to be */
-extern VnmAnim* D_80164BF8[];           /* and with which animation */
-extern u32 D_8016AF38[];                /* and its index */
-extern s32 D_80150BC8[4];               /* minigames that have been played */
-extern GameState D_80164DE8;            /* copy of the state, what gets saved */
-
-s32 func_80025A58(s32 first);
-s32 func_80021804(s32 first);
-s32 func_8002BC04(s32 first);
-s32 func_800280CC(s32 first);
 
 static VnmModule* D_800604C8;
 static s32 D_800604CC;     /* floor rectangles */
@@ -299,17 +292,6 @@ s32 func_80012960(s32 x, s32 y, s32 a, s32 b, s32 c, GameState* saved) {
     return 1;
 }
 
-#define ADD_SPRITE(_sprite, _x, _y, _depth) \
-    list[n].sprite = _sprite;               \
-    list[n].x = _x;                         \
-    list[n].y = _y;                         \
-    list[n].depth = _depth;                 \
-    list[n].brightness = brightness;        \
-    n++
-
-/* Whether point p is in rectangle r. */
-#define IN_RECT(p, r) ((p)->vx >= (r)->x && (p)->vy >= (r)->y && (p)->vx < (r)->x + (r)->w && (p)->vy < (r)->y + (r)->h)
-
 /* Add the sprites of the scene to a list. */
 s32 func_80012D10(DrawSprite* list, u32* count, u8 brightness) {
     u32 n = *count;
@@ -318,9 +300,9 @@ s32 func_80012D10(DrawSprite* list, u32* count, u8 brightness) {
     s32 held;
 
     if (D_80088D20.state == 1) {
-        ADD_SPRITE(D_800604C8->cursorSprites[15], 0, 0, 0);
+        LIST_SPRITE(D_800604C8->cursorSprites[15], 0, 0, 0);
         if (D_80088D20.pointedItem != -1) {
-            ADD_SPRITE(D_800604C8->cursorSprites[D_80088D20.pointedItem + 18], D_80045C78[D_80088D20.pointedItem].x,
+            LIST_SPRITE(D_800604C8->cursorSprites[D_80088D20.pointedItem + 18], D_80045C78[D_80088D20.pointedItem].x,
                        D_80045C78[D_80088D20.pointedItem].y, 1);
         }
         held = 0xFFF0;
@@ -329,19 +311,19 @@ s32 func_80012D10(DrawSprite* list, u32* count, u8 brightness) {
         }
         for (i = 0; i < 50; i++) {
             if (D_80088D20.items[i] && i != held) {
-                ADD_SPRITE(D_800604C8->itemSprites[i * 2], D_80045BB0[i].vx, D_80045BB0[i].vy, 1);
+                LIST_SPRITE(D_800604C8->itemSprites[i * 2], D_80045BB0[i].vx, D_80045BB0[i].vy, 1);
             }
         }
     } else {
         for (i = 0; i < D_800604C8->objectCount; i++) {
             if (D_80088D20.actors[i].animPtr != NULL) {
-                ADD_SPRITE(D_80088D20.actors[i].animPtr->frames[D_80088D20.actors[i].frame],
+                LIST_SPRITE(D_80088D20.actors[i].animPtr->frames[D_80088D20.actors[i].frame],
                            (D_80088D20.actors[i].x >> 16) - D_80088D20.scroll.vx,
                            (D_80088D20.actors[i].y >> 16) - D_80088D20.scroll.vy, D_80088D20.actors[i].y >> 16);
             }
         }
         for (i = 0; i < D_800604C8->layerCount; i++) {
-            ADD_SPRITE(D_800604C8->layerSprites[i], -D_80088D20.scroll.vx, -D_80088D20.scroll.vy,
+            LIST_SPRITE(D_800604C8->layerSprites[i], -D_80088D20.scroll.vx, -D_80088D20.scroll.vy,
                        D_800604C8->layerDepths[i]);
         }
         if (D_80088D20.state == 2) {
@@ -358,26 +340,26 @@ s32 func_80012D10(DrawSprite* list, u32* count, u8 brightness) {
                     n++;
                 }
             }
-            ADD_SPRITE(D_800604C8->cursorSprites[13], D_80088D20.menuPos.vx - D_80088D20.scroll.vx,
+            LIST_SPRITE(D_800604C8->cursorSprites[13], D_80088D20.menuPos.vx - D_80088D20.scroll.vx,
                        D_80088D20.menuPos.vy - D_80088D20.scroll.vy, 500);
             if (D_80088D20.item >= 0) {
-                ADD_SPRITE(D_800604C8->itemSprites[D_80088D20.item * 2], D_80088D20.menuPos.vx - D_80088D20.scroll.vx,
+                LIST_SPRITE(D_800604C8->itemSprites[D_80088D20.item * 2], D_80088D20.menuPos.vx - D_80088D20.scroll.vx,
                            D_80088D20.menuPos.vy - D_80088D20.scroll.vy + 27, 500);
             }
         }
         if (D_80088D20.state == 4) {
-            ADD_SPRITE(D_800604C8->cursorSprites[14], 0, D_800604D8, 500);
+            LIST_SPRITE(D_800604C8->cursorSprites[14], 0, D_800604D8, 500);
             x = 16;
             for (i = 0; i < 50; i++) {
                 if (D_80088D20.shownItems[i]) {
-                    ADD_SPRITE(D_800604C8->menuSprites[i], x, D_800604D8 + 36, 501);
+                    LIST_SPRITE(D_800604C8->menuSprites[i], x, D_800604D8 + 36, 501);
                     x += 32;
                 }
             }
         }
     }
     if (D_80088D20.cursorSprite != 0 && D_80088D20.cursor.vx >= 0) {
-        ADD_SPRITE(D_80088D20.cursorSprite, D_80088D20.cursor.vx - D_80088D20.scroll.vx,
+        LIST_SPRITE(D_80088D20.cursorSprite, D_80088D20.cursor.vx - D_80088D20.scroll.vx,
                    D_80088D20.cursor.vy - D_80088D20.scroll.vy, 1000);
     }
     if (n > 272) {
@@ -2117,8 +2099,6 @@ void func_80017B08(VnmEffect* effects) {
         }
     }
 }
-
-#define RELOCATE(p) (p) = (void*)((u32)(p) + base)
 
 /* Turn the offsets in a loaded module into pointers. */
 void func_80017C18(VnmModule* module) {

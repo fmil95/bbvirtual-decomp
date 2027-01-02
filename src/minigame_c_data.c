@@ -1,3 +1,6 @@
+#include "minigame_c_data.h"
+#include "psyq.h"
+#include "vnm.h"
 #include "minigame.h"
 
 /* Data of the air guitar game: its animations, scenery and tables. */

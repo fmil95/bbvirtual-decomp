@@ -1,4 +1,10 @@
-#include "game.h"
+#include "xa.h"
+#include "psyq.h"
+#include "main.h"
+#include "screen.h"
+#include "pad.h"
+#include "sound.h"
+#include "files.h"
 
 static u32* D_80060504[2]; /* run levels */
 static s32 D_8006050C;     /* and the one in use */
@@ -13,10 +19,6 @@ static u32* D_80060534;    /* ring buffer */
 
 /* Length of each movie */
 u32 D_80045D5C[13] = { 374, 528, 252, 446, 3310, 588, 186, 1807, 1476, 1381, 96, 246, 970 };
-
-s32 func_8001B114();
-s32 func_8001B1B8(u32** frame);
-void func_8001B240();
 
 s32 func_8001ADF4(u8* buf, u32 size) {
     u8* p;

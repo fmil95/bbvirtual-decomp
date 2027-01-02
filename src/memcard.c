@@ -1,98 +1,13 @@
-#include "game.h"
+#include "memcard.h"
+#include "psyq.h"
+#include "main.h"
+#include "scene.h"
+#include "screen.h"
+#include "pad.h"
+#include "pst.h"
+#include "files.h"
 
 /* Saving and loading, and the main menus. */
-
-#define SAVE_FILES 3
-#define SAVE_BLOCKS 3
-#define MAX_RETRIES 10
-
-/* What memcard.mode is */
-enum {
-    MODE_NONE,
-    MODE_TITLE,
-    MODE_MAIN,      /* new game, load, minigames, ... */
-    MODE_MINIGAMES,
-    MODE_MINIGAMES2,
-    MODE_PAUSE,
-    MODE_LOAD,      /* from the main menu */
-    MODE_LOAD_GAME, /* from the pause menu */
-    MODE_SAVE
-};
-
-/* What memcard.step and memcard.message are */
-enum {
-    STEP_ACCEPT,
-    STEP_LIST,
-    STEP_LIST_WAIT,
-    STEP_CHOOSE,
-    STEP_CHOOSE2,
-    STEP_LOAD,
-    STEP_LOAD_WAIT,
-    STEP_CHOOSE_SAVE,
-    STEP_CREATE,
-    STEP_WRITE,
-    STEP_WRITE_WAIT,
-    STEP_OVERWRITE,
-    STEP_UNFORMATTED,
-    STEP_FORMAT_START,
-    STEP_FORMAT,
-    MSG_15,
-    MSG_FORMAT_FAILED,
-    MSG_READ_FAILED,
-    MSG_WRITE_FAILED,
-    MSG_NO_FILES,
-    MSG_20,
-    MSG_FULL,
-    MSG_NO_CARD,
-    MSG_NOT_FORMATTED
-};
-
-/* Header of a file in the memory card */
-typedef struct {
-    char magic[2];
-    u8 type;
-    u8 blocks;
-    u8 title[64]; /* Shift-JIS */
-    u32 reserved[7];
-    u16 clut[16];
-    u8 icon[3][128];
-} SaveHeader;
-
-typedef struct {
-    SaveHeader header;
-    GameState state;
-    u8 pad[0x4980 - sizeof(GameState)];
-} SaveFile;
-
-typedef struct {
-    char name[20];
-    s32 attr;
-    s32 size;
-    void* next;
-    s32 head;
-    char system[4];
-} DIRENTRY;
-
-typedef struct {
-    s32 menu; /* mode to go back to */
-    s16 selected;
-    s32 next; /* step after the card has been accepted */
-    s32 message;
-    s32 step;
-    s32 mode;
-    u8 file;
-    s32 count;                       /* files found */
-    SaveHeader headers[SAVE_FILES];  /* and their headers */
-    char names[SAVE_FILES][21];      /* and names */
-    SaveFile save;
-    DIRENTRY entry;
-    s32 retries;
-} MemCard;
-
-extern MemCard D_8006E6C8;
-
-void func_8001239C();
-void func_8001B378();
 
 /* Title screen */
 MenuItem D_80045D90[8] = {
@@ -287,26 +202,6 @@ static const char D_80010494[SAVE_FILES][21] = {
     "BISLPS-01219EILE2",
     "BISLPS-01219FILE3",
 };
-
-void func_8001B728(Menu* menu, s32 item);
-void func_8001B854(Menu* menu, s32 item);
-void func_8001B8D0(Menu* menu, s32 item);
-void func_8001B94C(Menu* menu, s32 item);
-s32 func_8001BBA4();
-void func_8001C694();
-void func_8001D12C(MenuItem* items);
-
-#define SET_STEP(_step) D_8006E6C8.step = D_8006E6C8.next = D_8006E6C8.message = _step
-#define SET_STEP3(_step) D_8006E6C8.next = D_8006E6C8.step = D_8006E6C8.message = _step
-#define SET_STEP2(_step) D_8006E6C8.step = D_8006E6C8.message = D_8006E6C8.next = _step
-
-#define ADD_SPRITE(_sprite, _x, _y, _depth, _brightness)      \
-    D_8005F6D0[D_8005F6D4].sprite = _sprite;                  \
-    D_8005F6D0[D_8005F6D4].x = _x;                            \
-    D_8005F6D0[D_8005F6D4].y = _y;                            \
-    D_8005F6D0[D_8005F6D4].depth = _depth;                    \
-    D_8005F6D0[D_8005F6D4].brightness = _brightness;          \
-    D_8005F6D4++
 
 void func_8001B314() {
     D_8006E6C8.file = 0;

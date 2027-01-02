@@ -1,4 +1,4 @@
-#include "common.h"
+#include "random.h"
 
 u16 D_800604C0 = 0x5555;
 

@@ -1,19 +1,13 @@
-#include "game.h"
+#include "screen.h"
+#include "psyq.h"
+#include "main.h"
+#include "pad.h"
+#include "pst.h"
+#include "memcard.h"
 
 DrawBuffer* D_8005F71C = NULL; /* buffer being drawn */
 
-extern DrawBuffer D_8006E078[2];
 MenuState D_80045D50 = { NULL, NULL, 0 };
-
-#define ADD_SPRITE(_sprite, _x, _y, _depth, _brightness)      \
-    D_8005F6D0[D_8005F6D4].sprite = _sprite;                  \
-    D_8005F6D0[D_8005F6D4].x = _x;                            \
-    D_8005F6D0[D_8005F6D4].y = _y;                            \
-    D_8005F6D0[D_8005F6D4].depth = _depth;                    \
-    D_8005F6D0[D_8005F6D4].brightness = _brightness;          \
-    D_8005F6D4++
-
-#define MENU_ITEM D_80045D50.menu->items[D_80045D50.selected + 1]
 
 void func_80018774(s32 x0, s32 y0, s32 x1, s32 y1, s32 w, s32 h) {
     RECT rect;

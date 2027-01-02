@@ -1,3 +1,5 @@
+#include "minigame_b_data.h"
+#include "vnm.h"
 #include "minigame.h"
 
 /* Data of the spitting game: its animations, scenery and tables. */

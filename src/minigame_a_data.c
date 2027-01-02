@@ -1,3 +1,5 @@
+#include "minigame_a_data.h"
+#include "vnm.h"
 #include "minigame.h"
 
 /* Data of the tennis game: its animations, scenery and tables. */

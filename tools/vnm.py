@@ -192,13 +192,18 @@ class Module:
                 + f"    {self.ref(u(0x188))}, {self.ref(u(0x18C))}, {self.ref(u(0x190))}, {self.ref(u(0x194))},\n"
                 + f"    {pair(0x198, 'u32')},\n    {pair(0x1A0, 'VnmLoop')},\n    {player},\n}};\n")
 
-    def c_source(self, path: str) -> str:
+    def c_header(self, path: str, name: str) -> str:
+        guard = f"{name.upper()}_H"
+        out = f"#ifndef {guard}\n#define {guard}\n\n/* {path} */\n#include \"vnm.h\"\n\n"
+        out += "".join(f"extern {self.blocks[o][1]} {self.blocks[o][2]};\n" for o in sorted(self.blocks))
+        return out + f"\n#endif /* {guard} */\n"
+
+    def c_source(self, path: str, name: str) -> str:
         self.parse()
         order = sorted(self.blocks)
         if self.u32(0) != 0x1A4D4E56 or self.u32(4) != 0x80000000 or self.u32(8) != len(self.d):
             raise ValueError("not a VNM module")
-        out = f"/* {path} */\n#include \"vnm.h\"\n\n"
-        out += "".join(f"extern {self.blocks[o][1]} {self.blocks[o][2]};\n" for o in order)
+        out = f"/* {path} */\n#include \"overlays/{name}.h\"\n"
         out += "\n" + self.header()
         for o in order:
             _, ctype, decl, body = self.blocks[o]
@@ -264,7 +269,11 @@ def main() -> None:
         if src.exists() and not args.force:
             print(f"{base}: kept {src.relative_to(ROOT)}")
             continue
-        src.write_text(Module(data).c_source(str(rel)))
+        module = Module(data)
+        src.write_text(module.c_source(str(rel), base))
+        hdr = ROOT / "include/overlays" / f"{base}.h"
+        hdr.parent.mkdir(exist_ok=True)
+        hdr.write_text(module.c_header(str(rel), base))
         print(f"{base}: wrote {src.relative_to(ROOT)}")
 
 

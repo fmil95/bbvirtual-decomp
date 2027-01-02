@@ -1,4 +1,5 @@
-#include "game.h"
+#include "pad.h"
+#include "psyq.h"
 
 s32 D_8005F720 = 0;
 s32 D_8005F724 = 0;
@@ -45,25 +46,6 @@ s32 D_8005F7B8 = 0;
 s32 D_8005F7BC = 0;
 s32 D_8005F7C0 = 0;
 s32 D_8005F7C4 = 0;
-
-extern char D_8006E158[];
-
-/* State of a button: 0x8000 = held, 1 = pressed since the last call. */
-#define BUTTON_FUNC(func, mask, pressed)                 \
-    s32 func() {                                         \
-        s32 state = ((D_8005F750 & mask) != 0) << 15;    \
-                                                         \
-        if (pressed) {                                   \
-            state |= 1;                                  \
-        }                                                \
-        pressed = 0;                                     \
-        return state;                                    \
-    }
-
-#define UPDATE_PRESSED(mask, pressed)                                       \
-    if (!pressed && !(last & mask) && (D_8005F750 & mask)) {                \
-        pressed = 1;                                                        \
-    }
 
 void func_800191CC() {
     FntLoad(960, 256);

@@ -1,74 +1,21 @@
+#include "minigame_a.h"
+#include "psyq.h"
+#include "main.h"
+#include "screen.h"
+#include "pad.h"
+#include "pst.h"
+#include "sound.h"
+#include "files.h"
+#include "random.h"
 #include "minigame.h"
+#include "minigame_a_data.h"
+#include "minigame_b_data.h"
 
 /*
  * The tennis game: shoot balls at the players.
  */
 
-/* Sprite.kind */
-#define KIND_NONE 0
-#define KIND_CURSOR 1
-#define KIND_BALL 2
-#define KIND_BONUS 3 /* gives faster shooting */
-#define KIND_WALKER 4
-#define KIND_BACK 5
-#define KIND_FRONT 6
-#define KIND_RETURN 7 /* ball shot back */
-#define KIND_BUTTON 2 /* on the title screen */
-
-typedef struct {
-    s32 kind;
-    s32 x, y;
-    s32 unkC[2];
-    Anim* anim;
-    u32 frame;
-    s32 timer;
-    u32 state;
-    u16 unk24;
-    s16 wait;
-    f32 dx, dy;
-    f32 fx, fy;
-    s32 targetX, targetY;
-    s32 steps; /* until the next stage */
-    s32 stage;
-    s32 right; /* faces right */
-} Sprite;
-
-/* The screens; they differ from the other games. */
-#define SCREEN_OVER_A 2
-
-extern Anim D_8004721C; /* bonus */
-extern Anim D_8004723C;
-extern Anim D_8004725C;
-extern Anim D_8004727C;
-extern Anim D_8004729C;
-extern Anim D_800472BC; /* cursor */
-extern Anim D_800472DC; /* ball */
-extern Anim D_800472FC; /* life */
-extern Anim D_8004731C;
-extern Anim D_8004733C;
-extern Anim D_8004735C;
-extern Anim D_8004737C; /* players */
-extern Anim D_8004739C;
-extern Anim D_8004747C; /* faster shooting */
-extern Anim D_8004749C; /* digits */
-extern Anim D_800474BC;
-extern Anim D_800474DC;
-extern Anim D_800474FC;
-extern Anim D_8004751C; /* title screen */
-extern Anim D_8004753C;
-extern Anim D_8004755C;
-extern Scenery D_8004757C;
-extern s32 D_800475C0[14]; /* position in each frame of the players in front */
-extern s32 D_800475F8[14];
-extern Anim* D_80047630[3]; /* players in front, facing right */
-extern Anim* D_8004763C[3]; /* and left */
-extern s32 D_80047668[6]; /* sounds */
-extern s32 D_80047680[5];
-extern s32 D_80047694[];
-extern u8 D_80048684[28]; /* sound of each voice, of the spitting game */
-extern s32 D_8005FC08[2];
-
-static Sprite* D_8006053C;
+static TennisSprite* D_8006053C;
 static u32 D_80060540; /* sprites */
 static s32 D_80060544;
 static s32 D_80060548; /* game over */
@@ -92,11 +39,6 @@ static s32 D_8006058C; /* game over sound is playing */
 static s32 D_80060590; /* start sound was played */
 static s32 D_80060594; /* time until the game over screen closes */
 u32 D_80060724; /* screen */
-
-s32 func_8002168C();
-void func_800216DC();
-s32 func_8002170C(s32* i);
-void func_80020EA4(s32 x, s32 y, u32 frame);
 
 /* Set up the game. */
 void func_8001D864() {
@@ -222,7 +164,7 @@ s32 func_8001DB0C() {
         return 0;
     }
     D_80060574 = 0;
-    D_8006053C = (Sprite*)&D_80150BF0;
+    D_8006053C = (TennisSprite*)&D_80150BF0;
     D_80060724 = SCREEN_TITLE;
     func_8001D990();
     func_8001DAA8();
@@ -253,7 +195,7 @@ s32 func_8001DC38(s32 x, s32 y, s32 buttons) {
                 D_8006053C[i].timer = D_800472DC.durations[0];
                 D_8006053C[i].x = 160;
                 D_8006053C[i].y = 240;
-                D_8006053C[i].kind = KIND_BALL;
+                D_8006053C[i].kind = KIND_TENNIS_BALL;
                 D_8006053C[i].targetX = x;
                 D_8006053C[i].targetY = y;
                 D_8006053C[i].steps = 12;
@@ -401,18 +343,6 @@ s32 func_8001E154(DrawSprite* list, u32 value, s32 x, s32 y, u32* count) {
     return x;
 }
 
-/* Blink, and then disappear. */
-#define BLINK(hit)                                \
-    if (D_8006053C[i].state == hit) {             \
-        D_8006053C[i].wait--;                     \
-        if (D_8006053C[i].wait & 1) {             \
-            list[n].y = 600;                      \
-        }                                         \
-        if (D_8006053C[i].wait == 0) {            \
-            D_8006053C[i].kind = KIND_NONE;       \
-        }                                         \
-    }
-
 /* Add the sprites of the game to a list. */
 s32 func_8001E2AC(DrawSprite* list, u32* count) {
     u32 n;
@@ -429,7 +359,7 @@ s32 func_8001E2AC(DrawSprite* list, u32* count) {
                 case KIND_CURSOR:
                     list[n].depth = 3000;
                     break;
-                case KIND_BALL:
+                case KIND_TENNIS_BALL:
                     list[n].depth = 550;
                     if (D_8006053C[i].frame == 0) {
                         n++;
@@ -569,7 +499,7 @@ void func_8001ECD4() {
 
     for (i = 0; i < 256; i++) {
         switch (D_8006053C[i].kind) {
-            case KIND_BALL:
+            case KIND_TENNIS_BALL:
                 func_8001F288(i);
                 break;
             case KIND_BONUS:
@@ -664,13 +594,6 @@ void func_8001ECD4() {
     }
 }
 
-/* Move a ball. */
-#define MOVE(i)                                     \
-    D_8006053C[i].fx -= D_8006053C[i].dx;           \
-    D_8006053C[i].x = D_8006053C[i].fx;             \
-    D_8006053C[i].fy -= D_8006053C[i].dy;           \
-    D_8006053C[i].y = D_8006053C[i].fy;
-
 /* Run a frame of a ball. */
 void func_8001F288(s32 i) {
     D_8006053C[i].timer--;
@@ -717,36 +640,9 @@ void func_8001F288(s32 i) {
     MOVE(i)
 }
 
-#define HIT_VARS                \
-    VnmRect* box;               \
-    VnmRect* box2;              \
-    s32 ax0, ax1, ay0, ay1;     \
-    s32 x0, x1, y0, y1;         \
-    s32 n;
-
-/* Look for a ball hitting sprite i. */
-#define FOR_EACH_BALL(i, _hitboxes)                 \
-    box = _hitboxes[D_8006053C[i].frame];           \
-    ax0 = D_8006053C[i].x + box->x;                 \
-    ax1 = ax0 + box->w;                             \
-    ay0 = D_8006053C[i].y + box->y;                 \
-    ay1 = ay0 + box->h;                             \
-    do {                                            \
-        box2 = D_800472DC.hitboxes[D_8006053C[n].frame]; \
-        x0 = D_8006053C[n].x + box2->x;             \
-        x1 = x0 + box2->w;                          \
-        y0 = D_8006053C[n].y + box2->y;             \
-        y1 = y0 + box2->h;
-
-#define HIT (x1 >= ax0 && ax1 >= x0 && y1 >= ay0 && ay1 >= y0)
-
-#define END_FOR_EACH_BALL                           \
-        n++;                                        \
-    } while (func_8002170C(&n));
-
 /* Run a frame of the bonus. */
 void func_8001F5A0(s32 i) {
-    HIT_VARS
+    BALL_HIT_VARS
 
     switch (D_8006053C[i].state) {
         case 0:
@@ -858,7 +754,7 @@ void func_8001F5A0(s32 i) {
 
 /* Run a frame of a player walking. */
 void func_8001FB40(s32 i) {
-    HIT_VARS
+    BALL_HIT_VARS
 
     switch (D_8006053C[i].state) {
         case 0:
@@ -1023,7 +919,7 @@ void func_8001FB40(s32 i) {
 
 /* Run a frame of a player at the back. */
 void func_8002041C(s32 i) {
-    HIT_VARS
+    BALL_HIT_VARS
 
     switch (D_8006053C[i].state) {
         case 0:
@@ -1095,7 +991,7 @@ void func_8002041C(s32 i) {
 
 /* Run a frame of a player in front. */
 void func_800207FC(s32 i) {
-    HIT_VARS
+    BALL_HIT_VARS
 
     switch (D_8006053C[i].state) {
         case 0:
@@ -1319,7 +1215,7 @@ void func_800216DC() {
 
 /* Find a ball, starting at sprite i. */
 s32 func_8002170C(s32* i) {
-    while (D_8006053C[*i].kind != KIND_BALL && *i != D_80060540) {
+    while (D_8006053C[*i].kind != KIND_TENNIS_BALL && *i != D_80060540) {
         (*i)++;
     }
     return *i != D_80060540;

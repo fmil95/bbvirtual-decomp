@@ -1,83 +1,23 @@
+#include "minigame_b.h"
+#include "psyq.h"
+#include "vnm.h"
+#include "main.h"
+#include "screen.h"
+#include "pad.h"
+#include "pst.h"
+#include "sound.h"
+#include "files.h"
+#include "random.h"
 #include "minigame.h"
+#include "minigame_a.h"
+#include "minigame_c.h"
+#include "minigame_b_data.h"
 
 /*
  * The spitting game: spit from the roof of the school.
  */
 
-/* Sprite.kind */
-#define KIND_NONE 0
-#define KIND_PLAYER 1
-#define KIND_FLAG 2
-#define KIND_SPIT 3
-#define KIND_BIRD 4
-#define KIND_PLANE 5
-#define KIND_WINDOW 6
-#define KIND_BALL 7
-#define KIND_MARK 8     /* where the spit will land */
-#define KIND_TARGET 9
-#define KIND_CHOICE 11  /* on the title screen */
-
-#define BIG_SPIT 17
-
-typedef struct {
-    u32 kind;
-    s32 x, y;
-    s32 dx, dy;
-    Anim* anim;
-    u32 frame;
-    s32 timer;
-    u32 state;
-    u16 type;  /* of spit: 0 or BIG_SPIT */
-    u16 power;
-} Sprite;
-
-#define NONE 0x7F00
-
-#define REMOVE(i)                       \
-    D_80060598[i].kind = KIND_NONE;     \
-    D_80060598[i].anim = &D_8004826C;   \
-    D_80060598[i].frame = 0;
-
-extern Anim D_800481AC; /* players */
-extern Anim D_800481CC;
-extern Anim D_800481EC; /* bird */
-extern Anim D_8004820C; /* plane */
-extern Anim D_8004822C; /* flag */
-extern Anim D_8004824C; /* spit */
-extern Anim D_8004826C; /* empty */
-extern Anim D_8004828C; /* window */
-extern Anim D_800482AC;
-extern Anim D_800482CC; /* digits */
-extern Anim D_800482EC;
-extern Anim D_8004830C;
-extern Anim D_8004832C;
-extern Anim D_8004834C;
-extern Anim D_8004836C;
-extern Anim D_8004838C;
-extern Anim D_800483AC; /* ball */
-extern Anim D_800483CC; /* mark */
-extern Anim D_800483EC; /* target */
-extern Anim D_8004840C; /* big spit */
-extern Anim D_8004842C;
-extern Anim D_8004844C; /* title screen */
-extern Anim D_8004846C;
-extern Anim D_8004848C;
-extern Anim D_800484AC;
-extern Anim D_800484CC;
-extern Scenery D_800484EC;
-extern s32 D_80048530[15]; /* speed of the spit */
-extern s32 D_8004856C[8];  /* speed of the ball in each direction */
-extern s32 D_8004858C[8];
-extern s32 D_800485AC[54]; /* position in each frame of the window */
-extern s32 D_800486A0[13]; /* sounds */
-extern s32 D_800486D4[10];
-extern s32 D_800486FC[4];
-extern s32 D_8004870C[8];
-extern s32 D_8004872C[5];
-extern s32 D_80048740[10]; /* points needed in each level */
-extern s32 D_80048768[10]; /* and seconds */
-
-static Sprite* D_80060598;
+static SpitSprite* D_80060598;
 static u32 D_8006059C; /* sprites */
 static s32 D_800605A0; /* game over sound is playing */
 static s32 D_800605A4; /* time until the game over screen closes */
@@ -118,11 +58,6 @@ static s32* D_8006062C; /* sounds of the player */
 static s32 D_80060630;
 static s32* D_80060634; /* after hitting something */
 static s32 D_80060638;
-
-u32 func_800258CC(u32 i);
-u32 func_8002593C();
-void func_8002598C();
-void func_800259FC();
 
 /* Remove all sprites. */
 void func_80021B3C() {
@@ -310,7 +245,7 @@ s32 func_80021FE0() {
     if (!func_80019C54(D_80095378, sizeof(D_80095378))) {
         return 0;
     }
-    D_80060598 = (Sprite*)&D_80150BF0;
+    D_80060598 = (SpitSprite*)&D_80150BF0;
     D_80060628 = SCREEN_TITLE;
     D_800605A8 = 0;
     func_80021DB8();
@@ -379,18 +314,6 @@ s32 func_800221DC(s32 x, s32 y, s32 buttons) {
     }
     return 1;
 }
-
-#define ANIMATE(i)                                                                             \
-    D_80060598[i].timer--;                                                                     \
-    if (D_80060598[i].timer == 0) {                                                            \
-        D_80060598[i].frame++;                                                                 \
-        if (D_80060598[i].frame >= D_80060598[i].anim->count) {                                \
-            D_80060598[i].frame = 0;                                                           \
-            D_80060598[i].timer = D_80060598[i].anim->durations[0];                            \
-        } else {                                                                               \
-            D_80060598[i].timer = D_80060598[i].anim->durations[D_80060598[i].frame];          \
-        }                                                                                      \
-    }
 
 /* Run a frame of the game over screen. */
 s32 func_80022318(s32 x, s32 y, s32 buttons) {
@@ -1048,39 +971,9 @@ void func_800240A8(s32 i) {
     }
 }
 
-/* Check for spit in some frames hitting sprite i. */
-#define FOR_EACH_HIT(i, _anim, first, last)                                                  \
-    box = _anim.hitboxes[D_80060598[i].frame];                                               \
-    ax0 = D_80060598[i].x + box->x;                                                          \
-    ax1 = ax0 + box->w;                                                                      \
-    ay0 = D_80060598[i].y + box->y;                                                          \
-    ay1 = ay0 + box->h;                                                                      \
-    do {                                                                                     \
-        box2 = D_8004824C.hitboxes[D_80060598[n].frame];                                      \
-        x0 = D_80060598[n].x + box2->x;                                                      \
-        x1 = x0 + box2->w;                                                                   \
-        y0 = D_80060598[n].y + box2->y;                                                      \
-        y1 = y0 + box2->h;                                                                   \
-        if (D_80060598[n].frame >= first && D_80060598[n].frame <= last && x1 >= ax0 && ax1 >= x0 && y1 >= ay0 && \
-            ay1 >= y0) {                                                                     \
-            func_8002598C();
-
-#define HIT_VARS                \
-    VnmRect* box;               \
-    VnmRect* box2;              \
-    s32 ax0, ax1, ay0, ay1;     \
-    s32 x0, x1, y0, y1;         \
-    u32 n;
-
-#define END_FOR_EACH_HIT                 \
-        }                                \
-        n++;                             \
-        n = func_800258CC(n);            \
-    } while (n != NONE);
-
 /* Run a frame of the bird. */
 void func_80024158(s32 i) {
-    HIT_VARS
+    SPIT_HIT_VARS
     u32 frame;
 
     D_80060598[i].x += D_80060598[i].dx;
@@ -1111,7 +1004,7 @@ void func_80024158(s32 i) {
 
 /* Run a frame of the plane. */
 void func_800243FC(s32 i) {
-    HIT_VARS
+    SPIT_HIT_VARS
     u32 frame;
 
     D_80060598[i].x += D_80060598[i].dx;
@@ -1142,7 +1035,7 @@ void func_800243FC(s32 i) {
 
 /* Run a frame of the window. */
 void func_8002469C(s32 i) {
-    HIT_VARS
+    SPIT_HIT_VARS
     s32 frame;
 
     if (D_80060598[i].timer-- == 0) {
@@ -1176,7 +1069,7 @@ void func_8002469C(s32 i) {
 
 /* Run a frame of the ball. */
 void func_80024968(s32 i) {
-    HIT_VARS
+    SPIT_HIT_VARS
     u32 frame;
 
     D_80060598[i].x += D_80060598[i].dx;
@@ -1228,17 +1121,9 @@ void func_80024BEC(s32 i) {
     }
 }
 
-#define WALK(i, first, last, _dx, _dy)                                \
-    D_80060598[i].frame = first;                                      \
-    D_800605CC = first;                                               \
-    D_800605D0 = last;                                                \
-    D_80060598[i].dx = _dx;                                           \
-    D_80060598[i].dy = _dy;                                           \
-    D_80060598[i].timer = D_800483EC.durations[first];
-
 /* Run a frame of the target. */
 s32 func_80024D30(s32 i) {
-    HIT_VARS
+    SPIT_HIT_VARS
     s32 r;
     s32 frame;
 

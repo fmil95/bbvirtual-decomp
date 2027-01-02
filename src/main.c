@@ -1,6 +1,14 @@
-#include "game.h"
-
-extern DrawSprite D_80060738[];
+#include "main.h"
+#include "psyq.h"
+#include "vnm.h"
+#include "scene.h"
+#include "screen.h"
+#include "pad.h"
+#include "pst.h"
+#include "sound.h"
+#include "xa.h"
+#include "memcard.h"
+#include "files.h"
 
 char D_80045A88[256] = ".\\"; /* unused, like the two below */
 char D_80045B88[20] = "Beavis & Butt-head";

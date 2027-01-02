@@ -24,6 +24,10 @@ typedef struct {
     u16 w, h;
 } VnmRect;
 
+/* Whether point p is in rectangle r. */
+#define IN_RECT(p, r) \
+    ((p)->vx >= (r)->x && (p)->vy >= (r)->y && (p)->vx < (r)->x + (r)->w && (p)->vy < (r)->y + (r)->h)
+
 /* One screen of the scene, and where walking off it leads. */
 typedef struct {
     DVECTOR scroll;

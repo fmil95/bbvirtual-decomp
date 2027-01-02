@@ -1,11 +1,8 @@
-#include "game.h"
-
-/* 20.12 fixed point */
-typedef s32 Fixed;
+#include "files.h"
+#include "psyq.h"
+#include "sound.h"
 
 s32 D_8005F7FC = 0;
-
-extern char D_800738D8[]; /* file name buffer */
 
 char* func_8001D390(s32 scene) {
     sprintf(D_800738D8, "\\ROOM\\%02d\\SND%.4d.VH;1", scene, scene);

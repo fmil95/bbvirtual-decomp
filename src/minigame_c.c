@@ -1,97 +1,27 @@
+#include "minigame_c.h"
+#include "psyq.h"
+#include "vnm.h"
+#include "main.h"
+#include "screen.h"
+#include "pad.h"
+#include "pst.h"
+#include "sound.h"
+#include "files.h"
 #include "minigame.h"
+#include "minigame_b.h"
+#include "minigame_c_data.h"
 
 /*
  * The air guitar: play notes with one of three guitars, record them and play
  * them back.
  */
 
-typedef struct {
-    s32 visible;
-    s32 x, y;
-    s32 unkC, unk10;
-    Anim* anim;
-    u32 frame;
-    s32 timer;
-    s32 unk20[2];
-} Sprite;
-
-typedef struct {
-    u8 note; /* NOTE_OFF, NOTE_END or key */
-    u16 time; /* until the next one */
-} Note;
-
-typedef struct {
-    s32 magic; /* "AIRG" */
-    Note notes[2049];
-} Song;
-
-#define NOTE_OFF 0xFE
-#define NOTE_END 0xFF
-#define SONG_LENGTH 15000
-
-/* D_8005FF80 */
-enum {
-    MODE_STOP,
-    MODE_PLAY,
-    MODE_RECORD,
-    MODE_OVERDUB
-};
-
-/* Time in units of 1/1000 s */
-#define TIME (VSync(-1) * 50 / 3)
-
-#define IN_RECT(p, r) \
-    ((p)->vx >= (r)->x && (p)->vy >= (r)->y && (p)->vx < (r)->x + (r)->w && (p)->vy < (r)->y + (r)->h)
-
-extern Anim D_80048AC4;
-extern Anim D_80048B24;
-extern Anim D_80048B44;
-extern Anim D_80048B64;
-extern Anim D_80048B84;
-extern Anim D_80048BA4;
-extern Anim D_80048BC4;
-extern Anim D_80048BE4;
-extern Anim D_80048C24;
-extern Anim D_80048C44;
-extern Anim D_80048C64;
-extern Anim D_80048C84;
-extern Anim D_80048CA4;
-extern Anim D_80048CC4;
-extern Anim D_80048CE4;
-extern Anim D_80048D04;
-extern Anim D_80048D24;
-extern Anim D_80048D44;
-extern Anim D_80048D64;
-extern Anim D_80048D84;
-extern Anim D_80048DA4;
-extern Anim D_80048DC4;
-extern Anim D_80048DE4;
-extern Anim D_80048E04;
-extern Anim D_80048E24;
-extern Anim D_80048E44;
-extern Anim D_80048E64;
-extern Anim D_80048E84;
-extern Anim D_80048EA4;
-extern Anim D_80048EC4;
-extern Anim D_80048EE4;
-extern Anim D_80048F04;
-extern Anim D_80048F24;
-extern Anim D_80048F44;
-extern Anim D_80048F64;
-extern Anim D_80048F84;
-extern Scenery D_80048FA4;
-extern Key D_80048FE8[13];
-extern VnmRect D_80049084[11]; /* buttons */
-extern DVECTOR D_800490DC[56]; /* positions of the sprites */
-extern KeySprite D_800491BC[13]; /* pressed keys */
-extern HandSprite D_80049258[13]; /* hand on the guitar for each key */
-static Sprite* D_8006063C;
+static GuitarSprite* D_8006063C;
 static u32 D_80060640; /* sprites */
 static VnmRect D_80060644; /* handle of the slider */
 static u16 D_8006064C;
 static u16 D_80060650;
 static s32 D_80060654; /* 0 = title screen, 1 = playing */
-extern Song D_800739D8;
 
 u8 D_8005FF80 = MODE_STOP;
 s32 D_8005FF84 = 0;
@@ -121,9 +51,6 @@ u8 D_8005FFCF = 0;
 s32 D_8005FFD0 = 0;      /* title music is playing */
 u32 D_8005FFD4 = 0;      /* time of the last blink */
 
-void func_800279E8(u8 note);
-void func_80027D6C(u8 note);
-
 s32 func_80025CC8() {
     if (!func_8001A558(func_8001D390(30), D_8008DB78, sizeof(D_8008DB78))) {
         return 0;
@@ -140,7 +67,7 @@ s32 func_80025CC8() {
     if (!func_80019C54(D_80095378, sizeof(D_80095378))) {
         return 0;
     }
-    D_8006063C = (Sprite*)&D_80150BF0;
+    D_8006063C = (GuitarSprite*)&D_80150BF0;
     D_80060654 = 0;
     func_80026468();
     func_800277B0(0);
@@ -321,26 +248,6 @@ void func_80026468() {
     }
 }
 
-#define MOVE_LEVEL(level, target)                 \
-    if (level < target - 2) {                     \
-        level++;                                  \
-    } else if (level > target + 1) {              \
-        level--;                                  \
-    } else {                                      \
-        step = rand() & 3;                        \
-        if (step > 2) {                           \
-            step = 2;                             \
-        }                                         \
-        step--;                                   \
-        if (step < 0 && level == 0) {             \
-            step = -step;                         \
-        }                                         \
-        if (step > 0 && level == 11) {            \
-            step = -step;                         \
-        }                                         \
-        level += step;                            \
-    }
-
 /* Run a frame of the game. */
 s32 func_800264B4(s32 x, s32 y, s32 buttons) {
     DVECTOR pos;
@@ -351,7 +258,7 @@ s32 func_800264B4(s32 x, s32 y, s32 buttons) {
     u16 position;
     s32 blink;
     u8 guitar;
-    Sprite* sprite;
+    GuitarSprite* sprite;
 
     now = TIME;
     if (D_8005FF80 == MODE_PLAY) {
