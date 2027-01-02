@@ -532,7 +532,7 @@ void func_80013538(s32 click)
     {
         for (i = 0; i < D_800604C8->eventCount; i++)
         {
-            if (func_800177F4(&D_800604C8->events[i]))
+            if (func_800177F4(D_800604C8->events[i].cond))
             {
                 D_80088D20.event = &D_800604C8->events[i];
                 D_80088D20.cursorSprite = 0;
@@ -753,7 +753,7 @@ void func_80013CF4(s32 click)
     {
         for (i = 0; i < D_800604C8->eventCount; i++)
         {
-            if (func_800177F4(&D_800604C8->events[i]))
+            if (func_800177F4(D_800604C8->events[i].cond))
             {
                 none = 0;
                 if (click)
@@ -794,7 +794,7 @@ void func_80013CF4(s32 click)
         D_80088D20.background--;
         for (i = 0; i < D_800604C8->eventCount; i++)
         {
-            if (func_8001769C(&D_800604C8->events[i], D_80088D20.background + 1))
+            if (func_8001769C(D_800604C8->events[i].cond, D_80088D20.background + 1))
             {
                 none = 0;
                 if (click)
@@ -821,7 +821,7 @@ void func_80013CF4(s32 click)
         D_80088D20.background++;
         for (i = 0; i < D_800604C8->eventCount; i++)
         {
-            if (func_8001769C(&D_800604C8->events[i], D_80088D20.background - 1))
+            if (func_8001769C(D_800604C8->events[i].cond, D_80088D20.background - 1))
             {
                 none = 0;
                 if (click)

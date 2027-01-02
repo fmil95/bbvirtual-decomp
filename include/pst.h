@@ -85,6 +85,6 @@ void func_8001A4B4();
 void func_8001A4DC();
 void func_8001A50C();
 void func_8001A54C(s32 arg0);
-u32* func_8001A558(char* name, u32* buf, u32 size);
+u32* func_8001A558(char* name, void* buf, u32 size);
 
 #endif /* PST_H */

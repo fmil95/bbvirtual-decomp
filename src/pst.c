@@ -264,7 +264,7 @@ void func_8001A54C(s32 arg0)
 }
 
 /* Read a file from the disc. */
-u32* func_8001A558(char* name, u32* buf, u32 size)
+u32* func_8001A558(char* name, void* buf, u32 size)
 {
     DslFILE file;
     u8 result[8];

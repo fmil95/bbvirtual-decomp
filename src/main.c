@@ -37,8 +37,8 @@ void func_80011BA0(char* fmt, ...)
 s32 func_80011BB8(s32 scene)
 {
     func_8001A8E8();
-    if (func_8001A558(func_8001D390(scene), (u32*)D_8008DB78, 0x7800)
-        && func_8001A558(func_8001D3D4(scene), (u32*)D_80095378, 0xBB800) && func_8001A870(D_8008DB78, D_80095378))
+    if (func_8001A558(func_8001D390(scene), D_8008DB78, 0x7800)
+        && func_8001A558(func_8001D3D4(scene), D_80095378, 0xBB800) && func_8001A870(D_8008DB78, D_80095378))
     {
         return 1;
     }
@@ -48,7 +48,7 @@ s32 func_80011BB8(s32 scene)
 /* Load a scene's sprites. */
 s32 func_80011C50(s32 scene)
 {
-    if (func_8001A558(func_8001D418(scene), (u32*)D_80095378, 0xBB800) && func_80019C54(D_80095378, 0xBB800))
+    if (func_8001A558(func_8001D418(scene), D_80095378, 0xBB800) && func_80019C54(D_80095378, 0xBB800))
     {
         return 1;
     }
@@ -58,7 +58,7 @@ s32 func_80011C50(s32 scene)
 /* Load a scene's module. */
 s32 func_80011CB0(s32 scene)
 {
-    if (func_8001A558(func_8001D45C(scene), (u32*)&D_80150BF0, 0x14000))
+    if (func_8001A558(func_8001D45C(scene), &D_80150BF0, 0x14000))
     {
         func_80017C18(&D_80150BF0);
         return 1;
@@ -172,7 +172,7 @@ s32 func_80011EE8()
     {
         return 0;
     }
-    if (!func_8001A558(func_8001D4E0(), (u32*)D_8007E778, 0xA000))
+    if (!func_8001A558(func_8001D4E0(), D_8007E778, 0xA000))
     {
         return 0;
     }
