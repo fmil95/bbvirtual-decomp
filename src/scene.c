@@ -1130,6 +1130,15 @@ void func_80014D58(Actor* actor)
     }
     else
     {
+#ifdef PLATFORM_PC
+        /* the PS1 looks at the size before it has it: at whatever the stack had */
+        rect.w = rect.h = 0;
+        if (D_80088D20.player->animPtr != NULL)
+        {
+            rect.w = D_80088D20.player->animPtr->base[D_80088D20.player->frame].w;
+            rect.h = D_80088D20.player->animPtr->base[D_80088D20.player->frame].h;
+        }
+#endif
         if (D_80088D20.player->animPtr != NULL && rect.w != 0 && rect.h != 0)
         {
             rect.w = D_80088D20.player->animPtr->base[D_80088D20.player->frame].w;

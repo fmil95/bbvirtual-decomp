@@ -109,7 +109,11 @@ typedef struct
 #define setcode(p, _code) (((P_TAG*)(p))->code = (u8)(_code))
 #define setaddr(p, _addr) (((P_TAG*)(p))->addr = (u32)(_addr))
 #define getaddr(p) (u32)(((P_TAG*)(p))->addr)
+#ifdef PLATFORM_PC
+#define addPrim(ot, p) setaddr(p, getaddr(ot)), setaddr(ot, PC_LINK(p))
+#else
 #define addPrim(ot, p) setaddr(p, getaddr(ot)), setaddr(ot, p)
+#endif
 #define getTPage(tp, abr, x, y) \
     ((((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3FF) >> 6) | (((y) & 0x200) << 2))
 #define getClut(x, y) (((y) << 6) | (((x) >> 4) & 0x3F))

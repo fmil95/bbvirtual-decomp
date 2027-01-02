@@ -1990,8 +1990,13 @@ s32 func_8002B404(DrawSprite* list, u32* count)
 {
     RECT screen;
     RECT rect;
+#ifdef PLATFORM_PC
+    static POLY_FT4 poly; /* primitives are found by their distance from the program */
+    static u32 ot;
+#else
     POLY_FT4 poly;
     u32 ot;
+#endif
     s32 x, y;
     s32 x0, y0, x1, y1;
 

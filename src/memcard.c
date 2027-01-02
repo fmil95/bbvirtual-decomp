@@ -768,6 +768,9 @@ void func_8001C35C()
     {
         if (result == McErrNone)
         {
+#ifdef PLATFORM_PC
+            pc_state_from_card(&D_8006E6C8.save.state);
+#endif
             D_80060734 = &D_8006E6C8.save.state;
             func_8001B510();
         }
@@ -814,6 +817,9 @@ void func_8001C478()
         if (!func_8001BBA4())
         {
             D_8006E6C8.save.state = D_80088D20;
+#ifdef PLATFORM_PC
+            pc_state_to_card(&D_8006E6C8.save.state);
+#endif
             if (func_8001BD1C(D_80010494[D_8006E6C8.selected]))
             {
                 SET_STEP(STEP_OVERWRITE);
