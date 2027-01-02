@@ -10,21 +10,25 @@
 #include "minigame.h"
 
 /* Air guitar: where to draw a pressed key, and the hand that plays it. */
-typedef struct {
+typedef struct
+{
     s32 x, y, frame;
 } KeySprite;
 
-typedef struct {
+typedef struct
+{
     s32 frame;
     s32 flash;
 } HandSprite;
 
-typedef struct {
+typedef struct
+{
     s32 note;
     VnmRect rect;
 } Key;
 
-typedef struct {
+typedef struct
+{
     s32 visible;
     s32 x, y;
     s32 unkC, unk10;
@@ -34,12 +38,14 @@ typedef struct {
     s32 unk20[2];
 } GuitarSprite;
 
-typedef struct {
+typedef struct
+{
     u8 note; /* NOTE_OFF, NOTE_END or key */
     u16 time; /* until the next one */
 } Note;
 
-typedef struct {
+typedef struct
+{
     s32 magic; /* "AIRG" */
     Note notes[2049];
 } Song;
@@ -49,31 +55,40 @@ typedef struct {
 #define SONG_LENGTH 15000
 
 /* D_8005FF80 */
-enum {
+enum
+{
     MODE_STOP,
     MODE_PLAY,
     MODE_RECORD,
     MODE_OVERDUB
 };
 
-#define MOVE_LEVEL(level, target)                 \
-    if (level < target - 2) {                     \
-        level++;                                  \
-    } else if (level > target + 1) {              \
-        level--;                                  \
-    } else {                                      \
-        step = rand() & 3;                        \
-        if (step > 2) {                           \
-            step = 2;                             \
-        }                                         \
-        step--;                                   \
-        if (step < 0 && level == 0) {             \
-            step = -step;                         \
-        }                                         \
-        if (step > 0 && level == 11) {            \
-            step = -step;                         \
-        }                                         \
-        level += step;                            \
+#define MOVE_LEVEL(level, target)    \
+    if (level < target - 2)          \
+    {                                \
+        level++;                     \
+    }                                \
+    else if (level > target + 1)     \
+    {                                \
+        level--;                     \
+    }                                \
+    else                             \
+    {                                \
+        step = rand() & 3;           \
+        if (step > 2)                \
+        {                            \
+            step = 2;                \
+        }                            \
+        step--;                      \
+        if (step < 0 && level == 0)  \
+        {                            \
+            step = -step;            \
+        }                            \
+        if (step > 0 && level == 11) \
+        {                            \
+            step = -step;            \
+        }                            \
+        level += step;               \
     }
 
 extern Song D_800739D8;

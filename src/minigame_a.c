@@ -176,38 +176,27 @@ VnmRect* D_800469C8[4] = { &D_8005F800, &D_8005F808, &D_8005F810, &D_8005F818 };
 VnmRect* D_800469D8[6] = { &D_8005F820, &D_8005F828, &D_8005F830, &D_8005F838, &D_8005F840, &D_8005F848 };
 VnmRect* D_800469F0[6] = { &D_8005F850, &D_8005F858, &D_8005F860, &D_8005F868, &D_8005F870, &D_8005F870 };
 
-VnmRect* D_80046A08[9] = {
-    &D_8005F878, &D_8005F880, &D_8005F888, &D_8005F890, &D_8005F898, &D_8005F8A0, &D_8005F8A8, &D_8005F8B0,
-    &D_8005F8B8,
-};
+VnmRect* D_80046A08[9] = { &D_8005F878, &D_8005F880, &D_8005F888, &D_8005F890, &D_8005F898, &D_8005F8A0, &D_8005F8A8,
+    &D_8005F8B0, &D_8005F8B8 };
 
-VnmRect* D_80046A2C[34] = {
-    &D_8005F8C0, &D_8005F8C8, &D_8005F8D0, &D_8005F8D8, &D_8005F8E0, &D_8005F8E8, &D_8005F8F0, &D_8005F8F8,
-    &D_8005F900, &D_8005F908, &D_8005F910, &D_8005F918, &D_8005F920, &D_8005F928, &D_8005F930, &D_8005F938,
-    &D_8005F940, &D_8005F948, &D_8005F950, &D_8005F958, &D_8005F960, &D_8005F968, &D_8005F970, &D_8005F978,
-    &D_8005F930, &D_8005F980, &D_8005F988, &D_8005F990, &D_8005F998, &D_8005F9A0, &D_8005F9A8, &D_8005F9B0,
-    &D_8005F900, &D_8005F9B8,
-};
+VnmRect* D_80046A2C[34] = { &D_8005F8C0, &D_8005F8C8, &D_8005F8D0, &D_8005F8D8, &D_8005F8E0, &D_8005F8E8, &D_8005F8F0,
+    &D_8005F8F8, &D_8005F900, &D_8005F908, &D_8005F910, &D_8005F918, &D_8005F920, &D_8005F928, &D_8005F930, &D_8005F938,
+    &D_8005F940, &D_8005F948, &D_8005F950, &D_8005F958, &D_8005F960, &D_8005F968, &D_8005F970, &D_8005F978, &D_8005F930,
+    &D_8005F980, &D_8005F988, &D_8005F990, &D_8005F998, &D_8005F9A0, &D_8005F9A8, &D_8005F9B0, &D_8005F900,
+    &D_8005F9B8 };
 
-VnmRect* D_80046AB4[14] = {
-    &D_8005F9C0, &D_8005F9C8, &D_8005F9D0, &D_8005F9D8, &D_8005F9E0, &D_8005F9E8, &D_8005F9F0, &D_8005F9F8,
-    &D_8005F9D8, &D_8005F9D0, &D_8005F9C8, &D_8005F9C0, &D_8005FA00, &D_8005FA08,
-};
+VnmRect* D_80046AB4[14] = { &D_8005F9C0, &D_8005F9C8, &D_8005F9D0, &D_8005F9D8, &D_8005F9E0, &D_8005F9E8, &D_8005F9F0,
+    &D_8005F9F8, &D_8005F9D8, &D_8005F9D0, &D_8005F9C8, &D_8005F9C0, &D_8005FA00, &D_8005FA08 };
 
-VnmRect* D_80046AEC[31] = {
-    &D_8005FA10, &D_8005FA18, &D_8005FA20, &D_8005FA18, &D_8005FA28, &D_8005FA30, &D_8005FA38, &D_8005FA40,
-    &D_8005FA48, &D_8005FA50, &D_8005FA58, &D_8005FA60, &D_8005FA68, &D_8005FA70, &D_8005FA78, &D_8005FA80,
-    &D_8005FA88, &D_8005FA90, &D_8005FA98, &D_8005FAA0, &D_8005FAA8, &D_8005FAB0, &D_8005FAB8, &D_8005FAC0,
-    &D_8005FAC8, &D_8005FAD0, &D_8005FAD8, &D_8005FAC0, &D_8005FAE0, &D_8005FAE8, &D_8005FAF0,
-};
+VnmRect* D_80046AEC[31] = { &D_8005FA10, &D_8005FA18, &D_8005FA20, &D_8005FA18, &D_8005FA28, &D_8005FA30, &D_8005FA38,
+    &D_8005FA40, &D_8005FA48, &D_8005FA50, &D_8005FA58, &D_8005FA60, &D_8005FA68, &D_8005FA70, &D_8005FA78, &D_8005FA80,
+    &D_8005FA88, &D_8005FA90, &D_8005FA98, &D_8005FAA0, &D_8005FAA8, &D_8005FAB0, &D_8005FAB8, &D_8005FAC0, &D_8005FAC8,
+    &D_8005FAD0, &D_8005FAD8, &D_8005FAC0, &D_8005FAE0, &D_8005FAE8, &D_8005FAF0 };
 
-VnmRect* D_80046B68[33] = {
-    &D_8005FAF8, &D_8005FB00, &D_8005FB08, &D_8005FB00, &D_8005FB10, &D_8005FB18, &D_8005FB20, &D_8005FB28,
-    &D_8005FB30, &D_8005FB38, &D_8005FB40, &D_8005FB48, &D_8005FB50, &D_8005FB58, &D_8005FB60, &D_8005FB68,
-    &D_8005FB70, &D_8005FB78, &D_8005FB80, &D_8005FB88, &D_8005FB90, &D_8005FB98, &D_8005FBA0, &D_8005FBA8,
-    &D_8005FBB0, &D_8005FBB8, &D_8005FBC0, &D_8005FBA8, &D_8005FBC8, &D_8005FBD0, &D_8005FBD8, &D_8005FBE0,
-    &D_8005FBE8,
-};
+VnmRect* D_80046B68[33] = { &D_8005FAF8, &D_8005FB00, &D_8005FB08, &D_8005FB00, &D_8005FB10, &D_8005FB18, &D_8005FB20,
+    &D_8005FB28, &D_8005FB30, &D_8005FB38, &D_8005FB40, &D_8005FB48, &D_8005FB50, &D_8005FB58, &D_8005FB60, &D_8005FB68,
+    &D_8005FB70, &D_8005FB78, &D_8005FB80, &D_8005FB88, &D_8005FB90, &D_8005FB98, &D_8005FBA0, &D_8005FBA8, &D_8005FBB0,
+    &D_8005FBB8, &D_8005FBC0, &D_8005FBA8, &D_8005FBC8, &D_8005FBD0, &D_8005FBD8, &D_8005FBE0, &D_8005FBE8 };
 VnmRect* D_80046BEC[6] = { &D_8005FBF0, &D_8005FBF8, &D_8005FBF8, &D_8005FBF8, &D_8005FBF8, &D_8005FBF8 };
 VnmRect* D_80046C04[6] = { &D_8005FC00, &D_8005FC00, &D_8005FC00, &D_8005FC00, &D_8005FC00, &D_8005FC00 };
 
@@ -217,41 +206,27 @@ u32 D_80046C44[4] = { 9, 10, 11, 12 };
 u32 D_80046C54[8] = { 13, 14, 15, 16, 17, 18, 19, 20 };
 u32 D_80046C74[13] = { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 };
 
-u32 D_80046CA8[34] = {
-    34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 48, 58,
-    59, 60, 61, 62, 63, 64, 42, 65,
-};
+u32 D_80046CA8[34] = { 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57,
+    48, 58, 59, 60, 61, 62, 63, 64, 42, 65 };
 u32 D_80046D30[14] = { 66, 67, 68, 69, 70, 71, 72, 73, 69, 68, 67, 66, 74, 75 };
 
-u32 D_80046D68[31] = {
-    76, 77, 78, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-    101, 98, 102, 103, 90,
-};
+u32 D_80046D68[31] = { 76, 77, 78, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98,
+    99, 100, 101, 98, 102, 103, 90 };
 
-u32 D_80046DE4[31] = {
-    104, 105, 106, 105, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123,
-    124, 125, 126, 127, 128, 129, 126, 130, 131, 118,
-};
+u32 D_80046DE4[31] = { 104, 105, 106, 105, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121,
+    122, 123, 124, 125, 126, 127, 128, 129, 126, 130, 131, 118 };
 
-u32 D_80046E60[31] = {
-    132, 133, 134, 133, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151,
-    152, 153, 154, 155, 156, 157, 154, 158, 159, 146,
-};
+u32 D_80046E60[31] = { 132, 133, 134, 133, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149,
+    150, 151, 152, 153, 154, 155, 156, 157, 154, 158, 159, 146 };
 
-u32 D_80046EDC[31] = {
-    160, 161, 162, 161, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179,
-    180, 181, 182, 183, 184, 185, 182, 186, 187, 174,
-};
+u32 D_80046EDC[31] = { 160, 161, 162, 161, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177,
+    178, 179, 180, 181, 182, 183, 184, 185, 182, 186, 187, 174 };
 
-u32 D_80046F58[31] = {
-    188, 189, 190, 189, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207,
-    208, 209, 210, 211, 212, 213, 210, 214, 215, 202,
-};
+u32 D_80046F58[31] = { 188, 189, 190, 189, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205,
+    206, 207, 208, 209, 210, 211, 212, 213, 210, 214, 215, 202 };
 
-u32 D_80046FD4[32] = {
-    216, 217, 218, 217, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235,
-    236, 237, 238, 239, 240, 241, 238, 242, 243, 230, 244,
-};
+u32 D_80046FD4[32] = { 216, 217, 218, 217, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233,
+    234, 235, 236, 237, 238, 239, 240, 241, 238, 242, 243, 230, 244 };
 u32 D_80047054[15] = { 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259 };
 u32 D_80047090[6] = { 260, 261, 262, 263, 264, 265 };
 u32 D_800470A8[6] = { 266, 267, 268, 269, 270, 271 };
@@ -259,16 +234,12 @@ u32 D_800470A8[6] = { 266, 267, 268, 269, 270, 271 };
 u16 D_800470C0[14] = { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 8, 8, 8 };
 u16 D_800470DC[8] = { 8, 8, 6, 6, 6, 0, 61, 22 };
 
-u16 D_800470EC[34] = {
-    10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
-    6, 6, 6, 6, 10, 10, 10, 10,
-};
+u16 D_800470EC[34] = { 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+    10, 10, 6, 6, 6, 6, 10, 10, 10, 10 };
 u16 D_80047130[14] = { 10, 10, 10, 20, 10, 10, 6, 10, 20, 10, 10, 10, 8, 6 };
 
-u16 D_8004714C[35] = {
-    16, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 6, 10, 10, 6, 10,
-    10, 10, 10, 10, 10, 0, 1, 0, 5,
-};
+u16 D_8004714C[35] = { 16, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 6, 10, 10, 6,
+    10, 10, 10, 10, 10, 10, 0, 1, 0, 5 };
 
 s32 D_80047194[34] = { 0 };
 
@@ -312,17 +283,16 @@ s32 D_800475F8[14] = { -31, -31, -31, -31, -23, -23, -21, -18, -18, -14, -11, -1
 Anim* D_80047630[3] = { &D_800473BC, &D_800473FC, &D_8004743C };
 Anim* D_8004763C[3] = { &D_800473DC, &D_8004741C, &D_8004745C };
 
-u8 D_80047648[32] = {
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
-    29, 30, 31, 0,
-};
+u8 D_80047648[32] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+    28, 29, 30, 31, 0 };
 
 s32 D_80047668[6] = { 14, 15, 18, 22, 26, 27 };
 s32 D_80047680[5] = { 16, 17, 23, 24, 28 };
 s32 D_80047694[11] = { 3, 4, 7, 9, 19, 20, 16, 17, 23, 24, 28 };
 
 /* Set up the game. */
-void func_8001D864() {
+void func_8001D864()
+{
     u32 i;
 
     D_8006053C[0].anim = &D_800472BC;
@@ -332,14 +302,16 @@ void func_8001D864() {
     D_8006053C[0].x = 160;
     D_8006053C[0].y = 100;
     D_8006053C[0].kind = KIND_CURSOR;
-    for (i = 1; i < 256; i++) {
+    for (i = 1; i < 256; i++)
+    {
         D_8006053C[i].kind = KIND_NONE;
     }
     D_80060540 = 1;
 }
 
 /* Set up the title screen. */
-void func_8001D8D0() {
+void func_8001D8D0()
+{
     D_8006053C[0].anim = &D_8004751C;
     D_8006053C[0].frame = 0;
     D_8006053C[0].timer = D_8004751C.durations[0];
@@ -361,13 +333,16 @@ void func_8001D8D0() {
     D_80060540 = 3;
 }
 
-void func_8001D984() {
+void func_8001D984()
+{
     D_80060540 = 0;
 }
 
 /* Set up the sprites of the screen. */
-void func_8001D990() {
-    switch (D_80060724) {
+void func_8001D990()
+{
+    switch (D_80060724)
+    {
         case SCREEN_TITLE:
             func_8001D8D0();
             break;
@@ -381,7 +356,8 @@ void func_8001D990() {
 }
 
 /* Start a game. */
-void func_8001D9F4() {
+void func_8001D9F4()
+{
     D_80060548 = 0;
     D_8006054C = 15;
     D_80060558 = 500;
@@ -403,18 +379,23 @@ void func_8001D9F4() {
     func_8001D844(12);
 }
 
-void func_8001DA7C() {
+void func_8001DA7C()
+{
 }
 
-void func_8001DA84() {
-    if (D_80060570 > D_80060574) {
+void func_8001DA84()
+{
+    if (D_80060570 > D_80060574)
+    {
         D_80060574 = D_80060570;
     }
 }
 
 /* Set up the state of the screen. */
-void func_8001DAA8() {
-    switch (D_80060724) {
+void func_8001DAA8()
+{
+    switch (D_80060724)
+    {
         case SCREEN_TITLE:
             func_8001DA7C();
             break;
@@ -427,21 +408,27 @@ void func_8001DAA8() {
     }
 }
 
-s32 func_8001DB0C() {
+s32 func_8001DB0C()
+{
     func_8002BE34(VSync(-1) * 17);
-    if (!func_8001A558(func_8001D390(28), D_8008DB78, sizeof(D_8008DB78))) {
+    if (!func_8001A558(func_8001D390(28), D_8008DB78, sizeof(D_8008DB78)))
+    {
         return 0;
     }
-    if (!func_8001A558(func_8001D3D4(28), D_80095378, sizeof(D_80095378))) {
+    if (!func_8001A558(func_8001D3D4(28), D_80095378, sizeof(D_80095378)))
+    {
         return 0;
     }
-    if (!func_8001A870(D_8008DB78, D_80095378)) {
+    if (!func_8001A870(D_8008DB78, D_80095378))
+    {
         return 0;
     }
-    if (!func_8001A558(func_8001D418(28), D_80095378, sizeof(D_80095378))) {
+    if (!func_8001A558(func_8001D418(28), D_80095378, sizeof(D_80095378)))
+    {
         return 0;
     }
-    if (!func_80019C54(D_80095378, sizeof(D_80095378))) {
+    if (!func_80019C54(D_80095378, sizeof(D_80095378)))
+    {
         return 0;
     }
     D_80060574 = 0;
@@ -452,24 +439,30 @@ s32 func_8001DB0C() {
     return 1;
 }
 
-void func_8001DC18() {
+void func_8001DC18()
+{
     func_8001A8E8();
 }
 
 /* Run a frame of the game. */
-s32 func_8001DC38(s32 x, s32 y, s32 buttons) {
+s32 func_8001DC38(s32 x, s32 y, s32 buttons)
+{
     s32 i;
     s32 r = 1;
 
     D_8006053C[0].x = x;
     D_8006053C[0].y = y;
-    if (!D_80060548) {
-        if (!D_80060590) {
+    if (!D_80060548)
+    {
+        if (!D_80060590)
+        {
             func_8001D820(12, 0, 0);
             D_80060590 = 1;
         }
-        if ((buttons & 1) || (D_80060580 != 0 && (buttons & 0x8000))) {
-            if (D_8006057C == 0 && D_80060550 < D_80060554) {
+        if ((buttons & 1) || (D_80060580 != 0 && (buttons & 0x8000)))
+        {
+            if (D_8006057C == 0 && D_80060550 < D_80060554)
+            {
                 i = func_8002168C();
                 D_8006053C[i].anim = &D_800472DC;
                 D_8006053C[i].frame = 0;
@@ -488,33 +481,42 @@ s32 func_8001DC38(s32 x, s32 y, s32 buttons) {
                 D_8006057C = D_80060578;
                 D_80060550++;
                 func_8001D820(31, 0, 0);
-                if (D_80060580 > 0) {
+                if (D_80060580 > 0)
+                {
                     D_80060580--;
-                    if (D_80060580 == 0) {
+                    if (D_80060580 == 0)
+                    {
                         D_80060578 = 10;
                         D_80060554 = 5;
                     }
                 }
             }
         }
-        if (D_8006057C > 0) {
+        if (D_8006057C > 0)
+        {
             D_8006057C--;
         }
         D_8006056C++;
-        if (D_8006056C == 30) {
+        if (D_8006056C == 30)
+        {
             D_8006056C = 0;
-            if (D_80060568 < 199) {
+            if (D_80060568 < 199)
+            {
                 D_80060568++;
             }
         }
         func_8001ECD4();
-        if (!D_80060588 && D_80060570 > 3 && !func_8001D794(D_80047694, 11)) {
-            if ((u16)func_8002BE40(10) == 1) {
+        if (!D_80060588 && D_80060570 > 3 && !func_8001D794(D_80047694, 11))
+        {
+            if ((u16)func_8002BE40(10) == 1)
+            {
                 D_80060588 = 1;
                 func_8001D820(9, 0, 0);
             }
         }
-    } else {
+    }
+    else
+    {
         D_80060724 = SCREEN_OVER_A;
         func_8001D990();
         func_8001DAA8();
@@ -524,26 +526,36 @@ s32 func_8001DC38(s32 x, s32 y, s32 buttons) {
 }
 
 /* Run a frame of the title screen. */
-s32 func_8001DF64(s32 x, s32 y, s32 buttons) {
+s32 func_8001DF64(s32 x, s32 y, s32 buttons)
+{
     u32 i;
 
-    if (buttons & 1) {
+    if (buttons & 1)
+    {
         D_80060724 = SCREEN_PLAY;
         func_8001D990();
         func_8001DAA8();
         D_8005F6C8 = 0;
-    } else {
+    }
+    else
+    {
         D_8006053C[0].x = x;
         D_8006053C[0].y = y;
-        for (i = 0; i < D_80060540; i++) {
-            if (D_8006053C[i].kind == KIND_BUTTON) {
+        for (i = 0; i < D_80060540; i++)
+        {
+            if (D_8006053C[i].kind == KIND_BUTTON)
+            {
                 D_8006053C[i].timer--;
-                if (D_8006053C[i].timer == 0) {
+                if (D_8006053C[i].timer == 0)
+                {
                     D_8006053C[i].frame++;
-                    if (D_8006053C[i].frame >= D_8006053C[i].anim->count) {
+                    if (D_8006053C[i].frame >= D_8006053C[i].anim->count)
+                    {
                         D_8006053C[i].frame = 0;
                         D_8006053C[i].timer = D_8006053C[i].anim->durations[0];
-                    } else {
+                    }
+                    else
+                    {
                         D_8006053C[i].timer = D_8006053C[i].anim->durations[D_8006053C[i].frame];
                     }
                 }
@@ -554,15 +566,21 @@ s32 func_8001DF64(s32 x, s32 y, s32 buttons) {
 }
 
 /* Run a frame of the game over screen. */
-s32 func_8001E05C(s32 x, s32 y, s32 buttons) {
-    if (D_8006058C) {
-        if (!func_8001D800(21)) {
-            if (D_80060544 || --D_80060594 == 0) {
+s32 func_8001E05C(s32 x, s32 y, s32 buttons)
+{
+    if (D_8006058C)
+    {
+        if (!func_8001D800(21))
+        {
+            if (D_80060544 || --D_80060594 == 0)
+            {
                 func_8001D844(21);
                 return 0;
             }
         }
-    } else {
+    }
+    else
+    {
         func_8001D820(21, 0, 0);
         D_8006058C = 1;
         D_80060594 = 600;
@@ -570,11 +588,13 @@ s32 func_8001E05C(s32 x, s32 y, s32 buttons) {
     return 1;
 }
 
-s32 func_8001E0E8(s32 x, s32 y, s32 buttons) {
+s32 func_8001E0E8(s32 x, s32 y, s32 buttons)
+{
     s32 r;
 
     r = 0;
-    switch (D_80060724) {
+    switch (D_80060724)
+    {
         case SCREEN_TITLE:
             r = func_8001DF64(x, y, buttons);
             break;
@@ -589,7 +609,8 @@ s32 func_8001E0E8(s32 x, s32 y, s32 buttons) {
 }
 
 /* Draw a number. */
-s32 func_8001E154(DrawSprite* list, u32 value, s32 x, s32 y, u32* count) {
+s32 func_8001E154(DrawSprite* list, u32 value, s32 x, s32 y, u32* count)
+{
     u32 n;
     u32 unit;
     u32 digit;
@@ -599,23 +620,30 @@ s32 func_8001E154(DrawSprite* list, u32 value, s32 x, s32 y, u32* count) {
     value %= unit;
     n = *count;
     started = 0;
-    if (value != 0) {
-        while (unit != 0) {
+    if (value != 0)
+    {
+        while (unit != 0)
+        {
             digit = value / unit;
-            if (digit != 0) {
+            if (digit != 0)
+            {
                 DRAW(list, n, D_8004749C.sprites[digit], x, y, 2000)
                 n++;
                 x += 10;
                 value -= digit * unit;
                 started = 1;
-            } else if (started) {
+            }
+            else if (started)
+            {
                 DRAW(list, n, D_8004749C.sprites[0], x, y, 2000)
                 n++;
                 x += 10;
             }
             unit /= 10;
         }
-    } else {
+    }
+    else
+    {
         DRAW(list, n, D_8004749C.sprites[0], x, y, 2000)
         n++;
         x += 10;
@@ -625,30 +653,36 @@ s32 func_8001E154(DrawSprite* list, u32 value, s32 x, s32 y, u32* count) {
 }
 
 /* Add the sprites of the game to a list. */
-s32 func_8001E2AC(DrawSprite* list, u32* count) {
+s32 func_8001E2AC(DrawSprite* list, u32* count)
+{
     u32 n;
     u32 i;
     s32 x;
     u32 left;
 
     n = 0;
-    for (i = 0; i < 256; i++) {
-        if (D_8006053C[i].kind != KIND_NONE) {
+    for (i = 0; i < 256; i++)
+    {
+        if (D_8006053C[i].kind != KIND_NONE)
+        {
             DRAW(list, n, D_8006053C[i].anim->sprites[D_8006053C[i].frame], D_8006053C[i].x, D_8006053C[i].y,
-                 D_8006053C[i].y + 16)
-            switch (D_8006053C[i].kind) {
+                D_8006053C[i].y + 16)
+            switch (D_8006053C[i].kind)
+            {
                 case KIND_CURSOR:
                     list[n].depth = 3000;
                     break;
                 case KIND_TENNIS_BALL:
                     list[n].depth = 550;
-                    if (D_8006053C[i].frame == 0) {
+                    if (D_8006053C[i].frame == 0)
+                    {
                         n++;
                         DRAW(list, n, D_8006053C[i].anim->sprites[8], D_8006053C[i].x, D_8006053C[i].y, 550)
                     }
                     break;
                 case KIND_FRONT:
-                    if (D_8006053C[i].frame == 31) {
+                    if (D_8006053C[i].frame == 31)
+                    {
                         list[n].y = 640;
                         list[n].sprite = D_8006053C[i].anim->sprites[26];
                     }
@@ -656,7 +690,8 @@ s32 func_8001E2AC(DrawSprite* list, u32* count) {
                     break;
                 case KIND_RETURN:
                     list[n].depth = 540;
-                    if (D_8006053C[i].frame == 0) {
+                    if (D_8006053C[i].frame == 0)
+                    {
                         n++;
                         DRAW(list, n, D_8006053C[i].anim->sprites[8], D_8006053C[i].x, D_8006053C[i].y, 550)
                     }
@@ -668,7 +703,8 @@ s32 func_8001E2AC(DrawSprite* list, u32* count) {
             n++;
         }
     }
-    if (D_80060580 != 0) {
+    if (D_80060580 != 0)
+    {
         DRAW(list, n, D_8004747C.sprites[0], 24, 208, 990)
         n++;
         DRAW(list, n, D_8004749C.sprites[D_80060580 / 10 % 10], 19, 198, 2000)
@@ -676,7 +712,8 @@ s32 func_8001E2AC(DrawSprite* list, u32* count) {
         DRAW(list, n, D_8004749C.sprites[D_80060580 % 10], 29, 198, 2000)
         n++;
     }
-    if (D_8004757C.backgrounds[0] != 0) {
+    if (D_8004757C.backgrounds[0] != 0)
+    {
         DRAW(list, n, D_8004757C.backgrounds[0], 0, 0, 0)
         n++;
     }
@@ -690,8 +727,10 @@ s32 func_8001E2AC(DrawSprite* list, u32* count) {
     n++;
     func_8001E154(list, D_80060570, 70, 32, &n);
     x = 20;
-    if (D_8006054C != 0) {
-        for (left = D_8006054C; left != 0; left--) {
+    if (D_8006054C != 0)
+    {
+        for (left = D_8006054C; left != 0; left--)
+        {
             DRAW(list, n, D_800472FC.sprites[0], x, 236, 990)
             n++;
             x += 20;
@@ -702,21 +741,25 @@ s32 func_8001E2AC(DrawSprite* list, u32* count) {
 }
 
 /* Add the sprites of the title screen to a list. */
-s32 func_8001E8D8(DrawSprite* list, u32* count) {
+s32 func_8001E8D8(DrawSprite* list, u32* count)
+{
     u32 n;
     u32 i;
 
     n = 0;
     DRAW(list, n, D_8006053C[0].anim->sprites[D_8006053C[0].frame], D_8006053C[0].x, D_8006053C[0].y, 2000)
     n++;
-    for (i = 1; i < D_80060540; i++) {
-        if (D_8006053C[i].kind != KIND_NONE) {
+    for (i = 1; i < D_80060540; i++)
+    {
+        if (D_8006053C[i].kind != KIND_NONE)
+        {
             DRAW(list, n, D_8006053C[i].anim->sprites[D_8006053C[i].frame], D_8006053C[i].x, D_8006053C[i].y,
-                 D_8006053C[i].y + 16)
+                D_8006053C[i].y + 16)
             n++;
         }
     }
-    if (D_8004757C.backgrounds[1] != 0) {
+    if (D_8004757C.backgrounds[1] != 0)
+    {
         DRAW(list, n, D_8004757C.backgrounds[1], 0, 0, 0)
         n++;
     }
@@ -725,19 +768,23 @@ s32 func_8001E8D8(DrawSprite* list, u32* count) {
 }
 
 /* Add the sprites of the game over screen to a list. */
-s32 func_8001EA0C(DrawSprite* list, u32* count) {
+s32 func_8001EA0C(DrawSprite* list, u32* count)
+{
     u32 n;
     u32 i;
 
     n = 0;
-    for (i = 0; i < D_80060540; i++) {
-        if (D_8006053C[i].kind != KIND_NONE) {
+    for (i = 0; i < D_80060540; i++)
+    {
+        if (D_8006053C[i].kind != KIND_NONE)
+        {
             DRAW(list, n, D_8006053C[i].anim->sprites[D_8006053C[i].frame], D_8006053C[i].x, D_8006053C[i].y,
-                 D_8006053C[i].y + 16)
+                D_8006053C[i].y + 16)
             n++;
         }
     }
-    if (D_8004757C.backgrounds[0] != 0) {
+    if (D_8004757C.backgrounds[0] != 0)
+    {
         DRAW(list, n, D_8004757C.backgrounds[0], 0, 0, 0)
         n++;
     }
@@ -753,11 +800,13 @@ s32 func_8001EA0C(DrawSprite* list, u32* count) {
     return 1;
 }
 
-s32 func_8001EC68(DrawSprite* list, u32* count) {
+s32 func_8001EC68(DrawSprite* list, u32* count)
+{
     s32 r;
 
     r = 0;
-    switch (D_80060724) {
+    switch (D_80060724)
+    {
         case SCREEN_TITLE:
             r = func_8001E8D8(list, count);
             break;
@@ -772,14 +821,17 @@ s32 func_8001EC68(DrawSprite* list, u32* count) {
 }
 
 /* Run a frame of the sprites. */
-void func_8001ECD4() {
+void func_8001ECD4()
+{
     u32 i;
     s32 n;
     s32 side;
     s32 sound;
 
-    for (i = 0; i < 256; i++) {
-        switch (D_8006053C[i].kind) {
+    for (i = 0; i < 256; i++)
+    {
+        switch (D_8006053C[i].kind)
+        {
             case KIND_TENNIS_BALL:
                 func_8001F288(i);
                 break;
@@ -800,7 +852,8 @@ void func_8001ECD4() {
                 break;
         }
     }
-    if (D_80060580 == 0 && --D_80060558 == 0) {
+    if (D_80060580 == 0 && --D_80060558 == 0)
+    {
         n = func_8002168C();
         D_8006053C[n].kind = KIND_BONUS;
         D_8006053C[n].x = 100;
@@ -812,7 +865,8 @@ void func_8001ECD4() {
         D_8006053C[n].wait = (rand() & 0x7F) + 10;
         D_80060558 = (rand() & 0x1FF) + 1000;
     }
-    if (--D_8006055C == 0) {
+    if (--D_8006055C == 0)
+    {
         side = rand() & 1;
         n = func_8002168C();
         D_8006053C[n].kind = KIND_WALKER;
@@ -824,14 +878,17 @@ void func_8001ECD4() {
         D_8006053C[n].state = side == 1 ? 0 : 4;
         D_8006053C[n].wait = (rand() & 0x3F) + 60;
         D_8006055C = (rand() & 0x7F) + 400 - D_80060568;
-        if (func_8002BE40(10) == 1) {
+        if (func_8002BE40(10) == 1)
+        {
             sound = D_8005FC08[func_8002BE40(2)];
-            if (!func_8001D794(D_80047694, 11)) {
+            if (!func_8001D794(D_80047694, 11))
+            {
                 func_8001D820(sound, 0, 0);
             }
         }
     }
-    if (--D_80060560 == 0) {
+    if (--D_80060560 == 0)
+    {
         n = func_8002168C();
         D_8006053C[n].kind = KIND_BACK;
         D_8006053C[n].x = 50;
@@ -841,23 +898,29 @@ void func_8001ECD4() {
         D_8006053C[n].timer = D_8004739C.durations[0];
         D_8006053C[n].state = 0;
         D_80060560 = (rand() & 0x7F) + 200 - D_80060568;
-        if (func_8002BE40(10) == 1) {
+        if (func_8002BE40(10) == 1)
+        {
             sound = D_80047680[func_8002BE40(2)];
-            if (!func_8001D794(D_80047694, 11)) {
+            if (!func_8001D794(D_80047694, 11))
+            {
                 func_8001D820(sound, 0, 0);
             }
         }
     }
-    if (--D_80060564 == 0) {
+    if (--D_80060564 == 0)
+    {
         side = rand() & 1;
         n = func_8002168C();
         D_8006053C[n].kind = KIND_FRONT;
         D_8006053C[n].x = side == 1 ? 110 : 216;
         D_8006053C[n].y = 176;
-        if (side == 1) {
+        if (side == 1)
+        {
             D_8006053C[n].right = 1;
             D_8006053C[n].anim = D_80047630[func_8002BE40(3)];
-        } else {
+        }
+        else
+        {
             D_8006053C[n].right = 0;
             D_8006053C[n].anim = D_8004763C[func_8002BE40(3)];
         }
@@ -866,9 +929,11 @@ void func_8001ECD4() {
         D_8006053C[n].state = 0;
         D_8006053C[n].wait = 1;
         D_80060564 = (rand() & 0x7F) + 250 - D_80060568;
-        if (func_8002BE40(10) == 1) {
+        if (func_8002BE40(10) == 1)
+        {
             sound = D_80047680[func_8002BE40(2)];
-            if (!func_8001D794(D_80047694, 11)) {
+            if (!func_8001D794(D_80047694, 11))
+            {
                 func_8001D820(sound, 0, 0);
             }
         }
@@ -876,22 +941,31 @@ void func_8001ECD4() {
 }
 
 /* Run a frame of a ball. */
-void func_8001F288(s32 i) {
+void func_8001F288(s32 i)
+{
     D_8006053C[i].timer--;
-    if (D_8006053C[i].timer == 0) {
+    if (D_8006053C[i].timer == 0)
+    {
         D_8006053C[i].frame++;
-        if (D_8006053C[i].frame == 7) {
+        if (D_8006053C[i].frame == 7)
+        {
             D_8006053C[i].kind = KIND_NONE;
             D_80060550--;
-            if (D_80060584 != 0) {
+            if (D_80060584 != 0)
+            {
                 D_80060584--;
-                if (D_80060584 == 0) {
-                    if (func_8002BE40(8) == 1 && !func_8001D794(D_80047694, 11)) {
+                if (D_80060584 == 0)
+                {
+                    if (func_8002BE40(8) == 1 && !func_8001D794(D_80047694, 11))
+                    {
                         func_8001D820(3, 0, 0);
                     }
                 }
-            } else {
-                if (func_8002BE40(10) == 1 && !func_8001D794(D_80047694, 11)) {
+            }
+            else
+            {
+                if (func_8002BE40(10) == 1 && !func_8001D794(D_80047694, 11))
+                {
                     func_8001D820(3, 0, 0);
                 }
             }
@@ -900,10 +974,12 @@ void func_8001F288(s32 i) {
         D_8006053C[i].timer = D_800472DC.durations[D_8006053C[i].frame];
     }
     D_8006053C[i].steps--;
-    if (D_8006053C[i].steps == 0) {
+    if (D_8006053C[i].steps == 0)
+    {
         D_8006053C[i].steps = 12;
         D_8006053C[i].stage++;
-        switch (D_8006053C[i].stage) {
+        switch (D_8006053C[i].stage)
+        {
             case 1:
                 D_8006053C[i].dx = (D_8006053C[i].fx - D_8006053C[i].targetX) * 0.75 / 12.0;
                 D_8006053C[i].dy = (D_8006053C[i].fy - D_8006053C[i].targetY) * 0.75 / 12.0;
@@ -922,15 +998,19 @@ void func_8001F288(s32 i) {
 }
 
 /* Run a frame of the bonus. */
-void func_8001F5A0(s32 i) {
+void func_8001F5A0(s32 i)
+{
     BALL_HIT_VARS
 
-    switch (D_8006053C[i].state) {
+    switch (D_8006053C[i].state)
+    {
         case 0:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 4) {
+                if (D_8006053C[i].frame == 4)
+                {
                     D_8006053C[i].anim = &D_8004721C;
                     D_8006053C[i].frame = 0;
                     D_8006053C[i].timer = D_8004721C.durations[0];
@@ -944,15 +1024,18 @@ void func_8001F5A0(s32 i) {
             break;
         case 1:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 4) {
+                if (D_8006053C[i].frame == 4)
+                {
                     D_8006053C[i].frame = 0;
                 }
                 D_8006053C[i].timer = D_8004721C.durations[D_8006053C[i].frame];
             }
             D_8006053C[i].x++;
-            if (D_8006053C[i].x >= 230) {
+            if (D_8006053C[i].x >= 230)
+            {
                 D_8006053C[i].anim = &D_8004725C;
                 D_8006053C[i].frame = 0;
                 D_8006053C[i].timer = D_8004725C.durations[0];
@@ -961,7 +1044,8 @@ void func_8001F5A0(s32 i) {
                 break;
             }
             D_8006053C[i].wait--;
-            if (D_8006053C[i].wait <= 0) {
+            if (D_8006053C[i].wait <= 0)
+            {
                 D_8006053C[i].anim = &D_8004729C;
                 D_8006053C[i].frame = 0;
                 D_8006053C[i].timer = D_8004729C.durations[0];
@@ -971,9 +1055,11 @@ void func_8001F5A0(s32 i) {
             break;
         case 2:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 4) {
+                if (D_8006053C[i].frame == 4)
+                {
                     D_8006053C[i].kind = KIND_NONE;
                     break;
                 }
@@ -983,9 +1069,11 @@ void func_8001F5A0(s32 i) {
             break;
         case 3:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 2) {
+                if (D_8006053C[i].frame == 2)
+                {
                     D_8006053C[i].anim = &D_8004721C;
                     D_8006053C[i].frame = 0;
                     D_8006053C[i].timer = D_8004721C.durations[0];
@@ -999,9 +1087,11 @@ void func_8001F5A0(s32 i) {
             break;
         case 4:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 5) {
+                if (D_8006053C[i].frame == 5)
+                {
                     D_8006053C[i].kind = KIND_NONE;
                     break;
                 }
@@ -1011,48 +1101,57 @@ void func_8001F5A0(s32 i) {
             break;
     }
     n = 0;
-    if (func_8002170C(&n) && D_8006053C[i].state != 4) {
+    if (func_8002170C(&n) && D_8006053C[i].state != 4)
+    {
         FOR_EACH_BALL(i, D_8006053C[i].anim->hitboxes)
-            if (D_8006053C[n].frame >= 6 && HIT) {
-                func_800216DC();
-                D_8006053C[n].kind = KIND_NONE;
-                D_80060550--;
-                D_8006053C[i].state = 4;
-                D_8006053C[i].anim = &D_8004727C;
-                D_8006053C[i].frame = 0;
-                D_8006053C[i].timer = D_8004727C.durations[0];
-                D_80060580 = 50;
-                D_80060554 = 10;
-                D_80060578 = 6;
-                if (!func_8001D794(D_80047694, 11)) {
-                    func_8001D820(4, 0, 0);
-                }
-                break;
+        if (D_8006053C[n].frame >= 6 && HIT)
+        {
+            func_800216DC();
+            D_8006053C[n].kind = KIND_NONE;
+            D_80060550--;
+            D_8006053C[i].state = 4;
+            D_8006053C[i].anim = &D_8004727C;
+            D_8006053C[i].frame = 0;
+            D_8006053C[i].timer = D_8004727C.durations[0];
+            D_80060580 = 50;
+            D_80060554 = 10;
+            D_80060578 = 6;
+            if (!func_8001D794(D_80047694, 11))
+            {
+                func_8001D820(4, 0, 0);
             }
+            break;
+        }
         END_FOR_EACH_BALL
     }
 }
 
 /* Run a frame of a player walking. */
-void func_8001FB40(s32 i) {
+void func_8001FB40(s32 i)
+{
     BALL_HIT_VARS
 
-    switch (D_8006053C[i].state) {
+    switch (D_8006053C[i].state)
+    {
         case 0:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 6) {
+                if (D_8006053C[i].frame == 6)
+                {
                     D_8006053C[i].frame = 0;
                 }
                 D_8006053C[i].timer = D_8004737C.durations[0];
             }
             D_8006053C[i].x++;
-            if (D_8006053C[i].x == 280) {
+            if (D_8006053C[i].x == 280)
+            {
                 D_8006053C[i].kind = KIND_NONE;
             }
             D_8006053C[i].wait--;
-            if (D_8006053C[i].wait <= 0) {
+            if (D_8006053C[i].wait <= 0)
+            {
                 D_8006053C[i].frame = 6;
                 D_8006053C[i].timer = D_8004737C.durations[6];
                 D_8006053C[i].state++;
@@ -1061,18 +1160,22 @@ void func_8001FB40(s32 i) {
             break;
         case 1:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 9) {
+                if (D_8006053C[i].frame == 9)
+                {
                     D_8006053C[i].frame = D_8006053C[i].x >= 210 ? 15 : 9;
                     D_8006053C[i].state = D_8006053C[i].x >= 210 ? 3 : 2;
                     D_8006053C[i].wait = (rand() & 0x3F) + 40;
                 }
                 D_8006053C[i].timer = D_8004737C.durations[D_8006053C[i].frame];
             }
-            if ((D_8006053C[i].timer & 1) && D_8006053C[i].frame != 8) {
+            if ((D_8006053C[i].timer & 1) && D_8006053C[i].frame != 8)
+            {
                 D_8006053C[i].x++;
-                if (D_8006053C[i].x == 280) {
+                if (D_8006053C[i].x == 280)
+                {
                     D_8006053C[i].kind = KIND_NONE;
                 }
             }
@@ -1080,13 +1183,16 @@ void func_8001FB40(s32 i) {
             break;
         case 2:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 15) {
+                if (D_8006053C[i].frame == 15)
+                {
                     D_8006053C[i].state++;
                 }
                 D_8006053C[i].timer = D_8004737C.durations[D_8006053C[i].frame];
-                if (D_8006053C[i].frame == 13) {
+                if (D_8006053C[i].frame == 13)
+                {
                     func_80020EA4(D_8006053C[i].x, D_8006053C[i].y - 31, 4);
                 }
             }
@@ -1094,14 +1200,17 @@ void func_8001FB40(s32 i) {
             break;
         case 3:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame = 16;
                 D_8006053C[i].state++;
                 D_8006053C[i].timer = D_8004737C.durations[16];
             }
-            if (D_8006053C[i].timer & 1) {
+            if (D_8006053C[i].timer & 1)
+            {
                 D_8006053C[i].x--;
-                if (D_8006053C[i].x < 41) {
+                if (D_8006053C[i].x < 41)
+                {
                     D_8006053C[i].kind = KIND_NONE;
                     break;
                 }
@@ -1110,20 +1219,24 @@ void func_8001FB40(s32 i) {
             break;
         case 4:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 22) {
+                if (D_8006053C[i].frame == 22)
+                {
                     D_8006053C[i].frame = 16;
                 }
                 D_8006053C[i].timer = D_8004737C.durations[D_8006053C[i].frame];
             }
             D_8006053C[i].x--;
-            if (D_8006053C[i].x < 41) {
+            if (D_8006053C[i].x < 41)
+            {
                 D_8006053C[i].kind = KIND_NONE;
                 break;
             }
             D_8006053C[i].wait--;
-            if (D_8006053C[i].wait <= 0) {
+            if (D_8006053C[i].wait <= 0)
+            {
                 D_8006053C[i].frame = 22;
                 D_8006053C[i].state++;
                 D_8006053C[i].timer = D_8004737C.durations[22];
@@ -1132,18 +1245,22 @@ void func_8001FB40(s32 i) {
             break;
         case 5:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 25) {
+                if (D_8006053C[i].frame == 25)
+                {
                     D_8006053C[i].frame = D_8006053C[i].x <= 70 ? 33 : 25;
                     D_8006053C[i].state = D_8006053C[i].x <= 70 ? 7 : 6;
                     D_8006053C[i].wait = (rand() & 0x3F) + 40;
                 }
                 D_8006053C[i].timer = D_8004737C.durations[D_8006053C[i].frame];
             }
-            if ((D_8006053C[i].timer & 1) && D_8006053C[i].frame != 24) {
+            if ((D_8006053C[i].timer & 1) && D_8006053C[i].frame != 24)
+            {
                 D_8006053C[i].x--;
-                if (D_8006053C[i].x < 41) {
+                if (D_8006053C[i].x < 41)
+                {
                     D_8006053C[i].kind = KIND_NONE;
                     break;
                 }
@@ -1152,13 +1269,16 @@ void func_8001FB40(s32 i) {
             break;
         case 6:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 33) {
+                if (D_8006053C[i].frame == 33)
+                {
                     D_8006053C[i].state++;
                 }
                 D_8006053C[i].timer = D_8004737C.durations[D_8006053C[i].frame];
-                if (D_8006053C[i].frame == 31) {
+                if (D_8006053C[i].frame == 31)
+                {
                     func_80020EA4(D_8006053C[i].x + 8, D_8006053C[i].y - 49, 4);
                 }
             }
@@ -1166,14 +1286,17 @@ void func_8001FB40(s32 i) {
             break;
         case 7:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame = 0;
                 D_8006053C[i].timer = D_8004737C.durations[0];
                 D_8006053C[i].state = 0;
             }
-            if (D_8006053C[i].timer & 1) {
+            if (D_8006053C[i].timer & 1)
+            {
                 D_8006053C[i].x++;
-                if (D_8006053C[i].x == 280) {
+                if (D_8006053C[i].x == 280)
+                {
                     D_8006053C[i].kind = KIND_NONE;
                 }
             }
@@ -1183,31 +1306,37 @@ void func_8001FB40(s32 i) {
             break;
     }
     n = 0;
-    if (func_8002170C(&n) && D_8006053C[i].state != 8) {
+    if (func_8002170C(&n) && D_8006053C[i].state != 8)
+    {
         FOR_EACH_BALL(i, D_8004737C.hitboxes)
-            if (D_8006053C[n].frame >= 6 && HIT) {
-                func_800216DC();
-                D_8006053C[n].kind = KIND_NONE;
-                D_80060550--;
-                D_8006053C[i].state = 8;
-                D_8006053C[i].wait = 20;
-                func_8001D820(D_80047668[func_8002BE40(6)], 0, 0);
-                break;
-            }
+        if (D_8006053C[n].frame >= 6 && HIT)
+        {
+            func_800216DC();
+            D_8006053C[n].kind = KIND_NONE;
+            D_80060550--;
+            D_8006053C[i].state = 8;
+            D_8006053C[i].wait = 20;
+            func_8001D820(D_80047668[func_8002BE40(6)], 0, 0);
+            break;
+        }
         END_FOR_EACH_BALL
     }
 }
 
 /* Run a frame of a player at the back. */
-void func_8002041C(s32 i) {
+void func_8002041C(s32 i)
+{
     BALL_HIT_VARS
 
-    switch (D_8006053C[i].state) {
+    switch (D_8006053C[i].state)
+    {
         case 0:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 4) {
+                if (D_8006053C[i].frame == 4)
+                {
                     D_8006053C[i].state++;
                 }
                 D_8006053C[i].timer = D_8004739C.durations[D_8006053C[i].frame];
@@ -1216,13 +1345,16 @@ void func_8002041C(s32 i) {
             break;
         case 1:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 8) {
+                if (D_8006053C[i].frame == 8)
+                {
                     D_8006053C[i].state++;
                 }
                 D_8006053C[i].timer = D_8004739C.durations[D_8006053C[i].frame];
-                if (D_8006053C[i].frame == 7) {
+                if (D_8006053C[i].frame == 7)
+                {
                     func_80020EA4(D_8006053C[i].x - 10, D_8006053C[i].y - 10, 3);
                 }
             }
@@ -1230,9 +1362,11 @@ void func_8002041C(s32 i) {
             break;
         case 2:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 12) {
+                if (D_8006053C[i].frame == 12)
+                {
                     D_8006053C[i].kind = KIND_NONE;
                     break;
                 }
@@ -1242,9 +1376,11 @@ void func_8002041C(s32 i) {
             break;
         case 3:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 14) {
+                if (D_8006053C[i].frame == 14)
+                {
                     D_8006053C[i].kind = KIND_NONE;
                     break;
                 }
@@ -1254,32 +1390,38 @@ void func_8002041C(s32 i) {
             break;
     }
     n = 0;
-    if (func_8002170C(&n) && D_8006053C[i].state != 3) {
+    if (func_8002170C(&n) && D_8006053C[i].state != 3)
+    {
         FOR_EACH_BALL(i, D_8004739C.hitboxes)
-            if (D_8006053C[n].frame >= 5 && D_8006053C[n].frame <= 7 && HIT) {
-                func_800216DC();
-                D_8006053C[n].kind = KIND_NONE;
-                D_80060550--;
-                D_8006053C[i].state = 3;
-                D_8006053C[i].frame = 12;
-                D_8006053C[i].timer = D_8004739C.durations[12];
-                func_8001D820(D_80047668[func_8002BE40(6)], 0, 0);
-                break;
-            }
+        if (D_8006053C[n].frame >= 5 && D_8006053C[n].frame <= 7 && HIT)
+        {
+            func_800216DC();
+            D_8006053C[n].kind = KIND_NONE;
+            D_80060550--;
+            D_8006053C[i].state = 3;
+            D_8006053C[i].frame = 12;
+            D_8006053C[i].timer = D_8004739C.durations[12];
+            func_8001D820(D_80047668[func_8002BE40(6)], 0, 0);
+            break;
+        }
         END_FOR_EACH_BALL
     }
 }
 
 /* Run a frame of a player in front. */
-void func_800207FC(s32 i) {
+void func_800207FC(s32 i)
+{
     BALL_HIT_VARS
 
-    switch (D_8006053C[i].state) {
+    switch (D_8006053C[i].state)
+    {
         case 0:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 15) {
+                if (D_8006053C[i].frame == 15)
+                {
                     D_8006053C[i].wait = (rand() & 0x1F) + 10;
                     D_8006053C[i].frame = 31;
                     D_8006053C[i].state++;
@@ -1291,7 +1433,8 @@ void func_800207FC(s32 i) {
             break;
         case 1:
             D_8006053C[i].wait--;
-            if (D_8006053C[i].wait <= 0) {
+            if (D_8006053C[i].wait <= 0)
+            {
                 D_8006053C[i].frame = 15;
                 D_8006053C[i].state++;
                 D_8006053C[i].timer = D_8006053C[i].anim->durations[15];
@@ -1301,14 +1444,17 @@ void func_800207FC(s32 i) {
             break;
         case 2:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 24) {
+                if (D_8006053C[i].frame == 24)
+                {
                     D_8006053C[i].frame = 28;
                     D_8006053C[i].state++;
                 }
                 D_8006053C[i].timer = D_8006053C[i].anim->durations[D_8006053C[i].frame];
-                if (D_8006053C[i].frame == 23) {
+                if (D_8006053C[i].frame == 23)
+                {
                     func_80020EA4(D_8006053C[i].x - 8, D_8006053C[i].y - 40, 3);
                 }
             }
@@ -1316,9 +1462,11 @@ void func_800207FC(s32 i) {
             break;
         case 3:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 31) {
+                if (D_8006053C[i].frame == 31)
+                {
                     D_8006053C[i].state = 1;
                     D_8006053C[i].frame = 31;
                     D_8006053C[i].wait = (rand() & 0x1F) + 10;
@@ -1330,9 +1478,11 @@ void func_800207FC(s32 i) {
             break;
         case 5:
             D_8006053C[i].timer--;
-            if (D_8006053C[i].timer == 0) {
+            if (D_8006053C[i].timer == 0)
+            {
                 D_8006053C[i].frame++;
-                if (D_8006053C[i].frame == 27) {
+                if (D_8006053C[i].frame == 27)
+                {
                     D_8006053C[i].kind = KIND_NONE;
                 }
                 D_8006053C[i].timer = D_8006053C[i].anim->durations[D_8006053C[i].frame];
@@ -1340,42 +1490,49 @@ void func_800207FC(s32 i) {
             break;
     }
     n = 0;
-    if (func_8002170C(&n) && D_8006053C[i].state < 4 && D_8006053C[i].frame != 31) {
+    if (func_8002170C(&n) && D_8006053C[i].state < 4 && D_8006053C[i].frame != 31)
+    {
         FOR_EACH_BALL(i, D_8006053C[i].anim->hitboxes)
-            if (D_8006053C[i].state == 0 && D_8006053C[n].frame >= 3 && D_8006053C[n].frame <= 6 && HIT) {
-                func_800216DC();
-                D_8006053C[n].kind = KIND_NONE;
-                D_80060550--;
-                if (D_8006053C[i].right) {
-                    D_8006053C[i].x += 10 + D_800475C0[D_8006053C[i].frame];
-                    D_8006053C[i].y += 10 + D_800475F8[D_8006053C[i].frame];
-                } else {
-                    D_8006053C[i].x -= 12 + D_800475C0[D_8006053C[i].frame];
-                    D_8006053C[i].y += 10 + D_800475F8[D_8006053C[i].frame];
-                }
-                D_8006053C[i].state = 4;
-                D_8006053C[i].frame = 0;
-                D_8006053C[i].wait = 20;
-                func_8001D820(D_80047668[func_8002BE40(6)], 0, 0);
-                break;
+        if (D_8006053C[i].state == 0 && D_8006053C[n].frame >= 3 && D_8006053C[n].frame <= 6 && HIT)
+        {
+            func_800216DC();
+            D_8006053C[n].kind = KIND_NONE;
+            D_80060550--;
+            if (D_8006053C[i].right)
+            {
+                D_8006053C[i].x += 10 + D_800475C0[D_8006053C[i].frame];
+                D_8006053C[i].y += 10 + D_800475F8[D_8006053C[i].frame];
             }
-            if ((D_8006053C[i].state == 2 || D_8006053C[i].state == 3) &&
-                (D_8006053C[n].frame == 3 || D_8006053C[n].frame == 4) && HIT) {
-                func_800216DC();
-                D_8006053C[n].kind = KIND_NONE;
-                D_80060550--;
-                D_8006053C[i].state = 5;
-                D_8006053C[i].frame = 24;
-                D_8006053C[i].timer = D_8006053C[i].anim->durations[24];
-                func_8001D820(D_80047668[func_8002BE40(6)], 0, 0);
-                break;
+            else
+            {
+                D_8006053C[i].x -= 12 + D_800475C0[D_8006053C[i].frame];
+                D_8006053C[i].y += 10 + D_800475F8[D_8006053C[i].frame];
             }
+            D_8006053C[i].state = 4;
+            D_8006053C[i].frame = 0;
+            D_8006053C[i].wait = 20;
+            func_8001D820(D_80047668[func_8002BE40(6)], 0, 0);
+            break;
+        }
+        if ((D_8006053C[i].state == 2 || D_8006053C[i].state == 3)
+            && (D_8006053C[n].frame == 3 || D_8006053C[n].frame == 4) && HIT)
+        {
+            func_800216DC();
+            D_8006053C[n].kind = KIND_NONE;
+            D_80060550--;
+            D_8006053C[i].state = 5;
+            D_8006053C[i].frame = 24;
+            D_8006053C[i].timer = D_8006053C[i].anim->durations[24];
+            func_8001D820(D_80047668[func_8002BE40(6)], 0, 0);
+            break;
+        }
         END_FOR_EACH_BALL
     }
 }
 
 /* Shoot a ball back. */
-void func_80020EA4(s32 x, s32 y, u32 frame) {
+void func_80020EA4(s32 x, s32 y, u32 frame)
+{
     s32 i;
 
     i = func_8002168C();
@@ -1389,7 +1546,8 @@ void func_80020EA4(s32 x, s32 y, u32 frame) {
     D_8006053C[i].targetY = 180;
     D_8006053C[i].fx = x;
     D_8006053C[i].fy = y;
-    switch (frame) {
+    switch (frame)
+    {
         case 6:
             D_8006053C[i].steps = 18;
             D_8006053C[i].stage = 3;
@@ -1436,17 +1594,21 @@ void func_80020EA4(s32 x, s32 y, u32 frame) {
 }
 
 /* Run a frame of a ball shot back. */
-void func_800213E4(s32 i) {
+void func_800213E4(s32 i)
+{
     D_8006053C[i].timer--;
-    if (D_8006053C[i].timer == 0) {
+    if (D_8006053C[i].timer == 0)
+    {
         D_8006053C[i].frame--;
         D_8006053C[i].timer = D_800472DC.durations[D_8006053C[i].frame];
     }
     D_8006053C[i].steps--;
-    if (D_8006053C[i].steps == 0) {
+    if (D_8006053C[i].steps == 0)
+    {
         D_8006053C[i].steps = 12;
         D_8006053C[i].stage--;
-        switch (D_8006053C[i].stage) {
+        switch (D_8006053C[i].stage)
+        {
             case 1:
                 D_8006053C[i].dx = (D_8006053C[i].fx - D_8006053C[i].targetX) / 12;
                 D_8006053C[i].dy = (D_8006053C[i].fy - D_8006053C[i].targetY) / 12;
@@ -1457,9 +1619,11 @@ void func_800213E4(s32 i) {
                 break;
             default:
                 D_8006053C[i].kind = KIND_NONE;
-                if (D_8006054C != 0) {
+                if (D_8006054C != 0)
+                {
                     D_8006054C--;
-                    if (D_8006054C == 0) {
+                    if (D_8006054C == 0)
+                    {
                         D_80060548 = 1;
                     }
                 }
@@ -1470,15 +1634,21 @@ void func_800213E4(s32 i) {
 }
 
 /* Find a free sprite. */
-s32 func_8002168C() {
+s32 func_8002168C()
+{
     u32 i;
 
-    for (i = 0; i < 256; i++) {
-        if (i != D_80060540) {
-            if (D_8006053C[i].kind == KIND_NONE) {
+    for (i = 0; i < 256; i++)
+    {
+        if (i != D_80060540)
+        {
+            if (D_8006053C[i].kind == KIND_NONE)
+            {
                 return i;
             }
-        } else {
+        }
+        else
+        {
             D_80060540++;
             break;
         }
@@ -1487,31 +1657,39 @@ s32 func_8002168C() {
 }
 
 /* Count a hit. */
-void func_800216DC() {
-    if (D_80060584 < 15) {
+void func_800216DC()
+{
+    if (D_80060584 < 15)
+    {
         D_80060584 += 3;
     }
     D_80060570++;
 }
 
 /* Find a ball, starting at sprite i. */
-s32 func_8002170C(s32* i) {
-    while (D_8006053C[*i].kind != KIND_TENNIS_BALL && *i != D_80060540) {
+s32 func_8002170C(s32* i)
+{
+    while (D_8006053C[*i].kind != KIND_TENNIS_BALL && *i != D_80060540)
+    {
         (*i)++;
     }
     return *i != D_80060540;
 }
 
-s32 func_800217A0() {
-    if (func_8001EC68(D_8005F6D0, &D_8005F6D4)) {
-        if (func_8001A014(D_8005F6D0, D_8005F6D4, D_80095378)) {
+s32 func_800217A0()
+{
+    if (func_8001EC68(D_8005F6D0, &D_8005F6D4))
+    {
+        if (func_8001A014(D_8005F6D0, D_8005F6D4, D_80095378))
+        {
             return 1;
         }
     }
     return 0;
 }
 
-s32 func_80021804(s32 arg0) {
+s32 func_80021804(s32 arg0)
+{
     DVECTOR pos;
     s32 x, y;
     u32 frames;
@@ -1522,33 +1700,41 @@ s32 func_80021804(s32 arg0) {
     quit = 0;
     D_8005F6C8 = 0;
     D_80060544 = arg0;
-    if (!func_8001DB0C()) {
+    if (!func_8001DB0C())
+    {
         return 0;
     }
     func_8001D820(29, 0, 1);
-    do {
+    do
+    {
         D_8005F6D4 = 0;
         func_80018998();
         func_800193C4(&pos);
         x = pos.vx;
         y = pos.vy;
-        if (D_8005F6C8 == 0) {
+        if (D_8005F6C8 == 0)
+        {
             D_8005F6C8 = VSync(-1) * 17;
             frames = 1;
-        } else {
+        }
+        else
+        {
             now = VSync(-1) * 17;
             frames = (u32)(now - D_8005F6C8) * 3 / 50;
             D_8005F6C8 = now - (now - D_8005F6C8 - frames * 50 / 3);
         }
-        if (frames != 0) {
+        if (frames != 0)
+        {
             buttons = func_80019908() | func_800199D8();
-            while (!quit && frames != 0) {
+            while (!quit && frames != 0)
+            {
                 quit = !func_8001E0E8(x, y, buttons);
                 buttons &= ~1;
                 frames--;
             }
         }
-        if (!quit) {
+        if (!quit)
+        {
             quit = !func_800217A0();
             func_8001A4B4();
         }
@@ -1560,13 +1746,16 @@ s32 func_80021804(s32 arg0) {
 }
 
 /* Is a sound of the spitting game playing? */
-s32 func_800219C0(s32 sound) {
+s32 func_800219C0(s32 sound)
+{
     s32 i;
     s32 r;
 
     r = 0;
-    for (i = 0; i < 28; i++) {
-        if (D_80048684[i] == sound) {
+    for (i = 0; i < 28; i++)
+    {
+        if (D_80048684[i] == sound)
+        {
             r = func_8001A930(i);
             break;
         }
@@ -1574,32 +1763,40 @@ s32 func_800219C0(s32 sound) {
     return r;
 }
 
-s32 func_80021A1C(s32* sounds, u32 count) {
+s32 func_80021A1C(s32* sounds, u32 count)
+{
     u32 i;
     s32 r = 0;
 
-    for (i = 0; !r && i < count; i++) {
+    for (i = 0; !r && i < count; i++)
+    {
         r = func_800219C0(sounds[i]);
     }
     return r;
 }
 
-void func_80021A88(s32 sound, s32 unused, s32 loop) {
+void func_80021A88(s32 sound, s32 unused, s32 loop)
+{
     s32 i;
 
-    for (i = 0; i < 28; i++) {
-        if (D_80048684[i] == sound) {
+    for (i = 0; i < 28; i++)
+    {
+        if (D_80048684[i] == sound)
+        {
             func_8001AA3C(i, loop);
             break;
         }
     }
 }
 
-void func_80021AE4(s32 sound) {
+void func_80021AE4(s32 sound)
+{
     s32 i;
 
-    for (i = 0; i < 28; i++) {
-        if (D_80048684[i] == sound) {
+    for (i = 0; i < 28; i++)
+    {
+        if (D_80048684[i] == sound)
+        {
             func_8001A97C(i);
             break;
         }

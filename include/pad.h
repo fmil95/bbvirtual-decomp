@@ -7,26 +7,30 @@
 #include "psyq.h"
 
 /* Area the cursor can move in. */
-typedef struct {
+typedef struct
+{
     s16 x, y;
     u16 w, h;
 } Bounds;
 
 /* State of a button: 0x8000 = held, 1 = pressed since the last call. */
-#define BUTTON_FUNC(func, mask, pressed)                 \
-    s32 func() {                                         \
-        s32 state = ((D_8005F750 & mask) != 0) << 15;    \
-                                                         \
-        if (pressed) {                                   \
-            state |= 1;                                  \
-        }                                                \
-        pressed = 0;                                     \
-        return state;                                    \
+#define BUTTON_FUNC(func, mask, pressed)              \
+    s32 func()                                        \
+    {                                                 \
+        s32 state = ((D_8005F750 & mask) != 0) << 15; \
+                                                      \
+        if (pressed)                                  \
+        {                                             \
+            state |= 1;                               \
+        }                                             \
+        pressed = 0;                                  \
+        return state;                                 \
     }
 
-#define UPDATE_PRESSED(mask, pressed)                                       \
-    if (!pressed && !(last & mask) && (D_8005F750 & mask)) {                \
-        pressed = 1;                                                        \
+#define UPDATE_PRESSED(mask, pressed)                      \
+    if (!pressed && !(last & mask) && (D_8005F750 & mask)) \
+    {                                                      \
+        pressed = 1;                                       \
     }
 
 extern char D_8006E158[];

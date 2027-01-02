@@ -12,11 +12,13 @@ static s32 D_800604F8; /* its first sector */
 static s32 D_800604FC; /* its last sector */
 static s32 D_80060500; /* sector being read */
 
-s32 func_8001A65C(u32 num) {
+s32 func_8001A65C(u32 num)
+{
     u8 filter[4];
     u8 mode[4];
 
-    if (D_8005F7EC == NULL || D_8005F7EC->length < num || D_8005F7EC[num].length == 0) {
+    if (D_8005F7EC == NULL || D_8005F7EC->length < num || D_8005F7EC[num].length == 0)
+    {
         return 0;
     }
     mode[0] = 0xC9;
@@ -34,36 +36,44 @@ s32 func_8001A65C(u32 num) {
     return 1;
 }
 
-s32 func_8001A7AC() {
+s32 func_8001A7AC()
+{
     u8 result[16];
     s32 id;
 
-    if (D_8005F7F0 != NULL) {
+    if (D_8005F7F0 != NULL)
+    {
         D_8005F7F0 = NULL;
         VSync(0);
         D_800604F8 = D_800604FC = 0;
         func_8001ADC0();
-        while ((id = DsCommand(DslPause, 0, 0, -1)) == 0) {
+        while ((id = DsCommand(DslPause, 0, 0, -1)) == 0)
+        {
         }
-        while (DsSync(id, result) == 0) {
+        while (DsSync(id, result) == 0)
+        {
         }
     }
     return 1;
 }
 
-s32 func_8001A828() {
+s32 func_8001A828()
+{
     u8 result[8]; /* unused */
 
     D_8005F7F0 = NULL;
     D_800604F8 = D_800604FC = 0;
     func_8001ADC0();
-    while (DsCommand(DslPause, 0, 0, -1) == 0) {
+    while (DsCommand(DslPause, 0, 0, -1) == 0)
+    {
     }
     return 1;
 }
 
-s32 func_8001A870(u8* vh, u8* vb) {
-    if (D_8005F7E8 >= 0) {
+s32 func_8001A870(u8* vh, u8* vb)
+{
+    if (D_8005F7E8 >= 0)
+    {
         func_8001A8E8();
     }
     D_8005F7E8 = SsVabTransfer(vh, vb, -1, 1);
@@ -72,9 +82,11 @@ s32 func_8001A870(u8* vh, u8* vb) {
     return 1;
 }
 
-void func_8001A8E8() {
+void func_8001A8E8()
+{
     func_8001A9F4();
-    if (D_8005F7E8 >= 0) {
+    if (D_8005F7E8 >= 0)
+    {
         SsVabClose(D_8005F7E8);
         SsEnd();
         D_8005F7E8 = -1;
@@ -82,12 +94,15 @@ void func_8001A8E8() {
 }
 
 /* Is a sound playing? */
-s32 func_8001A930(s32 sound) {
+s32 func_8001A930(s32 sound)
+{
     s32 playing = 0;
     s32 i;
 
-    for (i = 0; i < 24; i++) {
-        if (D_8006E368[i].sound >= 0 && D_8006E368[i].sound == sound) {
+    for (i = 0; i < 24; i++)
+    {
+        if (D_8006E368[i].sound >= 0 && D_8006E368[i].sound == sound)
+        {
             playing = 1;
             break;
         }
@@ -96,11 +111,14 @@ s32 func_8001A930(s32 sound) {
 }
 
 /* Stop a sound. */
-void func_8001A97C(s32 sound) {
+void func_8001A97C(s32 sound)
+{
     s32 i;
 
-    for (i = 0; i < 24; i++) {
-        if (D_8006E368[i].sound >= 0 && D_8006E368[i].sound == sound) {
+    for (i = 0; i < 24; i++)
+    {
+        if (D_8006E368[i].sound >= 0 && D_8006E368[i].sound == sound)
+        {
             SsUtKeyOffV(i);
             D_8006E368[i].sound = -1;
             break;
@@ -109,23 +127,27 @@ void func_8001A97C(s32 sound) {
 }
 
 /* Stop all sounds. */
-void func_8001A9F4() {
+void func_8001A9F4()
+{
     s32 i;
 
     SsUtAllKeyOff(0);
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < 24; i++)
+    {
         D_8006E368[i].sound = -1;
     }
     func_8001A7AC();
 }
 
 /* Play a sound. */
-void func_8001AA3C(s32 sound, s32 loop) {
+void func_8001AA3C(s32 sound, s32 loop)
+{
     s16 voice;
 
     func_8001AB10();
     voice = SsUtKeyOn(D_8005F7E8, sound, 0, 60, 0, 110, 110);
-    if (voice >= 0) {
+    if (voice >= 0)
+    {
         D_8006E368[voice].sound = sound;
         D_8006E368[voice].loop = loop;
         D_8006E368[voice].delay = 3;
@@ -133,44 +155,61 @@ void func_8001AA3C(s32 sound, s32 loop) {
 }
 
 /* DslGetlocP is done. */
-void func_8001AAD8(u8 status, u8* result) {
+void func_8001AAD8(u8 status, u8* result)
+{
     s32 pos;
 
-    if (status == 2) {
+    if (status == 2)
+    {
         pos = DsPosToInt((DslLOC*)&result[5]);
-        if (pos > 0) {
+        if (pos > 0)
+        {
             D_80060500 = pos;
         }
     }
 }
 
 /* Every frame: stop the XA sound at its end, free or repeat finished voices. */
-void func_8001AB10() {
+void func_8001AB10()
+{
     s32 i;
     s32 status;
 
-    if (D_8005F7F0 != NULL) {
-        if (D_800604FC <= D_80060500 || D_80060500 < D_800604F8 - 300) {
+    if (D_8005F7F0 != NULL)
+    {
+        if (D_800604FC <= D_80060500 || D_80060500 < D_800604F8 - 300)
+        {
             func_8001A828();
-        } else {
+        }
+        else
+        {
             DsCommand(DslGetlocP, 0, func_8001AAD8, 0);
         }
     }
-    for (i = 0; i < 24; i++) {
-        if (D_8006E368[i].sound >= 0) {
-            if (D_8006E368[i].delay) {
+    for (i = 0; i < 24; i++)
+    {
+        if (D_8006E368[i].sound >= 0)
+        {
+            if (D_8006E368[i].delay)
+            {
                 D_8006E368[i].delay--;
                 continue;
             }
             status = SpuGetKeyStatus(1 << i);
-            if (status < 4) {
-                if (status >= 2) {
-                    if (D_8006E368[i].loop) {
+            if (status < 4)
+            {
+                if (status >= 2)
+                {
+                    if (D_8006E368[i].loop)
+                    {
                         D_8006E368[i].delay = 3;
-                        if (SsUtKeyOnV(i, D_8005F7E8, D_8006E368[i].sound, 0, 60, 0, 110, 110) != i) {
+                        if (SsUtKeyOnV(i, D_8005F7E8, D_8006E368[i].sound, 0, 60, 0, 110, 110) != i)
+                        {
                             D_8006E368[i].sound = -1;
                         }
-                    } else {
+                    }
+                    else
+                    {
                         D_8006E368[i].sound = -1;
                     }
                 }
@@ -179,17 +218,21 @@ void func_8001AB10() {
     }
 }
 
-s32 func_8001AC9C(void* list) {
+s32 func_8001AC9C(void* list)
+{
     s32 i;
 
-    if (!D_8005F7E4) {
+    if (!D_8005F7E4)
+    {
         SsInit();
         SsSetTickMode(1);
-        for (i = 0; i < 24; i++) {
+        for (i = 0; i < 24; i++)
+        {
             D_8006E368[i].sound = -1;
         }
         D_8005F7EC = list;
-        for (i = 0; i < 24; i++) {
+        for (i = 0; i < 24; i++)
+        {
             DsSearchFile(&D_8006E488[i], func_8001D51C(i));
         }
         D_8005F7E4 = 1;
@@ -197,11 +240,14 @@ s32 func_8001AC9C(void* list) {
     return 1;
 }
 
-void func_8001AD40(void) {
+void func_8001AD40(void)
+{
 }
 
-void func_8001AD48() {
-    if (D_8005F7E4) {
+void func_8001AD48()
+{
+    if (D_8005F7E4)
+    {
         func_8001A7AC();
         func_8001A9F4();
         SsSetNoiseOff();
@@ -210,7 +256,8 @@ void func_8001AD48() {
 }
 
 /* CD audio on. */
-void func_8001AD84() {
+void func_8001AD84()
+{
     SpuCommonAttr attr;
 
     attr.mask = 0x2C0;
@@ -221,7 +268,8 @@ void func_8001AD84() {
 }
 
 /* CD audio off. */
-void func_8001ADC0() {
+void func_8001ADC0()
+{
     SpuCommonAttr attr;
 
     attr.mask = 0x2C0;

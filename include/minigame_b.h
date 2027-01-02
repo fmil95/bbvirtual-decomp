@@ -22,7 +22,8 @@
 
 #define BIG_SPIT 17
 
-typedef struct {
+typedef struct
+{
     u32 kind;
     s32 x, y;
     s32 dx, dy;
@@ -36,59 +37,67 @@ typedef struct {
 
 #define NONE 0x7F00
 
-#define REMOVE(i)                       \
-    D_80060598[i].kind = KIND_NONE;     \
-    D_80060598[i].anim = &D_8004826C;   \
+#define REMOVE(i)                     \
+    D_80060598[i].kind = KIND_NONE;   \
+    D_80060598[i].anim = &D_8004826C; \
     D_80060598[i].frame = 0;
 
-#define ANIMATE(i)                                                                             \
-    D_80060598[i].timer--;                                                                     \
-    if (D_80060598[i].timer == 0) {                                                            \
-        D_80060598[i].frame++;                                                                 \
-        if (D_80060598[i].frame >= D_80060598[i].anim->count) {                                \
-            D_80060598[i].frame = 0;                                                           \
-            D_80060598[i].timer = D_80060598[i].anim->durations[0];                            \
-        } else {                                                                               \
-            D_80060598[i].timer = D_80060598[i].anim->durations[D_80060598[i].frame];          \
-        }                                                                                      \
+#define ANIMATE(i)                                                                    \
+    D_80060598[i].timer--;                                                            \
+    if (D_80060598[i].timer == 0)                                                     \
+    {                                                                                 \
+        D_80060598[i].frame++;                                                        \
+        if (D_80060598[i].frame >= D_80060598[i].anim->count)                         \
+        {                                                                             \
+            D_80060598[i].frame = 0;                                                  \
+            D_80060598[i].timer = D_80060598[i].anim->durations[0];                   \
+        }                                                                             \
+        else                                                                          \
+        {                                                                             \
+            D_80060598[i].timer = D_80060598[i].anim->durations[D_80060598[i].frame]; \
+        }                                                                             \
     }
 
 /* Check for spit in some frames hitting sprite i. */
-#define FOR_EACH_HIT(i, _anim, first, last)                                                  \
-    box = _anim.hitboxes[D_80060598[i].frame];                                               \
-    ax0 = D_80060598[i].x + box->x;                                                          \
-    ax1 = ax0 + box->w;                                                                      \
-    ay0 = D_80060598[i].y + box->y;                                                          \
-    ay1 = ay0 + box->h;                                                                      \
-    do {                                                                                     \
-        box2 = D_8004824C.hitboxes[D_80060598[n].frame];                                      \
-        x0 = D_80060598[n].x + box2->x;                                                      \
-        x1 = x0 + box2->w;                                                                   \
-        y0 = D_80060598[n].y + box2->y;                                                      \
-        y1 = y0 + box2->h;                                                                   \
-        if (D_80060598[n].frame >= first && D_80060598[n].frame <= last && x1 >= ax0 && ax1 >= x0 && y1 >= ay0 && \
-            ay1 >= y0) {                                                                     \
+#define FOR_EACH_HIT(i, _anim, first, last)                                                                    \
+    box = _anim.hitboxes[D_80060598[i].frame];                                                                 \
+    ax0 = D_80060598[i].x + box->x;                                                                            \
+    ax1 = ax0 + box->w;                                                                                        \
+    ay0 = D_80060598[i].y + box->y;                                                                            \
+    ay1 = ay0 + box->h;                                                                                        \
+    do                                                                                                         \
+    {                                                                                                          \
+        box2 = D_8004824C.hitboxes[D_80060598[n].frame];                                                       \
+        x0 = D_80060598[n].x + box2->x;                                                                        \
+        x1 = x0 + box2->w;                                                                                     \
+        y0 = D_80060598[n].y + box2->y;                                                                        \
+        y1 = y0 + box2->h;                                                                                     \
+        if (D_80060598[n].frame >= first && D_80060598[n].frame <= last && x1 >= ax0 && ax1 >= x0 && y1 >= ay0 \
+            && ay1 >= y0)                                                                                      \
+        {                                                                                                      \
             func_8002598C();
 
-#define SPIT_HIT_VARS                       \
-    VnmRect* box;                           \
-    VnmRect* box2;                          \
-    s32 ax0, ax1, ay0, ay1;                 \
-    s32 x0, x1, y0, y1;                     \
+#define SPIT_HIT_VARS       \
+    VnmRect* box;           \
+    VnmRect* box2;          \
+    s32 ax0, ax1, ay0, ay1; \
+    s32 x0, x1, y0, y1;     \
     u32 n;
 
+/* clang-format off */
 #define END_FOR_EACH_HIT                 \
         }                                \
         n++;                             \
         n = func_800258CC(n);            \
     } while (n != NONE);
+/* clang-format on */
 
-#define WALK(i, first, last, _dx, _dy)                                \
-    D_80060598[i].frame = first;                                      \
-    D_800605CC = first;                                               \
-    D_800605D0 = last;                                                \
-    D_80060598[i].dx = _dx;                                           \
-    D_80060598[i].dy = _dy;                                           \
+#define WALK(i, first, last, _dx, _dy) \
+    D_80060598[i].frame = first;       \
+    D_800605CC = first;                \
+    D_800605D0 = last;                 \
+    D_80060598[i].dx = _dx;            \
+    D_80060598[i].dy = _dy;            \
     D_80060598[i].timer = D_800483EC.durations[first];
 
 /* Defined in minigame_b.c */

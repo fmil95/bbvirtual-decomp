@@ -47,7 +47,8 @@ s32 D_8005F7BC = 0;
 s32 D_8005F7C0 = 0;
 s32 D_8005F7C4 = 0;
 
-void func_800191CC() {
+void func_800191CC()
+{
     FntLoad(960, 256);
     D_8005F724 = FntOpen(4, 24, 0, 0, 1, 912);
     D_8005F728 = FntOpen(100, 80, 0, 0, 1, 1024);
@@ -56,62 +57,77 @@ void func_800191CC() {
 }
 
 /* Set the message (NULL for none). */
-void func_80019270(char* text) {
-    if (text != NULL) {
+void func_80019270(char* text)
+{
+    if (text != NULL)
+    {
         strncpy(D_8006E158, text, 25);
-    } else {
+    }
+    else
+    {
         D_8006E158[0] = 0;
     }
 }
 
-s32 func_800192B0() {
+s32 func_800192B0()
+{
     return D_8005F724;
 }
 
-s32 func_800192BC() {
+s32 func_800192BC()
+{
     return D_8005F728;
 }
 
-void func_800192C8() {
+void func_800192C8()
+{
     FntFlush(D_8005F724);
 }
 
-void func_800192EC(Bounds bounds) {
+void func_800192EC(Bounds bounds)
+{
     D_8005F738 = bounds.x;
     D_8005F73C = bounds.y;
     D_8005F740 = bounds.x + bounds.w;
     D_8005F744 = bounds.y + bounds.h;
 }
 
-void func_80019330() {
+void func_80019330()
+{
     PadStop();
 }
 
-static inline u32 atLeast(u32 value, u32 min) {
-    if (value < min) {
+static inline u32 atLeast(u32 value, u32 min)
+{
+    if (value < min)
+    {
         return min;
     }
     return value;
 }
 
-void func_80019350(DVECTOR pos) {
+void func_80019350(DVECTOR pos)
+{
     D_8005F730 = MAX(pos.vx, D_8005F738);
     D_8005F730 = MIN(D_8005F730, D_8005F740);
     D_8005F734 = MAX(pos.vy, D_8005F73C);
     D_8005F734 = MIN(D_8005F734, D_8005F744);
 }
 
-void func_800193C4(DVECTOR* pos) {
+void func_800193C4(DVECTOR* pos)
+{
     pos->vx = D_8005F730;
     pos->vy = D_8005F734;
 }
 
-void func_800193D8(DVECTOR speed) {
+void func_800193D8(DVECTOR speed)
+{
     D_8005F748 = speed.vx;
     D_8005F74C = speed.vy;
 }
 
-void func_800193FC() {
+void func_800193FC()
+{
     D_8005F790 = 0;
     D_8005F794 = 0;
     D_8005F798 = 0;
@@ -124,35 +140,48 @@ void func_800193FC() {
     D_8005F7B4 = 0;
 }
 
-void func_8001942C() {
+void func_8001942C()
+{
     D_8005F754 = 0;
 }
 
-void func_80019438() {
+void func_80019438()
+{
     D_8005F754 = 1;
 }
 
-void func_80019448() {
+void func_80019448()
+{
     u32 last = D_8005F750;
     s32 dx, dy;
 
     D_8005F750 = PadRead(0);
-    if (D_8005F754) {
-        if (D_8005F750 & (D_8005F780 | D_8005F784 | D_8005F788 | D_8005F78C)) {
+    if (D_8005F754)
+    {
+        if (D_8005F750 & (D_8005F780 | D_8005F784 | D_8005F788 | D_8005F78C))
+        {
             dx = D_8005F748 * 2;
             dy = D_8005F74C * 2;
-        } else {
+        }
+        else
+        {
             dx = D_8005F748;
             dy = D_8005F74C;
         }
-        if (D_8005F750 & D_8005F760) {
+        if (D_8005F750 & D_8005F760)
+        {
             D_8005F730 = atLeast(D_8005F730 - dx, D_8005F738);
-        } else if (D_8005F750 & D_8005F764) {
+        }
+        else if (D_8005F750 & D_8005F764)
+        {
             D_8005F730 = D_8005F730 + dx < D_8005F740 ? D_8005F730 + dx : D_8005F740 - 1;
         }
-        if (D_8005F750 & D_8005F758) {
+        if (D_8005F750 & D_8005F758)
+        {
             D_8005F734 = atLeast(D_8005F734 - dy, D_8005F73C);
-        } else if (D_8005F750 & D_8005F75C) {
+        }
+        else if (D_8005F750 & D_8005F75C)
+        {
             D_8005F734 = D_8005F734 + dy < D_8005F744 ? D_8005F734 + dy : D_8005F744 - 1;
         }
     }

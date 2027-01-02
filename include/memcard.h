@@ -12,7 +12,8 @@
 #define MAX_RETRIES 10
 
 /* What memcard.mode is */
-enum {
+enum
+{
     MODE_NONE,
     MODE_TITLE,
     MODE_MAIN,      /* new game, load, minigames, ... */
@@ -25,7 +26,8 @@ enum {
 };
 
 /* What memcard.step and memcard.message are */
-enum {
+enum
+{
     STEP_ACCEPT,
     STEP_LIST,
     STEP_LIST_WAIT,
@@ -53,7 +55,8 @@ enum {
 };
 
 /* Header of a file in the memory card */
-typedef struct {
+typedef struct
+{
     char magic[2];
     u8 type;
     u8 blocks;
@@ -63,13 +66,15 @@ typedef struct {
     u8 icon[3][128];
 } SaveHeader;
 
-typedef struct {
+typedef struct
+{
     SaveHeader header;
     GameState state;
     u8 pad[0x4980 - sizeof(GameState)];
 } SaveFile;
 
-typedef struct {
+typedef struct
+{
     char name[20];
     s32 attr;
     s32 size;
@@ -78,7 +83,8 @@ typedef struct {
     char system[4];
 } DIRENTRY;
 
-typedef struct {
+typedef struct
+{
     s32 menu; /* mode to go back to */
     s16 selected;
     s32 next; /* step after the card has been accepted */

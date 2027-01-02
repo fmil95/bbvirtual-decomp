@@ -9,12 +9,12 @@
 #include "pst.h"
 
 /* Add a sprite to the list drawn this frame. */
-#define ADD_SPRITE(_sprite, _x, _y, _depth, _brightness)      \
-    D_8005F6D0[D_8005F6D4].sprite = _sprite;                  \
-    D_8005F6D0[D_8005F6D4].x = _x;                            \
-    D_8005F6D0[D_8005F6D4].y = _y;                            \
-    D_8005F6D0[D_8005F6D4].depth = _depth;                    \
-    D_8005F6D0[D_8005F6D4].brightness = _brightness;          \
+#define ADD_SPRITE(_sprite, _x, _y, _depth, _brightness) \
+    D_8005F6D0[D_8005F6D4].sprite = _sprite;             \
+    D_8005F6D0[D_8005F6D4].x = _x;                       \
+    D_8005F6D0[D_8005F6D4].y = _y;                       \
+    D_8005F6D0[D_8005F6D4].depth = _depth;               \
+    D_8005F6D0[D_8005F6D4].brightness = _brightness;     \
     D_8005F6D4++
 
 /* Buffers scenes are loaded into. */

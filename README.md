@@ -114,6 +114,7 @@ The build ends with `MATCH: all 29 executables match the originals byte-for-byte
 | [decomp-permuter](https://github.com/simonlindholm/decomp-permuter) | `.venv/bin/python tools/permuter.py <function> --run -j4` |
 | [m2c](https://github.com/matt-kempster/m2c) | `.venv/bin/python tools/decompile.py <function>` |
 | `tools/match.py` | checks the functions of a source file without a full build |
+| `tools/format.sh` | formats the C code (Allman braces, [.clang-format](.clang-format)); `--check` only checks |
 | `tools/progress.py` | progress table; `--files` and `--todo` for details |
 
 The compiler is GCC 2.7.2 with `-O2 -G8`, and the libraries are PsyQ 4.0. What was learned about matching its output is in [docs/DECOMPILING.md](docs/DECOMPILING.md).

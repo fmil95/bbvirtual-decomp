@@ -7,13 +7,15 @@
 #include "psyq.h"
 
 /* Entry of XALIST.BIN; the first one holds the number of entries. */
-typedef struct {
+typedef struct
+{
     u16 length; /* in units of 32 sectors */
     u8 file;
     u8 channel;
 } XaEntry;
 
-typedef struct {
+typedef struct
+{
     s32 sound; /* -1 = free */
     s32 loop;
     s32 delay; /* frames before its state is looked at */

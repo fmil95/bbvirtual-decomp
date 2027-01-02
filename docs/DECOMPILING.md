@@ -17,6 +17,10 @@ same tools.
 - A size in `config/symbol_addrs.main.txt` makes splat write `D_80088D20 + off`, and m2c then uses the field names.
 - `tools/aspsx.py` wraps maspsx to fix a nop before `lbu $2,table($2)` when `table` is small data, and the branch in 64-bit shifts.
 
+## Style
+- Allman braces, 120 columns: run `tools/format.sh` before committing. Initializers keep `= {` on the same line.
+- Leave the comma off the last entry of a packed table, or clang-format puts each entry on a line of its own.
+
 ## Headers
 - Each `src/x.c` has an `include/x.h` with its types, defines, variables and prototypes, and each overlay has one in
   `include/overlays/`. `psyq.h`, `vnm.h` (overlay format), `minigame.h` (shared by the minigames) and `common.h` are shared.

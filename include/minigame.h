@@ -7,7 +7,8 @@
 
 /* What the four minigames share. */
 
-typedef struct Anim {
+typedef struct Anim
+{
     s32 unk0;
     u32 count; /* frames */
     u32* sprites;
@@ -19,7 +20,8 @@ typedef struct Anim {
 } Anim;
 
 /* Every minigame has one of these after its animations. */
-typedef struct {
+typedef struct
+{
     u32 unk0[13];
     Anim* anim;
     s32 backgrounds[3]; /* sprites */

@@ -7,26 +7,30 @@
 #include "psyq.h"
 
 /* A frame buffer. */
-typedef struct {
+typedef struct
+{
     DRAWENV draw;
     DISPENV disp;
 } DrawBuffer;
 
 /* Menus; item 0 is the title. */
-typedef struct {
+typedef struct
+{
     u16 x, y;
     u16 sprite;
     s32 enabled;
     s32 visible;
 } MenuItem;
 
-typedef struct {
+typedef struct
+{
     s32 count; /* not counting the title */
     MenuItem* items;
     void (*draw)();
 } Menu;
 
-typedef struct {
+typedef struct
+{
     Menu* menu;
     void (*select)(Menu* menu, s32 item);
     s32 selected;

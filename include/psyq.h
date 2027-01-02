@@ -32,16 +32,19 @@ void PadStop();
 void ChangeClearPAD(s32 val);
 
 /* ---- LIBGPU ---- */
-typedef struct {
+typedef struct
+{
     s16 x, y, w, h;
 } RECT;
 
-typedef struct {
+typedef struct
+{
     u32 tag;
     u32 code[15];
 } DR_ENV;
 
-typedef struct {
+typedef struct
+{
     RECT clip;
     s16 ofs[2];
     RECT tw;
@@ -53,7 +56,8 @@ typedef struct {
     DR_ENV dr_env;
 } DRAWENV;
 
-typedef struct {
+typedef struct
+{
     RECT disp;
     RECT screen;
     u8 isinter;
@@ -61,7 +65,8 @@ typedef struct {
     u8 pad0, pad1;
 } DISPENV;
 
-typedef struct {
+typedef struct
+{
     u32 tag;
     u8 r0, g0, b0, code;
     s16 x0, y0;
@@ -69,7 +74,8 @@ typedef struct {
     u16 clut;
 } SPRT_8;
 
-typedef struct {
+typedef struct
+{
     u32 tag;
     u8 r0, g0, b0, code;
     s16 x0, y0;
@@ -86,12 +92,14 @@ typedef struct {
     u16 pad2;
 } POLY_FT4;
 
-typedef struct {
+typedef struct
+{
     u32 tag;
     u32 code[1];
 } DR_TPAGE;
 
-typedef struct {
+typedef struct
+{
     unsigned addr : 24;
     unsigned len : 8;
     u8 r0, g0, b0, code;
@@ -106,12 +114,14 @@ typedef struct {
     ((((tp) & 3) << 7) | (((abr) & 3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3FF) >> 6) | (((y) & 0x200) << 2))
 #define getClut(x, y) (((y) << 6) | (((x) >> 4) & 0x3F))
 #define setSprt8(p) setlen(p, 3), setcode(p, 0x74)
+/* clang-format off */
 #define setXY4(p, _x0, _y0, _x1, _y1, _x2, _y2, _x3, _y3)               \
     (p)->x0 = _x0, (p)->y0 = _y0, (p)->x1 = _x1, (p)->y1 = _y1, \
     (p)->x2 = _x2, (p)->y2 = _y2, (p)->x3 = _x3, (p)->y3 = _y3
 #define setUV4(p, _u0, _v0, _u1, _v1, _u2, _v2, _u3, _v3)               \
     (p)->u0 = _u0, (p)->v0 = _v0, (p)->u1 = _u1, (p)->v1 = _v1, \
     (p)->u2 = _u2, (p)->v2 = _v2, (p)->u3 = _u3, (p)->v3 = _v3
+/* clang-format on */
 #define setRGB0(p, _r0, _g0, _b0) (p)->r0 = _r0, (p)->g0 = _g0, (p)->b0 = _b0
 
 s32 ResetGraph(s32 mode);
@@ -136,22 +146,26 @@ s32 FntOpen(s32 x, s32 y, s32 w, s32 h, s32 isbg, s32 n);
 u32* FntFlush(s32 id);
 
 /* ---- LIBGTE ---- */
-typedef struct {
+typedef struct
+{
     s16 vx, vy;
 } DVECTOR;
 
 /* ---- LIBDS / LIBCD ---- */
-typedef struct {
+typedef struct
+{
     u8 minute, second, sector, track;
 } DslLOC;
 
-typedef struct {
+typedef struct
+{
     DslLOC pos;
     u32 size;
     char name[16];
 } DslFILE;
 
-typedef struct {
+typedef struct
+{
     u8 file, chan;
     u16 pad;
 } DslFILTER;
@@ -192,17 +206,20 @@ s32 DecDCTinSync(s32 mode);
 s32 DecDCToutCallback(void (*func)());
 
 /* ---- LIBSND / LIBSPU ---- */
-typedef struct {
+typedef struct
+{
     s16 left, right;
 } SpuVolume;
 
-typedef struct {
+typedef struct
+{
     SpuVolume volume;
     s32 reverb;
     s32 mix;
 } SpuExtAttr;
 
-typedef struct {
+typedef struct
+{
     u32 mask;
     SpuVolume mvol;
     SpuVolume mvolmode;

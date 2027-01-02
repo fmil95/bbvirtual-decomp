@@ -7,26 +7,30 @@
 #include "psyq.h"
 
 /* Entry of the list of sprites drawn each frame (func_8001A014). */
-typedef struct {
+typedef struct
+{
     s32 sprite;
     s32 x, y;
     s32 depth; /* larger is drawn first */
     u8 brightness;
 } DrawSprite;
 
-typedef struct {
+typedef struct
+{
     u16 w, h; /* in tiles */
     s16 x, y; /* offset */
     s32 map;  /* first entry in the map */
 } PstSprite;
 
-typedef struct {
+typedef struct
+{
     u8 u, v;
     u8 clut;
     u8 page;
 } PstTile;
 
-typedef struct {
+typedef struct
+{
     char magic[5];
     u8 loaded; /* offsets are pointers */
     u8 version;
@@ -45,12 +49,14 @@ typedef struct {
     u32* cluts;         /* 30 */
 } PstModule;
 
-typedef struct {
+typedef struct
+{
     SPRT_8 sprt;
     DR_TPAGE tpage;
 } PstPrim;
 
-typedef struct {
+typedef struct
+{
     u32 ot;
     PstPrim* prims;
     u32 count;

@@ -19,33 +19,37 @@
 #define VNM_MAGIC 0x1A4D4E56 /* "VNM\x1A" */
 #define VNM_VERSION 0x80000000
 
-typedef struct {
+typedef struct
+{
     s16 x, y;
     u16 w, h;
 } VnmRect;
 
 /* Whether point p is in rectangle r. */
-#define IN_RECT(p, r) \
-    ((p)->vx >= (r)->x && (p)->vy >= (r)->y && (p)->vx < (r)->x + (r)->w && (p)->vy < (r)->y + (r)->h)
+#define IN_RECT(p, r) ((p)->vx >= (r)->x && (p)->vy >= (r)->y && (p)->vx < (r)->x + (r)->w && (p)->vy < (r)->y + (r)->h)
 
 /* One screen of the scene, and where walking off it leads. */
-typedef struct {
+typedef struct
+{
     DVECTOR scroll;
     u8 target[8];     /* background each exit leads to */
     VnmRect exit[8];
 } VnmBackground;
 
-typedef struct {
+typedef struct
+{
     VnmRect rect;
     u32 scene; /* scene entered when the player stands in rect */
 } VnmExit;
 
-typedef struct {
+typedef struct
+{
     char name[20];
     VnmRect rect;
 } VnmRegion;
 
-typedef struct {
+typedef struct
+{
     u32 count;
     u32* frames;     /* sprite numbers */
     u16* durations;
@@ -53,14 +57,16 @@ typedef struct {
     VnmRect* base;   /* floor area of each frame, blocks walking */
 } VnmAnim;
 
-typedef struct {
+typedef struct
+{
     char name[20];
     u32 speed;     /* walking speed */
     u32 anims[16]; /* standing, walking and turning animations by direction */
 } VnmObject;
 
 /* Tests of the scene state. Conditions are ANDed; COND_NONE entries are skipped. */
-enum {
+enum
+{
     COND_NONE = 0,
     COND_FALSE = 1,
     COND_VERB_OBJECT = 2,     /* verb a used on object b */
@@ -82,7 +88,8 @@ enum {
 };
 
 /* What an event changes once its commands have run (func_80017B08). */
-enum {
+enum
+{
     EFFECT_NONE = 0,
     EFFECT_GIVE_ITEM = 1,  /* item a, which also becomes the selected one */
     EFFECT_TAKE_ITEM = 2,  /* item a */
@@ -92,14 +99,16 @@ enum {
     EFFECT_GO_TO_SCENE = 6 /* scene b */
 };
 
-typedef struct {
+typedef struct
+{
     u8 op;
     u8 a;
     u16 b;
 } VnmCond, VnmEffect;
 
 /* An object placed in the scene when its conditions hold. */
-typedef struct {
+typedef struct
+{
     VnmCond cond[8];
     u32 object;
     u32 anim;
@@ -107,7 +116,8 @@ typedef struct {
 } VnmPlacement;
 
 /* Script commands. A list ends with CMD_END, whose time ends the event. */
-enum {
+enum
+{
     CMD_END = 0,
     CMD_MOVE = 3,       /* object, x, y, arg = duration */
     CMD_PLACE = 4,      /* object, x, y */
@@ -119,7 +129,8 @@ enum {
     CMD_LOOP_STOP = 12  /* arg = sound */
 };
 
-typedef struct {
+typedef struct
+{
     u16 op;
     u16 object;
     u32 time; /* frame of the event it runs on */
@@ -127,19 +138,22 @@ typedef struct {
     u32 arg;
 } VnmCommand;
 
-typedef struct {
+typedef struct
+{
     VnmCond cond[8];
     VnmEffect effect[8];
     u32 commandCount;
     VnmCommand* commands;
 } VnmEvent;
 
-typedef struct {
+typedef struct
+{
     VnmCond cond[8];
     u32 sound;
 } VnmLoop;
 
-typedef struct {
+typedef struct
+{
     u32 magic;
     u32 version;
     u32 size;

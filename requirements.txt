@@ -12,3 +12,5 @@ cxxfilt
 toml
 pynacl
 attrs
+# tools/format.sh
+clang-format==18.1.8

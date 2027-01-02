@@ -28,24 +28,20 @@ static DVECTOR D_800604F0; /* and its first stop */
 static s32 D_800604F4;     /* target can be reached */
 
 /* Positions of the items in the inventory. */
-DVECTOR D_80045BB0[50] = {
-    { 66, 191 }, { 94, 217 }, { 192, 217 }, { 159, 213 }, { 228, 49 }, { 137, 49 }, { 168, 165 }, { 101, 55 },
-    { 177, 46 }, { 165, 165 }, { 202, 74 }, { 141, 53 }, { 164, 164 }, { 165, 78 }, { 167, 71 }, { 142, 188 },
-    { 171, 100 }, { 250, 216 }, { 200, 72 }, { 200, 72 }, { 101, 82 }, { 67, 93 }, { 133, 87 }, { 123, 220 },
-    { 199, 129 }, { 188, 192 }, { 102, 82 }, { 188, 192 }, { 99, 170 }, { 68, 126 }, { 159, 130 }, { 102, 116 },
-    { 207, 157 }, { 130, 141 }, { 236, 100 }, { 102, 197 }, { 141, 186 }, { 200, 102 }, { 221, 220 }, { 222, 188 },
-    { 135, 93 }, { 134, 145 }, { 96, 224 }, { 128, 224 }, { 160, 224 }, { 192, 224 }, { 224, 224 }, { 240, 224 },
-    { 256, 224 }, { 0, 0 },
-};
+DVECTOR D_80045BB0[50] = { { 66, 191 }, { 94, 217 }, { 192, 217 }, { 159, 213 }, { 228, 49 }, { 137, 49 }, { 168, 165 },
+    { 101, 55 }, { 177, 46 }, { 165, 165 }, { 202, 74 }, { 141, 53 }, { 164, 164 }, { 165, 78 }, { 167, 71 },
+    { 142, 188 }, { 171, 100 }, { 250, 216 }, { 200, 72 }, { 200, 72 }, { 101, 82 }, { 67, 93 }, { 133, 87 },
+    { 123, 220 }, { 199, 129 }, { 188, 192 }, { 102, 82 }, { 188, 192 }, { 99, 170 }, { 68, 126 }, { 159, 130 },
+    { 102, 116 }, { 207, 157 }, { 130, 141 }, { 236, 100 }, { 102, 197 }, { 141, 186 }, { 200, 102 }, { 221, 220 },
+    { 222, 188 }, { 135, 93 }, { 134, 145 }, { 96, 224 }, { 128, 224 }, { 160, 224 }, { 192, 224 }, { 224, 224 },
+    { 240, 224 }, { 256, 224 }, { 0, 0 } };
 
 /* Buttons of the inventory. */
 VnmRect D_80045C78[3] = { { 97, 13, 20, 26 }, { 135, 15, 46, 25 }, { 202, 13, 20, 26 } };
 
 /* Verbs of the menu. */
-VnmRect D_80045C90[6] = {
-    { -32, -2, 19, 27 }, { -33, -33, 19, 27 }, { 12, -2, 19, 27 }, { 13, -33, 19, 27 }, { -10, 8, 19, 27 },
-    { -11, -49, 19, 27 },
-};
+VnmRect D_80045C90[6] = { { -32, -2, 19, 27 }, { -33, -33, 19, 27 }, { 12, -2, 19, 27 }, { 13, -33, 19, 27 },
+    { -10, 8, 19, 27 }, { -11, -49, 19, 27 } };
 
 /* Step to turn from one direction to another. */
 s8 D_80045CC0[8][8] = {
@@ -74,11 +70,14 @@ u8 D_8005F6F8[8] = { 3, 0, 0, 0, 2, 1, 1, 1 };
 u8 D_8005F700[4] = { 15, 12, 14, 13 };
 
 /* Play a sound of the scene. */
-void func_80012270(u32 sound, s32 unused, s32 loop) {
+void func_80012270(u32 sound, s32 unused, s32 loop)
+{
     u32 i;
 
-    for (i = 0; i < D_800604C8->soundCount; i++) {
-        if (D_800604C8->sounds[i] == sound) {
+    for (i = 0; i < D_800604C8->soundCount; i++)
+    {
+        if (D_800604C8->sounds[i] == sound)
+        {
             func_8001AA3C(i, loop);
             break;
         }
@@ -86,28 +85,34 @@ void func_80012270(u32 sound, s32 unused, s32 loop) {
 }
 
 /* Stop a sound of the scene. */
-void func_800122EC(u32 sound) {
+void func_800122EC(u32 sound)
+{
     u32 i;
 
-    for (i = 0; i < D_800604C8->soundCount; i++) {
-        if (D_800604C8->sounds[i] == sound) {
+    for (i = 0; i < D_800604C8->soundCount; i++)
+    {
+        if (D_800604C8->sounds[i] == sound)
+        {
             func_8001A97C(i);
             break;
         }
     }
 }
 
-void func_80012364(s32 top) {
+void func_80012364(s32 top)
+{
     D_800604D8 = top + 8;
     func_80018894(0, top, 320, 240 - top);
 }
 
-void func_8001239C() {
+void func_8001239C()
+{
     func_80012D10(D_8005F6D0, &D_8005F6D4, 0x20);
 }
 
 /* Run the frames that have passed since the last call and draw the scene. */
-s32 func_800123CC(GameState* saved) {
+s32 func_800123CC(GameState* saved)
+{
     s32 quit = 0;
     u32 frames;
     DVECTOR pos;
@@ -115,34 +120,42 @@ s32 func_800123CC(GameState* saved) {
     s32 now;
     s32 a, b, c;
 
-    if (D_8005F6C8 == 0) {
+    if (D_8005F6C8 == 0)
+    {
         D_8005F6C8 = VSync(-1) * 17;
         frames = 1;
-    } else {
+    }
+    else
+    {
         now = VSync(-1) * 17;
         frames = (u32)(now - D_8005F6C8) / 17;
         D_8005F6C8 = now - (u32)(now - D_8005F6C8) % 17;
     }
-    if (frames > 20) {
+    if (frames > 20)
+    {
         frames = 20;
         D_8005F6C8 = VSync(-1) * 17;
     }
-    if (frames == 0) {
+    if (frames == 0)
+    {
         return quit;
     }
     func_800193C4(&pos);
     x = pos.vx;
     y = pos.vy;
-    if ((u32)x >= 320 || (u32)y >= 240) {
+    if ((u32)x >= 320 || (u32)y >= 240)
+    {
         x = -1;
         y = -1;
     }
     a = func_80019908();
     b = func_80019970();
     c = func_800199A4();
-    while (!quit && frames != 0) {
+    while (!quit && frames != 0)
+    {
         quit = !func_80012960(x, y, a, b, c, saved);
-        if (D_8005F6DC || !D_8005F6C8) {
+        if (D_8005F6DC || !D_8005F6C8)
+        {
             break;
         }
         a &= ~1;
@@ -150,10 +163,12 @@ s32 func_800123CC(GameState* saved) {
         c &= ~1;
         frames--;
     }
-    if (!quit && !D_8005F6DC && D_8005F6C8) {
+    if (!quit && !D_8005F6DC && D_8005F6C8)
+    {
         quit = 1;
         if ((D_80088D20.scene >= 27 && D_80088D20.scene <= 30)
-            || (func_80012D10(D_8005F6D0, &D_8005F6D4, 0x80) && func_8001A014(D_8005F6D0, D_8005F6D4, D_80095378))) {
+            || (func_80012D10(D_8005F6D0, &D_8005F6D4, 0x80) && func_8001A014(D_8005F6D0, D_8005F6D4, D_80095378)))
+        {
             quit = 0;
         }
     }
@@ -161,7 +176,8 @@ s32 func_800123CC(GameState* saved) {
     return quit;
 }
 
-s32 func_80012630() {
+s32 func_80012630()
+{
     D_80088D20.item = -1;
     D_80088D20.item2 = -1;
     D_80088D20.nextScene = 31;
@@ -172,40 +188,52 @@ s32 func_80012630() {
 }
 
 /* Continue a saved game. */
-s32 func_80012670(GameState* saved) {
+s32 func_80012670(GameState* saved)
+{
     u32 i, j;
 
     D_80088D20.scene = 0;
     D_80088D20.nextScene = saved->scene;
-    if (func_80017DB8(0)) {
+    if (func_80017DB8(0))
+    {
         D_80088D20 = *saved;
-        for (i = 0; i < D_800604C8->objectCount; i++) {
+        for (i = 0; i < D_800604C8->objectCount; i++)
+        {
             D_80088D20.actors[i].object = &D_800604C8->objects[i];
-            if (D_80088D20.actors[i].anim != 0) {
+            if (D_80088D20.actors[i].anim != 0)
+            {
                 D_80088D20.actors[i].animPtr = &D_800604C8->anims[D_80088D20.actors[i].anim];
             }
         }
-        if (D_800604C8->player != -1) {
+        if (D_800604C8->player != -1)
+        {
             D_80088D20.player = &D_80088D20.actors[D_800604C8->player];
-            for (i = 0; i < D_800604C8->objectCount; i++) {
-                if (strcmp(D_80088D20.actors[i].object->name, "Beavis") == 0) {
+            for (i = 0; i < D_800604C8->objectCount; i++)
+            {
+                if (strcmp(D_80088D20.actors[i].object->name, "Beavis") == 0)
+                {
                     D_80088D20.beavis = &D_80088D20.actors[i];
                     break;
                 }
             }
         }
         D_80088D20.autoEventCount = 0;
-        for (i = 0; i < D_800604C8->eventCount; i++) {
-            for (j = 0; j < 8; j++) {
-                if (D_800604C8->events[i].cond[j].op == COND_IN_REGION) {
+        for (i = 0; i < D_800604C8->eventCount; i++)
+        {
+            for (j = 0; j < 8; j++)
+            {
+                if (D_800604C8->events[i].cond[j].op == COND_IN_REGION)
+                {
                     D_80088D20.autoEvents[D_80088D20.autoEventCount] = &D_800604C8->events[i];
                     D_80088D20.autoEventCount++;
                 }
             }
         }
         func_80014B78();
-        for (i = 0; i < D_800604C8->loopCount; i++) {
-            if (D_80088D20.loops[i]) {
+        for (i = 0; i < D_800604C8->loopCount; i++)
+        {
+            if (D_80088D20.loops[i])
+            {
                 func_80012270(D_800604C8->loops[i].sound, 0, 1);
             }
         }
@@ -216,38 +244,50 @@ s32 func_80012670(GameState* saved) {
 }
 
 /* Run a frame. */
-s32 func_80012960(s32 x, s32 y, s32 a, s32 b, s32 c, GameState* saved) {
-    if (saved != NULL) {
+s32 func_80012960(s32 x, s32 y, s32 a, s32 b, s32 c, GameState* saved)
+{
+    if (saved != NULL)
+    {
         D_8005F6C8 = 0;
         return func_80012670(saved);
     }
-    if (D_80088D20.nextScene != 0) {
+    if (D_80088D20.nextScene != 0)
+    {
         D_8005F6C8 = 0;
         return func_80018568();
     }
-    if ((s16)x >= 0) {
+    if ((s16)x >= 0)
+    {
         D_80088D20.cursor.vx = D_80088D20.scroll.vx + x;
         D_80088D20.cursor.vy = D_80088D20.scroll.vy + y;
-    } else {
+    }
+    else
+    {
         D_80088D20.cursor.vx = -1;
         D_80088D20.cursor.vy = -1;
     }
-    switch (D_80088D20.state) {
+    switch (D_80088D20.state)
+    {
         case 0:
             D_80164DE8 = D_80088D20;
             D_8005F6EC = 1;
-            if ((b & 0x8000) && x >= 0) {
+            if ((b & 0x8000) && x >= 0)
+            {
                 D_80088D20.menuPos = D_80088D20.cursor;
-                if (D_80088D20.menuPos.vx - D_80088D20.scroll.vx < 33) {
+                if (D_80088D20.menuPos.vx - D_80088D20.scroll.vx < 33)
+                {
                     D_80088D20.menuPos.vx = D_80088D20.scroll.vx + 33;
                 }
-                if (D_80088D20.menuPos.vx - D_80088D20.scroll.vx > 287) {
+                if (D_80088D20.menuPos.vx - D_80088D20.scroll.vx > 287)
+                {
                     D_80088D20.menuPos.vx = D_80088D20.scroll.vx + 287;
                 }
-                if (D_80088D20.menuPos.vy - D_80088D20.scroll.vy < 51) {
+                if (D_80088D20.menuPos.vy - D_80088D20.scroll.vy < 51)
+                {
                     D_80088D20.menuPos.vy = D_80088D20.scroll.vy + 51;
                 }
-                if (D_80088D20.menuPos.vy - D_80088D20.scroll.vy > 208) {
+                if (D_80088D20.menuPos.vy - D_80088D20.scroll.vy > 208)
+                {
                     D_80088D20.menuPos.vy = D_80088D20.scroll.vy + 208;
                 }
                 D_80088D20.state = 2;
@@ -259,18 +299,23 @@ s32 func_80012960(s32 x, s32 y, s32 a, s32 b, s32 c, GameState* saved) {
         case 1:
             D_80164DE8 = D_80088D20;
             D_8005F6EC = 1;
-            if ((b & 1) && x >= 0) {
+            if ((b & 1) && x >= 0)
+            {
                 D_80088D20.verb = 1;
             }
             func_80013734(a & 1);
             break;
         case 2:
             func_80013388();
-            if (!(b & 0x8000)) {
-                if (D_80088D20.verb == 5) {
+            if (!(b & 0x8000))
+            {
+                if (D_80088D20.verb == 5)
+                {
                     D_80088D20.pointedItem = -1;
                     D_80088D20.state = 1;
-                } else {
+                }
+                else
+                {
                     D_80088D20.state = 0;
                 }
             }
@@ -293,76 +338,97 @@ s32 func_80012960(s32 x, s32 y, s32 a, s32 b, s32 c, GameState* saved) {
 }
 
 /* Add the sprites of the scene to a list. */
-s32 func_80012D10(DrawSprite* list, u32* count, u8 brightness) {
+s32 func_80012D10(DrawSprite* list, u32* count, u8 brightness)
+{
     u32 n = *count;
     u32 i;
     s32 x;
     s32 held;
 
-    if (D_80088D20.state == 1) {
+    if (D_80088D20.state == 1)
+    {
         LIST_SPRITE(D_800604C8->cursorSprites[15], 0, 0, 0);
-        if (D_80088D20.pointedItem != -1) {
+        if (D_80088D20.pointedItem != -1)
+        {
             LIST_SPRITE(D_800604C8->cursorSprites[D_80088D20.pointedItem + 18], D_80045C78[D_80088D20.pointedItem].x,
-                       D_80045C78[D_80088D20.pointedItem].y, 1);
+                D_80045C78[D_80088D20.pointedItem].y, 1);
         }
         held = 0xFFF0;
-        if (D_80088D20.verb == 4) {
+        if (D_80088D20.verb == 4)
+        {
             held = D_80088D20.item;
         }
-        for (i = 0; i < 50; i++) {
-            if (D_80088D20.items[i] && i != held) {
+        for (i = 0; i < 50; i++)
+        {
+            if (D_80088D20.items[i] && i != held)
+            {
                 LIST_SPRITE(D_800604C8->itemSprites[i * 2], D_80045BB0[i].vx, D_80045BB0[i].vy, 1);
             }
         }
-    } else {
-        for (i = 0; i < D_800604C8->objectCount; i++) {
-            if (D_80088D20.actors[i].animPtr != NULL) {
+    }
+    else
+    {
+        for (i = 0; i < D_800604C8->objectCount; i++)
+        {
+            if (D_80088D20.actors[i].animPtr != NULL)
+            {
                 LIST_SPRITE(D_80088D20.actors[i].animPtr->frames[D_80088D20.actors[i].frame],
-                           (D_80088D20.actors[i].x >> 16) - D_80088D20.scroll.vx,
-                           (D_80088D20.actors[i].y >> 16) - D_80088D20.scroll.vy, D_80088D20.actors[i].y >> 16);
+                    (D_80088D20.actors[i].x >> 16) - D_80088D20.scroll.vx,
+                    (D_80088D20.actors[i].y >> 16) - D_80088D20.scroll.vy, D_80088D20.actors[i].y >> 16);
             }
         }
-        for (i = 0; i < D_800604C8->layerCount; i++) {
-            LIST_SPRITE(D_800604C8->layerSprites[i], -D_80088D20.scroll.vx, -D_80088D20.scroll.vy,
-                       D_800604C8->layerDepths[i]);
+        for (i = 0; i < D_800604C8->layerCount; i++)
+        {
+            LIST_SPRITE(
+                D_800604C8->layerSprites[i], -D_80088D20.scroll.vx, -D_80088D20.scroll.vy, D_800604C8->layerDepths[i]);
         }
-        if (D_80088D20.state == 2) {
-            for (i = 0; i < 6; i++) {
-                if (i != 4) {
+        if (D_80088D20.state == 2)
+        {
+            for (i = 0; i < 6; i++)
+            {
+                if (i != 4)
+                {
                     list[n].sprite = D_800604C8->cursorSprites[16];
                     list[n].x = D_80088D20.menuPos.vx - D_80088D20.scroll.vx + D_80045C90[i].x;
                     list[n].y = D_80088D20.menuPos.vy - D_80088D20.scroll.vy + D_80045C90[i].y;
                     list[n].depth = 499;
                     list[n].brightness = brightness;
-                    if (i == D_80088D20.target) {
+                    if (i == D_80088D20.target)
+                    {
                         list[n].sprite = D_800604C8->cursorSprites[17];
                     }
                     n++;
                 }
             }
             LIST_SPRITE(D_800604C8->cursorSprites[13], D_80088D20.menuPos.vx - D_80088D20.scroll.vx,
-                       D_80088D20.menuPos.vy - D_80088D20.scroll.vy, 500);
-            if (D_80088D20.item >= 0) {
+                D_80088D20.menuPos.vy - D_80088D20.scroll.vy, 500);
+            if (D_80088D20.item >= 0)
+            {
                 LIST_SPRITE(D_800604C8->itemSprites[D_80088D20.item * 2], D_80088D20.menuPos.vx - D_80088D20.scroll.vx,
-                           D_80088D20.menuPos.vy - D_80088D20.scroll.vy + 27, 500);
+                    D_80088D20.menuPos.vy - D_80088D20.scroll.vy + 27, 500);
             }
         }
-        if (D_80088D20.state == 4) {
+        if (D_80088D20.state == 4)
+        {
             LIST_SPRITE(D_800604C8->cursorSprites[14], 0, D_800604D8, 500);
             x = 16;
-            for (i = 0; i < 50; i++) {
-                if (D_80088D20.shownItems[i]) {
+            for (i = 0; i < 50; i++)
+            {
+                if (D_80088D20.shownItems[i])
+                {
                     LIST_SPRITE(D_800604C8->menuSprites[i], x, D_800604D8 + 36, 501);
                     x += 32;
                 }
             }
         }
     }
-    if (D_80088D20.cursorSprite != 0 && D_80088D20.cursor.vx >= 0) {
+    if (D_80088D20.cursorSprite != 0 && D_80088D20.cursor.vx >= 0)
+    {
         LIST_SPRITE(D_80088D20.cursorSprite, D_80088D20.cursor.vx - D_80088D20.scroll.vx,
-                   D_80088D20.cursor.vy - D_80088D20.scroll.vy, 1000);
+            D_80088D20.cursor.vy - D_80088D20.scroll.vy, 1000);
     }
-    if (n > 272) {
+    if (n > 272)
+    {
         func_80011BA0("FatalError: DrawList too small (SprNum:%d max:%d)", n, 272);
         D_8005F6CC = 0;
         n = 272;
@@ -372,22 +438,27 @@ s32 func_80012D10(DrawSprite* list, u32* count, u8 brightness) {
 }
 
 /* Verb menu. */
-void func_80013388() {
+void func_80013388()
+{
     VnmRect rect;
     u32 i;
     u32 verb;
 
     D_80088D20.target = 99;
-    if (D_80088D20.cursor.vx < 0) {
+    if (D_80088D20.cursor.vx < 0)
+    {
         D_80088D20.cursorSprite = 0;
         return;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < 6; i++)
+    {
         rect = D_80045C90[i];
         rect.x += D_80088D20.menuPos.vx;
         rect.y += D_80088D20.menuPos.vy;
-        if (IN_RECT(&D_80088D20.cursor, &rect)) {
-            if (i != 4 || D_80088D20.item >= 0) {
+        if (IN_RECT(&D_80088D20.cursor, &rect))
+        {
+            if (i != 4 || D_80088D20.item >= 0)
+            {
                 D_80088D20.verb = i;
                 D_80088D20.target = i;
             }
@@ -395,7 +466,8 @@ void func_80013388() {
         }
     }
     verb = D_80088D20.verb;
-    switch (verb) {
+    switch (verb)
+    {
         case 0:
         case 1:
         case 2:
@@ -412,26 +484,31 @@ void func_80013388() {
 }
 
 /* Choice of an item shown at the top of the screen. */
-void func_80013538(s32 click) {
+void func_80013538(s32 click)
+{
     u32 i;
     s32 column;
 
-    if (D_80088D20.cursor.vx < 0) {
+    if (D_80088D20.cursor.vx < 0)
+    {
         D_80088D20.cursorSprite = 0;
         D_80088D20.targetKind = 0;
         return;
     }
-    if (D_80088D20.cursor.vy > (u32)(D_800604D8 + 32)) {
+    if (D_80088D20.cursor.vy > (u32)(D_800604D8 + 32))
+    {
         D_80088D20.cursorSprite = D_800604C8->cursorSprites[10];
         D_80088D20.targetKind = 1;
         D_80088D20.target = 0;
-        if (click) {
+        if (click)
+        {
             D_80088D20.state = 0;
         }
         return;
     }
     column = (D_80088D20.cursor.vx - D_80088D20.scroll.vx) >> 5;
-    if (column >= D_80088D20.commandIndex) {
+    if (column >= D_80088D20.commandIndex)
+    {
         D_80088D20.cursorSprite = D_800604C8->cursorSprites[4];
         D_80088D20.targetKind = 1;
         D_80088D20.target = 0;
@@ -439,18 +516,24 @@ void func_80013538(s32 click) {
     }
     D_80088D20.cursorSprite = D_800604C8->cursorSprites[5];
     D_80088D20.targetKind = 4;
-    for (i = 0; i < 50; i++) {
-        if (D_80088D20.shownItems[i]) {
-            if (column == 0) {
+    for (i = 0; i < 50; i++)
+    {
+        if (D_80088D20.shownItems[i])
+        {
+            if (column == 0)
+            {
                 D_80088D20.target = i;
                 break;
             }
             column--;
         }
     }
-    if (click) {
-        for (i = 0; i < D_800604C8->eventCount; i++) {
-            if (func_800177F4(&D_800604C8->events[i])) {
+    if (click)
+    {
+        for (i = 0; i < D_800604C8->eventCount; i++)
+        {
+            if (func_800177F4(&D_800604C8->events[i]))
+            {
                 D_80088D20.event = &D_800604C8->events[i];
                 D_80088D20.cursorSprite = 0;
                 D_80088D20.state = 5;
@@ -461,39 +544,48 @@ void func_80013538(s32 click) {
 }
 
 /* Inventory. */
-void func_80013734(s32 click) {
+void func_80013734(s32 click)
+{
     VnmRect rect;
     DVECTOR pos;
     u32 i;
     s32 held;
 
-    if (D_80088D20.cursor.vx < 0) {
+    if (D_80088D20.cursor.vx < 0)
+    {
         D_80088D20.cursorSprite = 0;
         D_80088D20.targetKind = 0;
         return;
     }
-    if (D_80088D20.verb != 0 && D_80088D20.verb != 1 && D_80088D20.verb != 4) {
+    if (D_80088D20.verb != 0 && D_80088D20.verb != 1 && D_80088D20.verb != 4)
+    {
         D_80088D20.verb = 1;
     }
     pos.vx = D_80088D20.cursor.vx - D_80088D20.scroll.vx;
     pos.vy = D_80088D20.cursor.vy - D_80088D20.scroll.vy;
-    if (pos.vx < 40 || pos.vx > 280) {
+    if (pos.vx < 40 || pos.vx > 280)
+    {
         D_80088D20.cursorSprite = D_800604C8->cursorSprites[10];
         D_80088D20.targetKind = 1;
         D_80088D20.target = 0;
-        if (click) {
+        if (click)
+        {
             D_80088D20.state = 0;
             func_8001A7AC();
         }
         return;
     }
     D_80088D20.pointedItem = -1;
-    for (i = 0; i < 3; i++) {
-        if (IN_RECT(&pos, &D_80045C78[i])) {
+    for (i = 0; i < 3; i++)
+    {
+        if (IN_RECT(&pos, &D_80045C78[i]))
+        {
             D_80088D20.pointedItem = i;
-            switch (i) {
+            switch (i)
+            {
                 case 0:
-                    if (click) {
+                    if (click)
+                    {
                         D_80088D20.verb = 0;
                     }
                     break;
@@ -501,13 +593,15 @@ void func_80013734(s32 click) {
                     D_80088D20.cursorSprite = D_800604C8->cursorSprites[10];
                     D_80088D20.targetKind = 1;
                     D_80088D20.target = 0;
-                    if (click) {
+                    if (click)
+                    {
                         D_80088D20.state = 0;
                         func_8001A7AC();
                     }
                     return;
                 case 2:
-                    if (click) {
+                    if (click)
+                    {
                         D_80088D20.verb = 1;
                     }
                     break;
@@ -515,26 +609,33 @@ void func_80013734(s32 click) {
         }
     }
     held = 0xFFF0;
-    if (D_80088D20.verb == 4) {
+    if (D_80088D20.verb == 4)
+    {
         held = D_80088D20.item;
     }
     D_80088D20.targetKind = 1;
-    for (i = 0; i < 50; i++) {
-        if (D_80088D20.items[i] && i != held) {
+    for (i = 0; i < 50; i++)
+    {
+        if (D_80088D20.items[i] && i != held)
+        {
             rect.x = D_80045BB0[i].vx + D_800604C8->itemRects[i * 2].x;
             rect.y = D_80045BB0[i].vy + D_800604C8->itemRects[i * 2].y;
             rect.w = D_800604C8->itemRects[i * 2].w;
             rect.h = D_800604C8->itemRects[i * 2].h;
-            if (IN_RECT(&pos, &rect)) {
+            if (IN_RECT(&pos, &rect))
+            {
                 D_80088D20.targetKind = 7;
                 D_80088D20.target = i;
                 break;
             }
         }
     }
-    if (D_80088D20.targetKind == 7) {
-        if (click) {
-            switch (D_80088D20.verb) {
+    if (D_80088D20.targetKind == 7)
+    {
+        if (click)
+        {
+            switch (D_80088D20.verb)
+            {
                 case 0:
                     func_8001A7AC();
                     func_8001A65C(D_80088D20.target + 10000);
@@ -546,7 +647,8 @@ void func_80013734(s32 click) {
                     break;
                 case 4:
                     if ((D_80088D20.item == 22 && D_80088D20.target == 39)
-                        || (D_80088D20.item == 39 && D_80088D20.target == 22)) {
+                        || (D_80088D20.item == 39 && D_80088D20.target == 22))
+                    {
                         D_80088D20.items[22] = 0;
                         D_80088D20.items[39] = 0;
                         D_80088D20.items[40] = 1;
@@ -555,7 +657,8 @@ void func_80013734(s32 click) {
                         D_80088D20.cursorSprite = D_800604C8->itemSprites[40];
                     }
                     if ((D_80088D20.item == 25 && D_80088D20.target == 26)
-                        || (D_80088D20.item == 26 && D_80088D20.target == 25)) {
+                        || (D_80088D20.item == 26 && D_80088D20.target == 25))
+                    {
                         D_80088D20.items[26] = 0;
                         D_80088D20.items[25] = 0;
                         D_80088D20.items[27] = 1;
@@ -564,8 +667,11 @@ void func_80013734(s32 click) {
                         D_80088D20.cursorSprite = D_800604C8->itemSprites[27];
                     }
             }
-        } else {
-            switch (D_80088D20.verb) {
+        }
+        else
+        {
+            switch (D_80088D20.verb)
+            {
                 case 0:
                     D_80088D20.cursorSprite = D_800604C8->cursorSprites[1];
                     break;
@@ -577,15 +683,20 @@ void func_80013734(s32 click) {
                     break;
             }
         }
-    } else if (D_80088D20.verb < 4) {
+    }
+    else if (D_80088D20.verb < 4)
+    {
         D_80088D20.cursorSprite = D_800604C8->cursorSprites[D_80088D20.verb * 2];
-    } else {
+    }
+    else
+    {
         D_80088D20.cursorSprite = D_800604C8->itemSprites[D_80088D20.item * 2];
     }
 }
 
 /* Find what the cursor points at; a click starts an event or a walk. */
-void func_80013CF4(s32 click) {
+void func_80013CF4(s32 click)
+{
     VnmRect rect;
     VnmRect* area;
     u32 i;
@@ -593,62 +704,82 @@ void func_80013CF4(s32 click) {
     s32 bottom;
     s32 none;
 
-    if (D_80088D20.cursor.vx < 0) {
+    if (D_80088D20.cursor.vx < 0)
+    {
         D_80088D20.cursorSprite = 0;
         D_80088D20.targetKind = 0;
         return;
     }
     bottom = 0;
     D_80088D20.targetKind = 1;
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++)
+    {
         if (D_80088D20.actors[i].animPtr != NULL
-            && D_80088D20.actors[i].animPtr->hit[D_80088D20.actors[i].frame].w != 0) {
+            && D_80088D20.actors[i].animPtr->hit[D_80088D20.actors[i].frame].w != 0)
+        {
             rect.x = D_80088D20.actors[i].animPtr->hit[D_80088D20.actors[i].frame].x + (D_80088D20.actors[i].x >> 16);
             rect.y = D_80088D20.actors[i].animPtr->hit[D_80088D20.actors[i].frame].y + (D_80088D20.actors[i].y >> 16);
             rect.w = D_80088D20.actors[i].animPtr->hit[D_80088D20.actors[i].frame].w;
             rect.h = D_80088D20.actors[i].animPtr->hit[D_80088D20.actors[i].frame].h;
-            if (IN_RECT(&D_80088D20.cursor, &rect) && (D_80088D20.actors[i].y >> 16) >= bottom) {
+            if (IN_RECT(&D_80088D20.cursor, &rect) && (D_80088D20.actors[i].y >> 16) >= bottom)
+            {
                 bottom = D_80088D20.actors[i].y >> 16;
                 D_80088D20.targetKind = 2;
                 D_80088D20.target = i;
             }
         }
     }
-    for (i = 0; i < D_800604C8->regionCount; i++) {
+    for (i = 0; i < D_800604C8->regionCount; i++)
+    {
         if (IN_RECT(&D_80088D20.cursor, &D_800604C8->regions[i].rect)
-            && D_800604C8->regions[i].rect.y + D_800604C8->regions[i].rect.h >= bottom) {
+            && D_800604C8->regions[i].rect.y + D_800604C8->regions[i].rect.h >= bottom)
+        {
             bottom = D_800604C8->regions[i].rect.y + D_800604C8->regions[i].rect.h;
             D_80088D20.targetKind = 3;
             D_80088D20.target = i;
         }
     }
     verb = D_80088D20.verb;
-    if (verb < 4) {
+    if (verb < 4)
+    {
         D_80088D20.cursorSprite = D_800604C8->cursorSprites[verb * 2];
-    } else {
+    }
+    else
+    {
         D_80088D20.cursorSprite = D_800604C8->itemSprites[D_80088D20.item * 2];
     }
     none = 1;
-    if (D_80088D20.targetKind == 2 || D_80088D20.targetKind == 3) {
-        for (i = 0; i < D_800604C8->eventCount; i++) {
-            if (func_800177F4(&D_800604C8->events[i])) {
+    if (D_80088D20.targetKind == 2 || D_80088D20.targetKind == 3)
+    {
+        for (i = 0; i < D_800604C8->eventCount; i++)
+        {
+            if (func_800177F4(&D_800604C8->events[i]))
+            {
                 none = 0;
-                if (click) {
+                if (click)
+                {
                     D_80088D20.event = &D_800604C8->events[i];
                     D_80088D20.state = 3;
                     D_80088D20.cursorSprite = 0;
-                    if (D_80088D20.verb == 2) {
+                    if (D_80088D20.verb == 2)
+                    {
                         D_80088D20.item2 = D_80088D20.target;
                     }
-                    if (D_80088D20.player != NULL) {
+                    if (D_80088D20.player != NULL)
+                    {
                         D_80088D20.player->target.vx = -1;
                         D_80088D20.player->steps = 0;
                     }
-                } else {
+                }
+                else
+                {
                     verb = D_80088D20.verb;
-                    if (verb < 4) {
+                    if (verb < 4)
+                    {
                         D_80088D20.cursorSprite = D_800604C8->cursorSprites[verb * 2 + 1];
-                    } else {
+                    }
+                    else
+                    {
                         s32 item = D_80088D20.item;
                         D_80088D20.cursorSprite = D_800604C8->itemSprites[item * 2 + 1];
                     }
@@ -658,18 +789,24 @@ void func_80013CF4(s32 click) {
         }
     }
     if (none && D_80088D20.player != NULL && D_80088D20.player->animPtr != NULL
-        && D_80088D20.cursor.vx - D_80088D20.scroll.vx < 16 && D_80088D20.background != 0) {
+        && D_80088D20.cursor.vx - D_80088D20.scroll.vx < 16 && D_80088D20.background != 0)
+    {
         D_80088D20.background--;
-        for (i = 0; i < D_800604C8->eventCount; i++) {
-            if (func_8001769C(&D_800604C8->events[i], D_80088D20.background + 1)) {
+        for (i = 0; i < D_800604C8->eventCount; i++)
+        {
+            if (func_8001769C(&D_800604C8->events[i], D_80088D20.background + 1))
+            {
                 none = 0;
-                if (click) {
+                if (click)
+                {
                     D_80088D20.event = &D_800604C8->events[i];
                     D_80088D20.cursorSprite = 0;
                     D_80088D20.state = 3;
                     D_80088D20.player->target.vx = -1;
                     D_80088D20.player->steps = 0;
-                } else {
+                }
+                else
+                {
                     D_80088D20.targetKind = 5;
                     D_80088D20.cursorSprite = D_800604C8->cursorSprites[12];
                 }
@@ -679,18 +816,24 @@ void func_80013CF4(s32 click) {
         D_80088D20.background++;
     }
     if (none && D_80088D20.player != NULL && D_80088D20.player->animPtr != NULL
-        && D_80088D20.cursor.vx - D_80088D20.scroll.vx >= 304 && D_80088D20.background < 4) {
+        && D_80088D20.cursor.vx - D_80088D20.scroll.vx >= 304 && D_80088D20.background < 4)
+    {
         D_80088D20.background++;
-        for (i = 0; i < D_800604C8->eventCount; i++) {
-            if (func_8001769C(&D_800604C8->events[i], D_80088D20.background - 1)) {
+        for (i = 0; i < D_800604C8->eventCount; i++)
+        {
+            if (func_8001769C(&D_800604C8->events[i], D_80088D20.background - 1))
+            {
                 none = 0;
-                if (click) {
+                if (click)
+                {
                     D_80088D20.event = &D_800604C8->events[i];
                     D_80088D20.cursorSprite = 0;
                     D_80088D20.state = 3;
                     D_80088D20.player->target.vx = -1;
                     D_80088D20.player->steps = 0;
-                } else {
+                }
+                else
+                {
                     D_80088D20.targetKind = 5;
                     D_80088D20.cursorSprite = D_800604C8->cursorSprites[11];
                 }
@@ -699,57 +842,75 @@ void func_80013CF4(s32 click) {
         }
         D_80088D20.background--;
     }
-    if (none && D_80088D20.player != NULL && D_80088D20.player->animPtr != NULL) {
+    if (none && D_80088D20.player != NULL && D_80088D20.player->animPtr != NULL)
+    {
         D_80088D20.walkTarget = D_80088D20.cursor;
-        do {
+        do
+        {
             i = D_800604CC;
             area = D_80061C78;
-            while (i != 0) {
-                if (IN_RECT(&D_80088D20.walkTarget, area)) {
+            while (i != 0)
+            {
+                if (IN_RECT(&D_80088D20.walkTarget, area))
+                {
                     break;
                 }
                 area++;
                 i--;
             }
-            if (i != 0) {
-                if (D_80088D20.walkTarget.vy != D_80088D20.cursor.vy) {
+            if (i != 0)
+            {
+                if (D_80088D20.walkTarget.vy != D_80088D20.cursor.vy)
+                {
                     D_80088D20.walkTarget.vy = area->y;
                 }
                 break;
             }
             D_80088D20.walkTarget.vy += 4;
         } while (D_80088D20.walkTarget.vy < 240);
-        if (D_80088D20.beavis->animPtr != NULL) {
+        if (D_80088D20.beavis->animPtr != NULL)
+        {
             rect.w = D_80088D20.beavis->animPtr->base[D_80088D20.beavis->frame].w;
             rect.h = D_80088D20.beavis->animPtr->base[D_80088D20.beavis->frame].h;
-            if (rect.w != 0 && rect.h != 0) {
+            if (rect.w != 0 && rect.h != 0)
+            {
                 rect.x = D_80088D20.beavis->animPtr->base[D_80088D20.beavis->frame].x + (D_80088D20.beavis->x >> 16);
                 rect.y =
                     D_80088D20.beavis->animPtr->base[D_80088D20.beavis->frame].y + (D_80088D20.beavis->y >> 16) + 1;
-                if (IN_RECT(&D_80088D20.walkTarget, &rect)) {
+                if (IN_RECT(&D_80088D20.walkTarget, &rect))
+                {
                     D_80088D20.walkTarget.vy = rect.y + rect.h;
                 }
             }
         }
-        if (D_80088D20.walkTarget.vy < 240) {
-            if (func_80015E18(D_80088D20.walkTarget)) {
-                if (click) {
+        if (D_80088D20.walkTarget.vy < 240)
+        {
+            if (func_80015E18(D_80088D20.walkTarget))
+            {
+                if (click)
+                {
                     D_80088D20.player->target = D_80088D20.walkTarget;
                     D_80088D20.player->steps = 0;
                 }
-                for (i = 0; i < D_800604C8->exitCount; i++) {
-                    if (IN_RECT(&D_80088D20.walkTarget, &D_800604C8->exits[i].rect)) {
+                for (i = 0; i < D_800604C8->exitCount; i++)
+                {
+                    if (IN_RECT(&D_80088D20.walkTarget, &D_800604C8->exits[i].rect))
+                    {
                         D_80088D20.targetKind = 6;
                         D_80088D20.target = i;
                         D_80088D20.cursorSprite = D_800604C8->cursorSprites[10];
                         break;
                     }
                 }
-            } else {
+            }
+            else
+            {
                 D_80088D20.walkTarget.vx = -1;
                 D_80088D20.walkTarget.vy = -1;
             }
-        } else {
+        }
+        else
+        {
             D_80088D20.walkTarget.vx = -1;
             D_80088D20.walkTarget.vy = -1;
         }
@@ -757,12 +918,15 @@ void func_80013CF4(s32 click) {
 }
 
 /* Whether the cursor is over the floor. */
-s32 func_8001473C(DVECTOR unused) {
+s32 func_8001473C(DVECTOR unused)
+{
     s32 pad[1];
     u32 i;
 
-    for (i = 0; i < D_800604C8->walkAreaCount; i++) {
-        if (IN_RECT(&D_80088D20.cursor, &D_800604C8->walkAreas[i])) {
+    for (i = 0; i < D_800604C8->walkAreaCount; i++)
+    {
+        if (IN_RECT(&D_80088D20.cursor, &D_800604C8->walkAreas[i]))
+        {
             return 1;
         }
     }
@@ -770,12 +934,15 @@ s32 func_8001473C(DVECTOR unused) {
 }
 
 /* Area a point is in. */
-Area* func_800147F8(DVECTOR pos) {
+Area* func_800147F8(DVECTOR pos)
+{
     s32 n = D_800604D0;
     Area* area = D_80062878;
 
-    while (n != 0) {
-        if (IN_RECT(&pos, &area->rect)) {
+    while (n != 0)
+    {
+        if (IN_RECT(&pos, &area->rect))
+        {
             return area;
         }
         n--;
@@ -785,24 +952,29 @@ Area* func_800147F8(DVECTOR pos) {
 }
 
 /* Overlap of two rectangles. */
-s32 func_8001488C(VnmRect* a, VnmRect* b, VnmRect* out) {
+s32 func_8001488C(VnmRect* a, VnmRect* b, VnmRect* out)
+{
     s16 x0, y0, x1, y1;
     s16 b1;
 
     x0 = MAX(a->x, b->x);
     b1 = b->x + b->w;
     x1 = a->x + a->w;
-    if (b1 < x1) {
+    if (b1 < x1)
+    {
         x1 = b1;
     }
-    if (x1 > x0) {
+    if (x1 > x0)
+    {
         y0 = MAX(a->y, b->y);
         b1 = b->y + b->h;
         y1 = a->y + a->h;
-        if (b1 < y1) {
+        if (b1 < y1)
+        {
             y1 = b1;
         }
-        if (y1 > y0) {
+        if (y1 > y0)
+        {
             out->x = x0;
             out->y = y0;
             out->w = x1 - x0;
@@ -814,15 +986,18 @@ s32 func_8001488C(VnmRect* a, VnmRect* b, VnmRect* out) {
 }
 
 /* Cut rectangle a out of b. Returns how many rectangles are left. */
-s32 func_800149B0(VnmRect* a, VnmRect* b, VnmRect* out) {
+s32 func_800149B0(VnmRect* a, VnmRect* b, VnmRect* out)
+{
     VnmRect cut;
     s32 count;
 
-    if (func_8001488C(a, b, &cut)) {
+    if (func_8001488C(a, b, &cut))
+    {
         count = 0;
         out->w = b->w;
         out->h = cut.y - b->y;
-        if (out->w != 0 && out->h != 0) {
+        if (out->w != 0 && out->h != 0)
+        {
             out->x = b->x;
             out->y = b->y;
             out++;
@@ -830,7 +1005,8 @@ s32 func_800149B0(VnmRect* a, VnmRect* b, VnmRect* out) {
         }
         out->w = cut.x - b->x;
         out->h = cut.h;
-        if (out->w != 0 && out->h != 0) {
+        if (out->w != 0 && out->h != 0)
+        {
             out->x = b->x;
             out->y = cut.y;
             out++;
@@ -838,7 +1014,8 @@ s32 func_800149B0(VnmRect* a, VnmRect* b, VnmRect* out) {
         }
         out->w = b->w - cut.x + b->x - cut.w;
         out->h = cut.h;
-        if (out->w != 0 && out->h != 0) {
+        if (out->w != 0 && out->h != 0)
+        {
             out->x = cut.x + cut.w;
             out->y = cut.y;
             out++;
@@ -846,12 +1023,15 @@ s32 func_800149B0(VnmRect* a, VnmRect* b, VnmRect* out) {
         }
         out->w = b->w;
         out->h = b->h - cut.y + b->y - cut.h;
-        if (out->w != 0 && out->h != 0) {
+        if (out->w != 0 && out->h != 0)
+        {
             out->x = b->x;
             out->y = cut.y + cut.h;
             count++;
         }
-    } else {
+    }
+    else
+    {
         *out = *b;
         count = 1;
     }
@@ -859,7 +1039,8 @@ s32 func_800149B0(VnmRect* a, VnmRect* b, VnmRect* out) {
 }
 
 /* Split the floor into rectangles around the objects that stand on it. */
-void func_80014B78() {
+void func_80014B78()
+{
     VnmRect rect;
     Actor* actor = D_80088D20.actors;
     VnmRect* from = D_800604C8->walkAreas;
@@ -872,28 +1053,35 @@ void func_80014B78() {
 
     i = D_800604C8->objectCount;
     D_800604CC = D_800604C8->walkAreaCount;
-    while (i != 0) {
-        if (actor->animPtr != NULL && actor != D_80088D20.player && actor != D_80088D20.beavis) {
+    while (i != 0)
+    {
+        if (actor->animPtr != NULL && actor != D_80088D20.player && actor != D_80088D20.beavis)
+        {
             rect.w = actor->animPtr->base[actor->frame].w;
             rect.h = actor->animPtr->base[actor->frame].h;
-            if (rect.w != 0 && rect.h != 0) {
+            if (rect.w != 0 && rect.h != 0)
+            {
                 rect.x = actor->animPtr->base[actor->frame].x + (actor->x >> 16);
                 rect.y = actor->animPtr->base[actor->frame].y + (actor->y >> 16);
                 in = from;
                 out = to;
                 n = D_800604CC;
                 D_800604CC = 0;
-                while (n != 0) {
+                while (n != 0)
+                {
                     count = func_800149B0(&rect, in, out);
                     in++;
                     out += count;
                     D_800604CC += count;
                     n--;
                 }
-                if (to == D_80062078) {
+                if (to == D_80062078)
+                {
                     from = to;
                     to = D_80062478;
-                } else {
+                }
+                else
+                {
                     from = D_80062478;
                     to = D_80062078;
                 }
@@ -906,7 +1094,8 @@ void func_80014B78() {
 }
 
 /* Build the graph of the floor for an actor. */
-void func_80014D58(Actor* actor) {
+void func_80014D58(Actor* actor)
+{
     DVECTOR pos;
     VnmRect rect;
     VnmRect* in;
@@ -924,19 +1113,25 @@ void func_80014D58(Actor* actor) {
     pos.vx = actor->x >> 16;
     pos.vy = actor->y >> 16;
     blocked = 0;
-    if (actor == D_80088D20.player) {
-        if (D_80088D20.beavis->animPtr != NULL) {
+    if (actor == D_80088D20.player)
+    {
+        if (D_80088D20.beavis->animPtr != NULL)
+        {
             rect.w = D_80088D20.beavis->animPtr->base[D_80088D20.beavis->frame].w;
             rect.h = D_80088D20.beavis->animPtr->base[D_80088D20.beavis->frame].h;
-            if (rect.w != 0 && rect.h != 0) {
+            if (rect.w != 0 && rect.h != 0)
+            {
                 rect.x = D_80088D20.beavis->animPtr->base[D_80088D20.beavis->frame].x + (D_80088D20.beavis->x >> 16);
                 rect.y =
                     D_80088D20.beavis->animPtr->base[D_80088D20.beavis->frame].y + (D_80088D20.beavis->y >> 16) + 1;
                 blocked = 1;
             }
         }
-    } else {
-        if (D_80088D20.player->animPtr != NULL && rect.w != 0 && rect.h != 0) {
+    }
+    else
+    {
+        if (D_80088D20.player->animPtr != NULL && rect.w != 0 && rect.h != 0)
+        {
             rect.w = D_80088D20.player->animPtr->base[D_80088D20.player->frame].w;
             rect.h = D_80088D20.player->animPtr->base[D_80088D20.player->frame].h;
             rect.x = D_80088D20.player->animPtr->base[D_80088D20.player->frame].x + (D_80088D20.player->x >> 16);
@@ -946,12 +1141,14 @@ void func_80014D58(Actor* actor) {
     }
     from = D_80061C78;
     D_800604D0 = D_800604CC;
-    if (blocked && !IN_RECT(&pos, &rect)) {
+    if (blocked && !IN_RECT(&pos, &rect))
+    {
         in = from;
         out = D_80062078;
         j = D_800604D0;
         D_800604D0 = 0;
-        while (j != 0) {
+        while (j != 0)
+        {
             count = func_800149B0(&rect, in++, out);
             out += count;
             D_800604D0 += count;
@@ -961,7 +1158,8 @@ void func_80014D58(Actor* actor) {
     }
     i = D_800604D0;
     area = D_80062878;
-    while (i != 0) {
+    while (i != 0)
+    {
         area->rect.x = from->x;
         area->rect.y = from->y;
         area->rect.w = from->w;
@@ -976,19 +1174,24 @@ void func_80014D58(Actor* actor) {
     i = D_800604D0;
     area = D_80062878;
     D_800604D4 = 0;
-    while (i != 0) {
+    while (i != 0)
+    {
         pos.vx = area->rect.x + area->rect.w;
         pos.vy = area->rect.y + area->rect.h;
         j = D_800604D0;
         other = D_80062878;
-        while (j != 0) {
-            if (area != other) {
-                if (other->rect.y == pos.vy) {
+        while (j != 0)
+        {
+            if (area != other)
+            {
+                if (other->rect.y == pos.vy)
+                {
                     start = MAX(area->rect.x, other->rect.x);
                     x = start;
                     from2 = x;
                     end = MIN(pos.vx, other->rect.x + other->rect.w);
-                    if (x < end) {
+                    if (x < end)
+                    {
                         length = end - x;
                         edge->vertical = 0;
                         edge->x = from2;
@@ -1015,12 +1218,14 @@ void func_80014D58(Actor* actor) {
                         other->linkCount++;
                     }
                 }
-                if (other->rect.x == pos.vx) {
+                if (other->rect.x == pos.vx)
+                {
                     start = MAX(area->rect.y, other->rect.y);
                     x = start;
                     from2 = x;
                     end = MIN(pos.vy, other->rect.y + other->rect.h);
-                    if (x < end) {
+                    if (x < end)
+                    {
                         length = end - x;
                         edge->vertical = 1;
                         edge->y = from2;
@@ -1057,28 +1262,38 @@ void func_80014D58(Actor* actor) {
 }
 
 /* Whether the line from a to b crosses an edge. */
-s32 func_80015400(DVECTOR a, DVECTOR b, Edge* edge) {
+s32 func_80015400(DVECTOR a, DVECTOR b, Edge* edge)
+{
     s32 dx, dy;
     s32 at;
 
-    if (edge->vertical) {
+    if (edge->vertical)
+    {
         dx = b.vx - a.vx;
         dy = b.vy - a.vy;
-        if (dx != 0) {
+        if (dx != 0)
+        {
             at = a.vy + dy * (edge->x - a.vx) / dx;
-        } else {
+        }
+        else
+        {
             at = 0x7FFFFFFF;
         }
         at -= edge->y;
         if (at < 0)
             return 0;
         return at < edge->length;
-    } else {
+    }
+    else
+    {
         dx = b.vx - a.vx;
         dy = b.vy - a.vy;
-        if (dy != 0) {
+        if (dy != 0)
+        {
             at = a.vx + dx * (edge->y - a.vy) / dy;
-        } else {
+        }
+        else
+        {
             at = 0x7FFFFFFF;
         }
         at -= edge->x;
@@ -1089,7 +1304,8 @@ s32 func_80015400(DVECTOR a, DVECTOR b, Edge* edge) {
 }
 
 /* Distance between two points. */
-s32 func_80015548(DVECTOR a, DVECTOR b) {
+s32 func_80015548(DVECTOR a, DVECTOR b)
+{
     u32 square;
     u32 distance;
 
@@ -1108,7 +1324,8 @@ s32 func_80015548(DVECTOR a, DVECTOR b) {
 
 /* A way to the target was found: if it is the shortest, find the farthest
  * point on it that can be reached in a straight line. */
-void func_800155C0(u32 count) {
+void func_800155C0(u32 count)
+{
     DVECTOR last;
     DVECTOR pos;
     u32 length;
@@ -1119,34 +1336,43 @@ void func_800155C0(u32 count) {
 
     pos = D_800604E4;
     length = 0;
-    for (i = 0; i < count; i += 2) {
+    for (i = 0; i < count; i += 2)
+    {
         last = pos;
         pos = D_8006DC78[i]->middle;
         length += func_80015548(pos, last);
     }
     length += func_80015548(pos, D_800604DC);
-    if (length < D_800604EC) {
+    if (length < D_800604EC)
+    {
         D_800604EC = length;
         pos = D_800604DC;
         edges = D_8006DC78;
         edge = &edges[count];
-        while (1) {
-            for (i = 0; i < count; i++) {
-                if (!func_80015400(D_800604E4, pos, edges[i])) {
+        while (1)
+        {
+            for (i = 0; i < count; i++)
+            {
+                if (!func_80015400(D_800604E4, pos, edges[i]))
+                {
                     break;
                 }
             }
-            if (i == count) {
+            if (i == count)
+            {
                 break;
             }
             edge--;
             count--;
             pos.vx = (*edge)->x;
             pos.vy = (*edge)->y;
-            if ((*edge)->vertical) {
+            if ((*edge)->vertical)
+            {
                 last.vx = pos.vx;
                 last.vy = pos.vy + (*edge)->length - 1;
-            } else {
+            }
+            else
+            {
                 last.vx = pos.vx + (*edge)->length - 1;
                 last.vy = pos.vy;
             }
@@ -1160,7 +1386,8 @@ void func_800155C0(u32 count) {
             e = last.vy - D_800604DC.vy;
             e = e * e;
             d += e;
-            if ((u32)d < i) {
+            if ((u32)d < i)
+            {
                 pos = last;
             }
         }
@@ -1169,21 +1396,26 @@ void func_800155C0(u32 count) {
 }
 
 /* Try every way to the target. */
-void func_80015864(Area* area, u32 count) {
+void func_80015864(Area* area, u32 count)
+{
     u32 i;
     Area* next;
 
-    if (area == D_800604E0) {
+    if (area == D_800604E0)
+    {
         func_800155C0(count);
         return;
     }
-    if (D_800604C8->width > 320 && count > 20) {
+    if (D_800604C8->width > 320 && count > 20)
+    {
         return;
     }
     area->visited = 1;
-    for (i = 0; i < area->linkCount; i++) {
+    for (i = 0; i < area->linkCount; i++)
+    {
         next = area->links[i];
-        if (!next->visited) {
+        if (!next->visited)
+        {
             D_8006DC78[count] = area->near[i];
             D_8006DC78[count + 1] = area->far[i];
             func_80015864(next, count + 2);
@@ -1193,7 +1425,8 @@ void func_80015864(Area* area, u32 count) {
 }
 
 /* Set the speed of an actor to walk to a point. */
-void func_80015968(Actor* actor, DVECTOR target, s32 speed) {
+void func_80015968(Actor* actor, DVECTOR target, s32 speed)
+{
     u32 one, sixty;
     u32 fx, fy;
     u32 square, distance;
@@ -1207,16 +1440,22 @@ void func_80015968(Actor* actor, DVECTOR target, s32 speed) {
     func_8001D55C(120, &sixty);
     dx = target.vx - (actor->x >> 16);
     dy = target.vy - (actor->y >> 16);
-    if (dx < 0) {
+    if (dx < 0)
+    {
         signX = -1;
         dx = -dx;
-    } else {
+    }
+    else
+    {
         signX = 1;
     }
-    if (dy < 0) {
+    if (dy < 0)
+    {
         signY = -1;
         dy = -dy;
-    } else {
+    }
+    else
+    {
         signY = 1;
     }
     func_8001D55C(dx, &fx);
@@ -1234,7 +1473,8 @@ void func_80015968(Actor* actor, DVECTOR target, s32 speed) {
     func_8001D5A4(distance, time, &distance);
     func_8001D568(distance, &steps);
     actor->steps = steps;
-    do {
+    do
+    {
         func_8001D5A4(fx, distance, &fx);
         func_8001D5A4(fy, distance, &fy);
         func_8001D580(fx, one, &fx);
@@ -1249,8 +1489,10 @@ void func_80015968(Actor* actor, DVECTOR target, s32 speed) {
 }
 
 /* Start the walk of an actor to its target. */
-void func_80015BB8(Actor* actor) {
-    if (actor != D_80088D20.player && actor != D_80088D20.beavis) {
+void func_80015BB8(Actor* actor)
+{
+    if (actor != D_80088D20.player && actor != D_80088D20.beavis)
+    {
         func_80011BA0("FatalError: Object '%s' tried to Walk", actor->object);
         D_8005F6CC = 0;
         return;
@@ -1259,22 +1501,28 @@ void func_80015BB8(Actor* actor) {
     D_800604E4.vx = actor->x >> 16;
     D_800604E4.vy = actor->y >> 16;
     D_800604E8 = func_800147F8(D_800604E4);
-    if (D_800604E8 == NULL) {
+    if (D_800604E8 == NULL)
+    {
         func_80011BA0("FatalError: Object '%s' not in Walk Area (%d,%d)", actor->object, D_800604E4.vx, D_800604E4.vy);
         D_8005F6CC = 0;
         return;
     }
     D_800604DC = actor->target;
     D_800604E0 = func_800147F8(D_800604DC);
-    if (D_800604E0 == NULL) {
+    if (D_800604E0 == NULL)
+    {
         return;
     }
-    if (D_800604E8 != D_800604E0) {
+    if (D_800604E8 != D_800604E0)
+    {
         D_800604EC = -1;
         func_80015864(D_800604E8, 0);
-        if (D_800604EC >= 0) {
+        if (D_800604EC >= 0)
+        {
             D_800604DC = D_800604F0;
-        } else {
+        }
+        else
+        {
             D_800604DC = D_800604E4;
         }
     }
@@ -1282,21 +1530,27 @@ void func_80015BB8(Actor* actor) {
 }
 
 /* Look for any way to the target. */
-void func_80015D3C(Area* area, u32 count) {
+void func_80015D3C(Area* area, u32 count)
+{
     u32 i;
 
-    if (area == D_800604E0) {
+    if (area == D_800604E0)
+    {
         D_800604F4 = 1;
         return;
     }
-    if (D_800604C8->width > 320 && count > 20) {
+    if (D_800604C8->width > 320 && count > 20)
+    {
         return;
     }
     area->visited = 1;
-    for (i = 0; i < area->linkCount; i++) {
-        if (!area->links[i]->visited) {
+    for (i = 0; i < area->linkCount; i++)
+    {
+        if (!area->links[i]->visited)
+        {
             func_80015D3C(area->links[i], count + 2);
-            if (D_800604F4) {
+            if (D_800604F4)
+            {
                 return;
             }
         }
@@ -1305,7 +1559,8 @@ void func_80015D3C(Area* area, u32 count) {
 }
 
 /* Whether the player can walk to a point. */
-s32 func_80015E18(DVECTOR target) {
+s32 func_80015E18(DVECTOR target)
+{
     DVECTOR pos;
 
     D_800604F4 = 0;
@@ -1313,9 +1568,11 @@ s32 func_80015E18(DVECTOR target) {
     pos.vx = D_80088D20.player->x >> 16;
     pos.vy = D_80088D20.player->y >> 16;
     D_800604E8 = func_800147F8(pos);
-    if (D_800604E8 != NULL) {
+    if (D_800604E8 != NULL)
+    {
         D_800604E0 = func_800147F8(target);
-        if (D_800604E0 != NULL) {
+        if (D_800604E0 != NULL)
+        {
             func_80015D3C(D_800604E8, 0);
         }
     }
@@ -1323,13 +1580,15 @@ s32 func_80015E18(DVECTOR target) {
 }
 
 /* Run a command of an event. Returns 0 at the end of the list. */
-s32 func_80015EBC(VnmCommand* command) {
+s32 func_80015EBC(VnmCommand* command)
+{
     u32 i;
     Actor* placed;
     Actor* actor;
     VnmAnim* anim;
 
-    switch (command->op) {
+    switch (command->op)
+    {
         case CMD_MOVE:
             func_80015968(&D_80088D20.actors[command->object], command->pos, command->arg);
             break;
@@ -1343,15 +1602,19 @@ s32 func_80015EBC(VnmCommand* command) {
             break;
         case CMD_ANIM:
             actor = &D_80088D20.actors[command->object];
-            if (command->arg != 0) {
+            if (command->arg != 0)
+            {
                 anim = &D_800604C8->anims[command->arg];
-                if (command->time != 0 || anim != actor->animPtr) {
+                if (command->time != 0 || anim != actor->animPtr)
+                {
                     actor->frame = anim->count - 1;
                     actor->animPtr = anim;
                     actor->anim = command->arg;
                     actor->timer = 1;
                 }
-            } else {
+            }
+            else
+            {
                 actor->animPtr = NULL;
                 actor->anim = 0;
                 actor->timer = 0;
@@ -1364,7 +1627,8 @@ s32 func_80015EBC(VnmCommand* command) {
             func_800171C4();
             break;
         case CMD_SPEECH:
-            if (func_8001A65C(command->arg)) {
+            if (func_8001A65C(command->arg))
+            {
                 D_80088D20.speech[0] = command->arg;
                 D_80088D20.speech[3] = 1;
                 D_80088D20.speech[2] = 0;
@@ -1374,21 +1638,25 @@ s32 func_80015EBC(VnmCommand* command) {
             func_80012270(command->arg, 0, 0);
             break;
         case CMD_LOOP_START:
-            for (i = 0; D_800604C8->loops[i].sound != command->arg; i++) {
+            for (i = 0; D_800604C8->loops[i].sound != command->arg; i++)
+            {
             }
-            if (!D_80088D20.loops[i]) {
+            if (!D_80088D20.loops[i])
+            {
                 D_80088D20.loops[i] = 1;
                 func_80012270(command->arg, 0, 1);
             }
             break;
         case CMD_LOOP_STOP:
-            for (i = 0; D_800604C8->loops[i].sound != command->arg; i++) {
+            for (i = 0; D_800604C8->loops[i].sound != command->arg; i++)
+            {
             }
             D_80088D20.loops[i] = 0;
             func_800122EC(command->arg);
             break;
         case CMD_END:
-            if (D_80088D20.speech[0]) {
+            if (D_80088D20.speech[0])
+            {
                 func_8001A7AC();
             }
             return 0;
@@ -1397,14 +1665,18 @@ s32 func_80015EBC(VnmCommand* command) {
 }
 
 /* Set the animation of an actor. */
-static inline void setAnim(Actor* actor, VnmAnim* anim, u32 index) {
-    if (anim != NULL) {
+static inline void setAnim(Actor* actor, VnmAnim* anim, u32 index)
+{
+    if (anim != NULL)
+    {
         actor->animPtr = anim;
         actor->anim = index;
         actor->frame = anim->count - 1;
         actor->animPtr = anim;
         actor->timer = 1;
-    } else {
+    }
+    else
+    {
         actor->animPtr = NULL;
         actor->anim = 0;
         actor->timer = 0;
@@ -1413,84 +1685,109 @@ static inline void setAnim(Actor* actor, VnmAnim* anim, u32 index) {
 }
 
 /* Animate a walking or standing actor. */
-void func_800161AC(Actor* actor) {
+void func_800161AC(Actor* actor)
+{
     s32 dx, dy;
     u8 direction;
     u32 index;
     VnmAnim* anim;
 
-    if (actor->steps != 0 && (actor->dx != 0 || actor->dy != 0)) {
+    if (actor->steps != 0 && (actor->dx != 0 || actor->dy != 0))
+    {
         dx = actor->dx;
         dy = actor->dy;
-        if (abs(dx) > abs(dy)) {
+        if (abs(dx) > abs(dy))
+        {
             direction = dx < 0 ? 2 : 6;
-        } else {
+        }
+        else
+        {
             direction = dy < 0 ? 4 : 0;
         }
         actor->direction = direction;
         index = actor->object->anims[D_8005F6F8[direction]];
         actor->turn = 0;
         actor->delay = 0;
-    } else {
+    }
+    else
+    {
         index = actor->object->anims[D_8005F6F0[actor->direction]];
     }
-    if (index != 0) {
+    if (index != 0)
+    {
         anim = &D_800604C8->anims[index];
-    } else {
+    }
+    else
+    {
         anim = NULL;
     }
-    if (anim != actor->animPtr) {
+    if (anim != actor->animPtr)
+    {
         setAnim(actor, anim, index);
     }
 }
 
 /* Turn an actor a step. */
-void func_800162E4(Actor* actor) {
+void func_800162E4(Actor* actor)
+{
     s32 turn;
     s8 step;
     u32 index;
     VnmAnim* anim;
 
-    if (actor->delay == 0) {
+    if (actor->delay == 0)
+    {
         turn = actor->turn & 0x7F;
         step = D_80045CC0[actor->direction][turn];
-        if (step != 0) {
+        if (step != 0)
+        {
             actor->direction = (actor->direction + step) & 7;
             index = actor->object->anims[D_8005F6F0[actor->direction]];
-            if (index == 0) {
+            if (index == 0)
+            {
                 func_80011BA0("Tried to turn Object without Turn Anim (0 DefaultAnimIndex)");
                 D_8005F6CC = 0;
                 return;
             }
             anim = &D_800604C8->anims[index];
-            if (anim == NULL) {
+            if (anim == NULL)
+            {
                 func_80011BA0("Tried to turn Object without Turn Anim (Anim NULL Ptr)");
                 D_8005F6CC = 0;
                 return;
             }
             actor->delay = 4;
             setAnim(actor, anim, index);
-        } else {
+        }
+        else
+        {
             actor->turn = 0;
         }
-    } else {
+    }
+    else
+    {
         actor->delay--;
     }
 }
 
 /* Find the direction of each actor from its animation. */
-void func_800163F4() {
+void func_800163F4()
+{
     u32 i;
     s32 n;
     Actor* actor;
 
     n = D_800604C8->objectCount;
     actor = D_80088D20.actors;
-    while (n != 0) {
+    while (n != 0)
+    {
         actor->direction = 0;
-        if (actor->animPtr != NULL) {
-            for (i = 0; i < 12; i++) {
-                if (actor->object->anims[i] == actor->anim) {
+        if (actor->animPtr != NULL)
+        {
+            for (i = 0; i < 12; i++)
+            {
+                if (actor->object->anims[i] == actor->anim)
+                {
                     actor->direction = D_80045D00[i];
                     break;
                 }
@@ -1502,111 +1799,151 @@ void func_800163F4() {
 }
 
 /* Bring the actors of the next event to where it starts. Returns 1 when they are there. */
-s32 func_80016484() {
+s32 func_80016484()
+{
     u32 i, j;
     s32 ready;
     VnmCommand* command;
     Actor* actor;
     DVECTOR pos;
 
-    if (D_8006072C == 0) {
-        for (command = D_80088D20.event->commands; command->time == 0; command++) {
-            if (command->op == CMD_PLACE || command->op == CMD_ANIM) {
-                for (i = 0; i < D_8006072C; i++) {
-                    if (D_8008DB58[i] == command->object) {
+    if (D_8006072C == 0)
+    {
+        for (command = D_80088D20.event->commands; command->time == 0; command++)
+        {
+            if (command->op == CMD_PLACE || command->op == CMD_ANIM)
+            {
+                for (i = 0; i < D_8006072C; i++)
+                {
+                    if (D_8008DB58[i] == command->object)
+                    {
                         break;
                     }
                 }
-                if (i == D_8006072C) {
+                if (i == D_8006072C)
+                {
                     D_8006072C++;
                     D_8008DB58[i] = command->object;
                 }
-                if (command->op == CMD_PLACE) {
+                if (command->op == CMD_PLACE)
+                {
                     D_80150B78[i] = command->pos;
-                } else if (command->arg != 0) {
+                }
+                else if (command->arg != 0)
+                {
                     D_80164BF8[i] = &D_800604C8->anims[command->arg];
                     D_8016AF38[i] = command->arg;
-                } else {
+                }
+                else
+                {
                     D_80164BF8[i] = NULL;
                     D_8016AF38[i] = 0;
                 }
             }
-            if (command->op == CMD_BACKGROUND) {
+            if (command->op == CMD_BACKGROUND)
+            {
                 D_80088D20.background = command->arg;
                 D_80088D20.scrollTarget = D_800604C8->backgrounds[command->arg].scroll;
             }
         }
         i = 0;
-        while (i < D_8006072C) {
-            if (D_80088D20.actors[D_8008DB58[i]].animPtr == NULL) {
+        while (i < D_8006072C)
+        {
+            if (D_80088D20.actors[D_8008DB58[i]].animPtr == NULL)
+            {
                 D_8006072C--;
-                for (j = i; j < D_8006072C; j++) {
+                for (j = i; j < D_8006072C; j++)
+                {
                     D_8008DB58[j] = D_8008DB58[j + 1];
                     D_80150B78[j] = D_80150B78[j + 1];
                     D_80164BF8[j] = D_80164BF8[j + 1];
                     D_8016AF38[j] = D_8016AF38[j + 1];
                 }
-            } else {
+            }
+            else
+            {
                 i++;
             }
         }
-        for (i = 0; i < D_8006072C; i++) {
+        for (i = 0; i < D_8006072C; i++)
+        {
             D_80088D20.actors[D_8008DB58[i]].steps = 0;
             D_80088D20.actors[D_8008DB58[i]].turn = 0;
         }
     }
     ready = 1;
-    for (i = 0; i < D_8006072C; i++) {
+    for (i = 0; i < D_8006072C; i++)
+    {
         actor = &D_80088D20.actors[D_8008DB58[i]];
-        if (actor->target.vx != -1) {
+        if (actor->target.vx != -1)
+        {
             ready = 0;
-        } else {
+        }
+        else
+        {
             pos.vx = actor->x >> 16;
             pos.vy = actor->y >> 16;
-            if (pos.vx != D_80150B78[i].vx || pos.vy != D_80150B78[i].vy) {
+            if (pos.vx != D_80150B78[i].vx || pos.vy != D_80150B78[i].vy)
+            {
                 actor->target = D_80150B78[i];
                 ready = 0;
-            } else if (actor->steps == 0) {
-                for (j = 0; j < 8 && actor->turn == 0; j++) {
-                    if (actor->object->anims[D_8005F6F0[j]] == D_8016AF38[i] && j != actor->direction) {
+            }
+            else if (actor->steps == 0)
+            {
+                for (j = 0; j < 8 && actor->turn == 0; j++)
+                {
+                    if (actor->object->anims[D_8005F6F0[j]] == D_8016AF38[i] && j != actor->direction)
+                    {
                         actor->turn = j | 0x80;
                     }
                 }
             }
         }
-        if (actor->turn != 0) {
+        if (actor->turn != 0)
+        {
             ready = 0;
         }
     }
-    if (ready) {
+    if (ready)
+    {
         D_8006072C = 0;
     }
     return ready;
 }
 
 /* Run a frame of the scene. */
-void func_80016978() {
+void func_80016978()
+{
     DVECTOR pos;
     u32 i, j, k;
     s32 run;
     Actor* actor;
 
-    if (D_80088D20.event != NULL) {
+    if (D_80088D20.event != NULL)
+    {
         run = 1;
-        if (D_80088D20.eventFrame == 0) {
+        if (D_80088D20.eventFrame == 0)
+        {
             run = func_80016484();
-            if (run) {
+            if (run)
+            {
                 D_80088D20.command = D_80088D20.event->commands;
             }
         }
-        if (run) {
-            while (D_80088D20.eventFrame == D_80088D20.command->time) {
-                if (func_80015EBC(D_80088D20.command)) {
+        if (run)
+        {
+            while (D_80088D20.eventFrame == D_80088D20.command->time)
+            {
+                if (func_80015EBC(D_80088D20.command))
+                {
                     D_80088D20.command++;
-                } else {
+                }
+                else
+                {
                     D_80088D20.state = 0;
                     func_80017B08(D_80088D20.event->effect);
-                    if (D_80088D20.state == 4) {
+                    if (D_80088D20.state == 4)
+                    {
                         func_800172C4();
                     }
                     D_80088D20.event = NULL;
@@ -1617,14 +1954,19 @@ void func_80016978() {
                     break;
                 }
             }
-            if (D_80088D20.event != NULL) {
+            if (D_80088D20.event != NULL)
+            {
                 D_80088D20.eventFrame++;
-            } else {
+            }
+            else
+            {
                 D_80088D20.targetKind = 1;
                 D_80088D20.target = 0;
                 D_80088D20.cursorSprite = 0;
-                for (i = 0; i < D_800604C8->eventCount; i++) {
-                    if (func_800177F4(D_800604C8->events[i].cond)) {
+                for (i = 0; i < D_800604C8->eventCount; i++)
+                {
+                    if (func_800177F4(D_800604C8->events[i].cond))
+                    {
                         D_80088D20.event = &D_800604C8->events[i];
                         D_80088D20.state = 3;
                         break;
@@ -1635,11 +1977,15 @@ void func_80016978() {
     }
     i = D_800604C8->objectCount;
     actor = D_80088D20.actors;
-    while (i != 0) {
-        if (actor->target.vx != -1) {
-            if (actor->steps == 0) {
+    while (i != 0)
+    {
+        if (actor->target.vx != -1)
+        {
+            if (actor->steps == 0)
+            {
                 func_80015BB8(actor);
-                if (actor->steps == 0) {
+                if (actor->steps == 0)
+                {
                     actor->target.vx = -1;
                     actor->dx = 0;
                     actor->dy = 0;
@@ -1647,24 +1993,31 @@ void func_80016978() {
             }
             func_800161AC(actor);
         }
-        if (actor->steps != 0 && actor->turn == 0) {
+        if (actor->steps != 0 && actor->turn == 0)
+        {
             actor->x += actor->dx;
             actor->y += actor->dy;
             actor->steps--;
         }
-        if (actor->turn != 0) {
+        if (actor->turn != 0)
+        {
             func_800162E4(actor);
         }
-        if (actor == D_80088D20.player && actor->target.vx != -1) {
-            for (j = 0; j < D_80088D20.autoEventCount; j++) {
-                if (func_800177F4(D_80088D20.autoEvents[j]->cond) && D_80088D20.event != D_80088D20.autoEvents[j]) {
+        if (actor == D_80088D20.player && actor->target.vx != -1)
+        {
+            for (j = 0; j < D_80088D20.autoEventCount; j++)
+            {
+                if (func_800177F4(D_80088D20.autoEvents[j]->cond) && D_80088D20.event != D_80088D20.autoEvents[j])
+                {
                     D_80088D20.state = 3;
                     D_80088D20.event = D_80088D20.autoEvents[j];
                     D_80088D20.eventFrame = 0;
                     D_80088D20.command = NULL;
                     D_8006072C = 0;
-                    for (j = 0; j < D_800604C8->objectCount; j++) {
-                        if (D_80088D20.actors[j].target.vx != -1) {
+                    for (j = 0; j < D_800604C8->objectCount; j++)
+                    {
+                        if (D_80088D20.actors[j].target.vx != -1)
+                        {
                             D_80088D20.actors[j].target.vx = -1;
                             D_80088D20.actors[j].steps = 0;
                         }
@@ -1673,11 +2026,14 @@ void func_80016978() {
                 }
             }
         }
-        if (actor->animPtr != NULL) {
+        if (actor->animPtr != NULL)
+        {
             actor->timer--;
-            if (actor->timer == 0) {
+            if (actor->timer == 0)
+            {
                 actor->frame++;
-                if (actor->frame == actor->animPtr->count) {
+                if (actor->frame == actor->animPtr->count)
+                {
                     actor->frame = 0;
                 }
                 actor->timer = actor->animPtr->durations[actor->frame];
@@ -1686,22 +2042,29 @@ void func_80016978() {
         i--;
         actor++;
     }
-    if (D_80088D20.event == NULL && D_80088D20.player != NULL) {
+    if (D_80088D20.event == NULL && D_80088D20.player != NULL)
+    {
         pos.vx = D_80088D20.player->x >> 16;
         pos.vy = D_80088D20.player->y >> 16;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < 8; i++)
+        {
             if (D_800604C8->backgrounds[D_80088D20.background].exit[i].w != 0
-                && IN_RECT(&pos, &D_800604C8->backgrounds[D_80088D20.background].exit[i])) {
-                if (D_80088D20.background != D_800604C8->backgrounds[D_80088D20.background].target[i]) {
+                && IN_RECT(&pos, &D_800604C8->backgrounds[D_80088D20.background].exit[i]))
+            {
+                if (D_80088D20.background != D_800604C8->backgrounds[D_80088D20.background].target[i])
+                {
                     j = D_80088D20.background;
                     D_80088D20.background = D_800604C8->backgrounds[D_80088D20.background].target[i];
                     D_80088D20.scrollTarget = D_800604C8->backgrounds[D_80088D20.background].scroll;
-                    for (k = 0; k < D_800604C8->eventCount; k++) {
-                        if (func_8001769C(D_800604C8->events[k].cond, j)) {
+                    for (k = 0; k < D_800604C8->eventCount; k++)
+                    {
+                        if (func_8001769C(D_800604C8->events[k].cond, j))
+                        {
                             D_80088D20.event = &D_800604C8->events[k];
                             D_80088D20.cursorSprite = 0;
                             D_80088D20.state = 3;
-                            if (D_80088D20.player != NULL) {
+                            if (D_80088D20.player != NULL)
+                            {
                                 D_80088D20.player->target.vx = -1;
                                 D_80088D20.player->steps = 0;
                             }
@@ -1714,31 +2077,42 @@ void func_80016978() {
             }
         }
     }
-    if (D_80088D20.scroll.vx < D_80088D20.scrollTarget.vx) {
+    if (D_80088D20.scroll.vx < D_80088D20.scrollTarget.vx)
+    {
         D_80088D20.scroll.vx++;
     }
-    if (D_80088D20.scroll.vx > D_80088D20.scrollTarget.vx) {
+    if (D_80088D20.scroll.vx > D_80088D20.scrollTarget.vx)
+    {
         D_80088D20.scroll.vx--;
     }
-    if (D_80088D20.scroll.vy < D_80088D20.scrollTarget.vy) {
+    if (D_80088D20.scroll.vy < D_80088D20.scrollTarget.vy)
+    {
         D_80088D20.scroll.vy++;
     }
-    if (D_80088D20.scroll.vy > D_80088D20.scrollTarget.vy) {
+    if (D_80088D20.scroll.vy > D_80088D20.scrollTarget.vy)
+    {
         D_80088D20.scroll.vy--;
     }
-    if (D_80088D20.speech[3] == 1) {
-        if (D_80088D20.speech[2] == D_80088D20.speech[1]) {
+    if (D_80088D20.speech[3] == 1)
+    {
+        if (D_80088D20.speech[2] == D_80088D20.speech[1])
+        {
             D_80088D20.speech[3] = 0;
             D_80088D20.speech[2] = 0;
-        } else {
+        }
+        else
+        {
             D_80088D20.speech[2]++;
         }
     }
-    if (D_80088D20.nextScene == 0 && D_80088D20.event == NULL && D_80088D20.player != NULL) {
+    if (D_80088D20.nextScene == 0 && D_80088D20.event == NULL && D_80088D20.player != NULL)
+    {
         pos.vx = D_80088D20.player->x >> 16;
         pos.vy = D_80088D20.player->y >> 16;
-        for (i = 0; i < D_800604C8->exitCount; i++) {
-            if (IN_RECT(&pos, &D_800604C8->exits[i].rect)) {
+        for (i = 0; i < D_800604C8->exitCount; i++)
+        {
+            if (IN_RECT(&pos, &D_800604C8->exits[i].rect))
+            {
                 D_80088D20.nextScene = D_800604C8->exits[i].scene;
                 break;
             }
@@ -1747,17 +2121,21 @@ void func_80016978() {
 }
 
 /* Start and stop the loops whose conditions have changed. */
-void func_800171C4() {
+void func_800171C4()
+{
     u32 i;
     s32 on;
 
-    for (i = 0; i < D_800604C8->loopCount; i++) {
+    for (i = 0; i < D_800604C8->loopCount; i++)
+    {
         on = func_800177F4(D_800604C8->loops[i].cond);
-        if (D_80088D20.loops[i] && !on) {
+        if (D_80088D20.loops[i] && !on)
+        {
             func_800122EC(D_800604C8->loops[i].sound);
             D_80088D20.loops[i] = 0;
         }
-        if (!D_80088D20.loops[i] && on) {
+        if (!D_80088D20.loops[i] && on)
+        {
             func_80012270(D_800604C8->loops[i].sound, 0, 1);
             D_80088D20.loops[i] = 1;
         }
@@ -1765,7 +2143,8 @@ void func_800171C4() {
 }
 
 /* Find the items that can be used. */
-void func_800172C4() {
+void func_800172C4()
+{
     u32 i;
     s32 item;
     u8* shown;
@@ -1773,14 +2152,17 @@ void func_800172C4() {
     D_80088D20.commandIndex = 0;
     i = 50;
     shown = D_80088D20.shownItems;
-    while (i != 0) {
+    while (i != 0)
+    {
         *shown = 0;
         i--;
         shown++;
     }
-    for (i = 0; i < D_800604C8->eventCount; i++) {
+    for (i = 0; i < D_800604C8->eventCount; i++)
+    {
         item = func_80017394(D_800604C8->events[i].cond);
-        if (item >= 0) {
+        if (item >= 0)
+        {
             D_80088D20.shownItems[item] = 1;
             D_80088D20.commandIndex++;
         }
@@ -1788,67 +2170,80 @@ void func_800172C4() {
 }
 
 /* Item that can be used on the selected one to start an event, or -1. */
-s32 func_80017394(VnmCond* conds) {
+s32 func_80017394(VnmCond* conds)
+{
     DVECTOR pos;
     u32 i;
     s32 item = -1;
 
-    for (i = 0; i < 8; i++) {
-        switch (conds[i].op) {
+    for (i = 0; i < 8; i++)
+    {
+        switch (conds[i].op)
+        {
             case COND_NONE:
                 break;
             case COND_FALSE:
             case 19:
                 return -1;
             case COND_VERB_OBJECT:
-                if (D_80088D20.verb != conds[i].a || D_80088D20.targetKind != 2 || D_80088D20.target != conds[i].b) {
+                if (D_80088D20.verb != conds[i].a || D_80088D20.targetKind != 2 || D_80088D20.target != conds[i].b)
+                {
                     return -1;
                 }
                 break;
             case COND_VERB_REGION:
-                if (D_80088D20.verb != conds[i].a || D_80088D20.targetKind != 3 || D_80088D20.target != conds[i].b) {
+                if (D_80088D20.verb != conds[i].a || D_80088D20.targetKind != 3 || D_80088D20.target != conds[i].b)
+                {
                     return -1;
                 }
                 break;
             case COND_ITEM_OBJECT:
                 if (D_80088D20.verb != 4 || D_80088D20.item != conds[i].a || D_80088D20.targetKind != 2
-                    || D_80088D20.target != conds[i].b) {
+                    || D_80088D20.target != conds[i].b)
+                {
                     return -1;
                 }
                 break;
             case COND_ITEM_REGION:
                 if (D_80088D20.verb != 4 || D_80088D20.item != conds[i].a || D_80088D20.targetKind != 3
-                    || D_80088D20.target != conds[i].b) {
+                    || D_80088D20.target != conds[i].b)
+                {
                     return -1;
                 }
                 break;
             case COND_HAS_ITEM:
-                if (!D_80088D20.items[conds[i].a]) {
+                if (!D_80088D20.items[conds[i].a])
+                {
                     return -1;
                 }
                 break;
             case COND_LACKS_ITEM:
-                if (D_80088D20.items[conds[i].a]) {
+                if (D_80088D20.items[conds[i].a])
+                {
                     return -1;
                 }
                 break;
             case COND_FLAG_SET:
-                if (!D_80088D20.flags[conds[i].b]) {
+                if (!D_80088D20.flags[conds[i].b])
+                {
                     return -1;
                 }
                 break;
             case COND_FLAG_CLEAR:
-                if (D_80088D20.flags[conds[i].b]) {
+                if (D_80088D20.flags[conds[i].b])
+                {
                     return -1;
                 }
                 break;
             case COND_FROM_SCENE:
-                if (D_80088D20.lastScene != conds[i].b) {
+                if (D_80088D20.lastScene != conds[i].b)
+                {
                     return -1;
                 }
                 break;
             case COND_ITEM_IS:
-                if (D_80088D20.item2 != conds[i].b) {
+                if (D_80088D20.item2 != conds[i].b)
+                {
                     return -1;
                 }
                 break;
@@ -1856,12 +2251,14 @@ s32 func_80017394(VnmCond* conds) {
                 item = conds[i].a;
                 break;
             case COND_BACKGROUND:
-                if (D_80088D20.background != conds[i].a) {
+                if (D_80088D20.background != conds[i].a)
+                {
                     return -1;
                 }
                 break;
             case COND_NOT_FROM_SCENE:
-                if (D_80088D20.lastScene == conds[i].b) {
+                if (D_80088D20.lastScene == conds[i].b)
+                {
                     return -1;
                 }
                 break;
@@ -1871,17 +2268,20 @@ s32 func_80017394(VnmCond* conds) {
                 pos.vx = D_80088D20.player->x >> 16;
                 pos.vy = D_80088D20.player->y >> 16;
 
-                if (!IN_RECT(&pos, &D_800604C8->regions[conds[i].b].rect)) {
+                if (!IN_RECT(&pos, &D_800604C8->regions[conds[i].b].rect))
+                {
                     return -1;
                 }
                 break;
             case COND_FIRST_VISIT:
-                if (D_80088D20.visited[D_80088D20.scene]) {
+                if (D_80088D20.visited[D_80088D20.scene])
+                {
                     return -1;
                 }
                 break;
             case COND_VISITED:
-                if (!D_80088D20.visited[D_80088D20.scene]) {
+                if (!D_80088D20.visited[D_80088D20.scene])
+                {
                     return -1;
                 }
                 break;
@@ -1891,55 +2291,67 @@ s32 func_80017394(VnmCond* conds) {
 }
 
 /* Whether an event starts when the background changes. */
-s32 func_8001769C(VnmCond* conds, s32 background) {
+s32 func_8001769C(VnmCond* conds, s32 background)
+{
     u32 i;
 
-    for (i = 0; i < 8; i++) {
-        switch (conds[i].op) {
+    for (i = 0; i < 8; i++)
+    {
+        switch (conds[i].op)
+        {
             case COND_NONE:
                 break;
             case COND_HAS_ITEM:
-                if (!D_80088D20.items[conds[i].a]) {
+                if (!D_80088D20.items[conds[i].a])
+                {
                     return 0;
                 }
                 break;
             case COND_LACKS_ITEM:
-                if (D_80088D20.items[conds[i].a]) {
+                if (D_80088D20.items[conds[i].a])
+                {
                     return 0;
                 }
                 break;
             case COND_FLAG_SET:
-                if (!D_80088D20.flags[conds[i].b]) {
+                if (!D_80088D20.flags[conds[i].b])
+                {
                     return 0;
                 }
                 break;
             case COND_FLAG_CLEAR:
-                if (D_80088D20.flags[conds[i].b]) {
+                if (D_80088D20.flags[conds[i].b])
+                {
                     return 0;
                 }
                 break;
             case COND_FROM_SCENE:
-                if (D_80088D20.lastScene != conds[i].b) {
+                if (D_80088D20.lastScene != conds[i].b)
+                {
                     return 0;
                 }
                 break;
             case COND_NOT_FROM_SCENE:
-                if (D_80088D20.lastScene == conds[i].b) {
+                if (D_80088D20.lastScene == conds[i].b)
+                {
                     return 0;
                 }
                 break;
             case COND_FIRST_VISIT:
-                if (D_80088D20.visited[D_80088D20.scene]) {
+                if (D_80088D20.visited[D_80088D20.scene])
+                {
                     return 0;
                 }
                 break;
             case COND_VISITED:
-                if (!D_80088D20.visited[D_80088D20.scene]) {
+                if (!D_80088D20.visited[D_80088D20.scene])
+                {
                     return 0;
                 }
                 break;
             case 19:
-                if (D_80088D20.background != conds[i].a || background != conds[i].b) {
+                if (D_80088D20.background != conds[i].a || background != conds[i].b)
+                {
                     return 0;
                 }
                 break;
@@ -1960,12 +2372,15 @@ s32 func_8001769C(VnmCond* conds, s32 background) {
 }
 
 /* Whether all conditions hold. */
-s32 func_800177F4(VnmCond* conds) {
+s32 func_800177F4(VnmCond* conds)
+{
     DVECTOR pos;
     u32 i;
 
-    for (i = 0; i < 8; i++) {
-        switch (conds[i].op) {
+    for (i = 0; i < 8; i++)
+    {
+        switch (conds[i].op)
+        {
             case COND_NONE:
                 break;
             case COND_FALSE:
@@ -1973,69 +2388,82 @@ s32 func_800177F4(VnmCond* conds) {
             case 19:
                 return 0;
             case COND_VERB_OBJECT:
-                if (D_80088D20.verb != conds[i].a || D_80088D20.targetKind != 2 || D_80088D20.target != conds[i].b) {
+                if (D_80088D20.verb != conds[i].a || D_80088D20.targetKind != 2 || D_80088D20.target != conds[i].b)
+                {
                     return 0;
                 }
                 break;
             case COND_VERB_REGION:
-                if (D_80088D20.verb != conds[i].a || D_80088D20.targetKind != 3 || D_80088D20.target != conds[i].b) {
+                if (D_80088D20.verb != conds[i].a || D_80088D20.targetKind != 3 || D_80088D20.target != conds[i].b)
+                {
                     return 0;
                 }
                 break;
             case COND_ITEM_OBJECT:
                 if (D_80088D20.verb != 4 || D_80088D20.item != conds[i].a || D_80088D20.targetKind != 2
-                    || D_80088D20.target != conds[i].b) {
+                    || D_80088D20.target != conds[i].b)
+                {
                     return 0;
                 }
                 break;
             case COND_ITEM_REGION:
                 if (D_80088D20.verb != 4 || D_80088D20.item != conds[i].a || D_80088D20.targetKind != 3
-                    || D_80088D20.target != conds[i].b) {
+                    || D_80088D20.target != conds[i].b)
+                {
                     return 0;
                 }
                 break;
             case COND_HAS_ITEM:
-                if (!D_80088D20.items[conds[i].a]) {
+                if (!D_80088D20.items[conds[i].a])
+                {
                     return 0;
                 }
                 break;
             case COND_LACKS_ITEM:
-                if (D_80088D20.items[conds[i].a]) {
+                if (D_80088D20.items[conds[i].a])
+                {
                     return 0;
                 }
                 break;
             case COND_FLAG_SET:
-                if (!D_80088D20.flags[conds[i].b]) {
+                if (!D_80088D20.flags[conds[i].b])
+                {
                     return 0;
                 }
                 break;
             case COND_FLAG_CLEAR:
-                if (D_80088D20.flags[conds[i].b]) {
+                if (D_80088D20.flags[conds[i].b])
+                {
                     return 0;
                 }
                 break;
             case COND_FROM_SCENE:
-                if (D_80088D20.lastScene != conds[i].b) {
+                if (D_80088D20.lastScene != conds[i].b)
+                {
                     return 0;
                 }
                 break;
             case COND_ITEM_IS:
-                if (D_80088D20.item2 != conds[i].b) {
+                if (D_80088D20.item2 != conds[i].b)
+                {
                     return 0;
                 }
                 break;
             case COND_ITEM_ITEM:
-                if (D_80088D20.targetKind != 4 || D_80088D20.target != conds[i].a) {
+                if (D_80088D20.targetKind != 4 || D_80088D20.target != conds[i].a)
+                {
                     return 0;
                 }
                 break;
             case COND_BACKGROUND:
-                if (D_80088D20.background != conds[i].a) {
+                if (D_80088D20.background != conds[i].a)
+                {
                     return 0;
                 }
                 break;
             case COND_NOT_FROM_SCENE:
-                if (D_80088D20.lastScene == conds[i].b) {
+                if (D_80088D20.lastScene == conds[i].b)
+                {
                     return 0;
                 }
                 break;
@@ -2043,17 +2471,20 @@ s32 func_800177F4(VnmCond* conds) {
                 pos.vx = D_80088D20.player->x >> 16;
                 pos.vy = D_80088D20.player->y >> 16;
 
-                if (!IN_RECT(&pos, &D_800604C8->regions[conds[i].b].rect)) {
+                if (!IN_RECT(&pos, &D_800604C8->regions[conds[i].b].rect))
+                {
                     return 0;
                 }
                 break;
             case COND_FIRST_VISIT:
-                if (D_80088D20.visited[D_80088D20.scene]) {
+                if (D_80088D20.visited[D_80088D20.scene])
+                {
                     return 0;
                 }
                 break;
             case COND_VISITED:
-                if (!D_80088D20.visited[D_80088D20.scene]) {
+                if (!D_80088D20.visited[D_80088D20.scene])
+                {
                     return 0;
                 }
                 break;
@@ -2063,11 +2494,14 @@ s32 func_800177F4(VnmCond* conds) {
 }
 
 /* Apply the effects of an event. */
-void func_80017B08(VnmEffect* effects) {
+void func_80017B08(VnmEffect* effects)
+{
     u32 i;
 
-    for (i = 0; i < 8; i++) {
-        switch (effects[i].op) {
+    for (i = 0; i < 8; i++)
+    {
+        switch (effects[i].op)
+        {
             case EFFECT_NONE:
                 break;
             case EFFECT_GIVE_ITEM:
@@ -2077,10 +2511,12 @@ void func_80017B08(VnmEffect* effects) {
                 break;
             case EFFECT_TAKE_ITEM:
                 D_80088D20.items[effects[i].a] = 0;
-                if (D_80088D20.item == effects[i].a) {
+                if (D_80088D20.item == effects[i].a)
+                {
                     D_80088D20.item = -1;
                 }
-                if (D_80088D20.verb == 4) {
+                if (D_80088D20.verb == 4)
+                {
                     D_80088D20.verb = 0;
                 }
                 break;
@@ -2101,7 +2537,8 @@ void func_80017B08(VnmEffect* effects) {
 }
 
 /* Turn the offsets in a loaded module into pointers. */
-void func_80017C18(VnmModule* module) {
+void func_80017C18(VnmModule* module)
+{
     u32 i;
     u32 base = (u32)module;
 
@@ -2120,19 +2557,22 @@ void func_80017C18(VnmModule* module) {
     RELOCATE(module->menuSprites);
     RELOCATE(module->sounds);
     RELOCATE(module->loops);
-    for (i = 0; i < module->animCount; i++) {
+    for (i = 0; i < module->animCount; i++)
+    {
         RELOCATE(module->anims[i].frames);
         RELOCATE(module->anims[i].durations);
         RELOCATE(module->anims[i].hit);
         RELOCATE(module->anims[i].base);
     }
-    for (i = 0; i < module->eventCount; i++) {
+    for (i = 0; i < module->eventCount; i++)
+    {
         RELOCATE(module->events[i].commands);
     }
 }
 
 /* Enter the next scene. */
-s32 func_80017DB8(s32 loops) {
+s32 func_80017DB8(s32 loops)
+{
     u32 i, j;
     u32 distance, nearest, background;
     s32 x;
@@ -2141,7 +2581,8 @@ s32 func_80017DB8(s32 loops) {
 
     func_8001A7AC();
     func_8001A9F4();
-    if (D_800604C8 != NULL) {
+    if (D_800604C8 != NULL)
+    {
         func_8001A8E8();
     }
     D_80088D20.state = 0;
@@ -2175,21 +2616,26 @@ s32 func_80017DB8(s32 loops) {
     memset(D_80088D20.autoEvents, 0, sizeof(D_80088D20.autoEvents));
     memset(D_80088D20.loops, 0, sizeof(D_80088D20.loops));
     memset(D_80088D20.actors, 0, sizeof(D_80088D20.actors));
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++)
+    {
         D_80088D20.actors[i].target.vx = -1;
         D_80088D20.actors[i].target.vy = -1;
     }
     memset(D_80088D20.shownItems, 0, sizeof(D_80088D20.shownItems));
     D_8006072C = 0;
     D_800604C8 = func_80011D0C(D_80088D20.nextScene);
-    if (D_800604C8 != NULL) {
+    if (D_800604C8 != NULL)
+    {
         D_80088D20.scene = D_80088D20.nextScene;
         D_80088D20.nextScene = 0;
-        for (i = 0; i < D_800604C8->objectCount; i++) {
+        for (i = 0; i < D_800604C8->objectCount; i++)
+        {
             D_80088D20.actors[i].object = &D_800604C8->objects[i];
         }
-        for (i = 0; i < D_800604C8->placementCount; i++) {
-            if (func_800177F4(D_800604C8->placements[i].cond)) {
+        for (i = 0; i < D_800604C8->placementCount; i++)
+        {
+            if (func_800177F4(D_800604C8->placements[i].cond))
+            {
                 actor = &D_80088D20.actors[D_800604C8->placements[i].object];
                 anim = &D_800604C8->anims[D_800604C8->placements[i].anim];
                 actor->frame = anim->count - 1;
@@ -2200,10 +2646,13 @@ s32 func_80017DB8(s32 loops) {
                 actor->y = D_800604C8->placements[i].y << 16;
             }
         }
-        if (D_800604C8->player != -1) {
+        if (D_800604C8->player != -1)
+        {
             D_80088D20.player = &D_80088D20.actors[D_800604C8->player];
-            for (i = 0; i < D_800604C8->objectCount; i++) {
-                if (strcmp(D_80088D20.actors[i].object->name, "Beavis") == 0) {
+            for (i = 0; i < D_800604C8->objectCount; i++)
+            {
+                if (strcmp(D_80088D20.actors[i].object->name, "Beavis") == 0)
+                {
                     D_80088D20.beavis = &D_80088D20.actors[i];
                     break;
                 }
@@ -2212,12 +2661,15 @@ s32 func_80017DB8(s32 loops) {
         func_800163F4();
         func_80014B78();
         background = 0;
-        if (D_80088D20.player != NULL) {
+        if (D_80088D20.player != NULL)
+        {
             x = (D_80088D20.player->x >> 16) - 160;
             nearest = 0xFFFFFF;
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++)
+            {
                 distance = abs(D_800604C8->backgrounds[i].scroll.vx - x);
-                if (distance < nearest) {
+                if (distance < nearest)
+                {
                     nearest = distance;
                     background = i;
                 }
@@ -2227,9 +2679,12 @@ s32 func_80017DB8(s32 loops) {
         D_80088D20.scroll = D_800604C8->backgrounds[background].scroll;
         D_80088D20.scrollTarget = D_800604C8->backgrounds[background].scroll;
         D_80088D20.autoEventCount = 0;
-        for (i = 0; i < D_800604C8->eventCount; i++) {
-            for (distance = 0; distance < 8; distance++) {
-                if (D_800604C8->events[i].cond[distance].op == COND_IN_REGION) {
+        for (i = 0; i < D_800604C8->eventCount; i++)
+        {
+            for (distance = 0; distance < 8; distance++)
+            {
+                if (D_800604C8->events[i].cond[distance].op == COND_IN_REGION)
+                {
                     D_80088D20.autoEvents[D_80088D20.autoEventCount] = &D_800604C8->events[i];
                     D_80088D20.autoEventCount++;
                 }
@@ -2238,11 +2693,14 @@ s32 func_80017DB8(s32 loops) {
         D_80088D20.targetKind = 1;
         D_80088D20.target = 0;
         D_80088D20.cursorSprite = 0;
-        for (i = 0; i < D_800604C8->eventCount; i++) {
-            if (func_800177F4(D_800604C8->events[i].cond)) {
+        for (i = 0; i < D_800604C8->eventCount; i++)
+        {
+            if (func_800177F4(D_800604C8->events[i].cond))
+            {
                 D_80088D20.event = &D_800604C8->events[i];
                 D_80088D20.state = 3;
-                for (i = 0; D_80088D20.event->commands[i].op != CMD_BACKGROUND; i++) {
+                for (i = 0; D_80088D20.event->commands[i].op != CMD_BACKGROUND; i++)
+                {
                 }
                 D_80088D20.background = D_80088D20.event->commands[i].arg;
                 D_80088D20.scroll = D_800604C8->backgrounds[D_80088D20.background].scroll;
@@ -2250,10 +2708,12 @@ s32 func_80017DB8(s32 loops) {
                 break;
             }
         }
-        if (loops) {
+        if (loops)
+        {
             func_800171C4();
         }
-        switch (D_80088D20.scene) {
+        switch (D_80088D20.scene)
+        {
             case 1:
                 func_80012364(6);
                 break;
@@ -2278,20 +2738,24 @@ u8 D_8005F714[4] = { 3, 0, 2, 1 };
 u8 D_8005F718[4] = { 15, 12, 14, 13 };
 
 /* Play a minigame. */
-void func_800184EC(s32 game) {
+void func_800184EC(s32 game)
+{
     s32 first = D_80088D20.scene != 44;
 
     func_80011D04();
-    if (D_80045D0C[game](first) && first && game == 0) {
+    if (D_80045D0C[game](first) && first && game == 0)
+    {
         D_80088D20.flags[42] = 1;
     }
 }
 
 /* Go to the next scene, which can also be a minigame or a movie. */
-s32 func_80018568() {
+s32 func_80018568()
+{
     u32 scene, last;
 
-    if (D_80088D20.nextScene >= 27U && D_80088D20.nextScene <= 30U) {
+    if (D_80088D20.nextScene >= 27U && D_80088D20.nextScene <= 30U)
+    {
         func_8001A7AC();
         func_8001A9F4();
         D_80088D20.visited[D_80088D20.scene] = 1;
@@ -2299,7 +2763,8 @@ s32 func_80018568() {
         scene = D_80088D20.scene;
         D_80088D20.scene = D_80088D20.nextScene;
         D_80088D20.nextScene = scene;
-        switch (D_80088D20.scene) {
+        switch (D_80088D20.scene)
+        {
             case 27:
                 D_80150BC8[2] = 1;
                 break;
@@ -2315,7 +2780,8 @@ s32 func_80018568() {
         }
         return 1;
     }
-    if (D_80088D20.nextScene >= 31U && D_80088D20.nextScene <= 43U) {
+    if (D_80088D20.nextScene >= 31U && D_80088D20.nextScene <= 43U)
+    {
         func_8001A7AC();
         func_8001A9F4();
         D_80088D20.visited[D_80088D20.scene] = 1;
@@ -2324,9 +2790,11 @@ s32 func_80018568() {
         D_80088D20.nextScene = D_80045D1C[D_8005F6DC - 1];
         return 1;
     }
-    if (D_80088D20.nextScene >= 100U) {
+    if (D_80088D20.nextScene >= 100U)
+    {
         last = D_80088D20.scene;
-        if (last == 45) {
+        if (last == 45)
+        {
             func_8001A9F4();
             D_8005F6DC = D_80088D20.nextScene;
             D_80088D20.scene = 49;
@@ -2337,10 +2805,12 @@ s32 func_80018568() {
     return func_80017DB8(1);
 }
 
-s32 func_8001873C() {
+s32 func_8001873C()
+{
     s32 r = 0;
 
-    if (D_800604C8 == NULL || D_80088D20.cursorSprite == D_800604C8->cursorSprites[9]) {
+    if (D_800604C8 == NULL || D_80088D20.cursorSprite == D_800604C8->cursorSprites[9])
+    {
         r = 1;
     }
     return r;

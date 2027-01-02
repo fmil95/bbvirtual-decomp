@@ -9,11 +9,13 @@
 #include "minigame.h"
 
 /* Insects: speed in a direction, and the food to protect. */
-typedef struct {
+typedef struct
+{
     s32 dx, dy;
 } Speed;
 
-typedef struct {
+typedef struct
+{
     Anim* anim;
     Anim* unk4;
     Anim* carried;
@@ -41,7 +43,8 @@ typedef struct {
 #define STATE_CARRIED 11
 #define STATE_GONE 13
 
-typedef struct {
+typedef struct
+{
     u32 kind;
     s32 x, y;       /* 16.16 */
     s32 depth;
@@ -70,25 +73,29 @@ typedef struct {
 
 #define FIXED(n) ((n) << 16)
 
-#define SET_ANIM(s, a)               \
-    (s).anim = a;                    \
-    (s).frame = 0;                   \
+#define SET_ANIM(s, a) \
+    (s).anim = a;      \
+    (s).frame = 0;     \
     (s).timer = (s).anim->durations[0];
 
-#define MOVE_CURSOR(_x, _y)          \
-    D_80060658[0].x = _x;            \
-    D_80060658[0].y = _y;            \
-    if (D_80060658[0].x >= 320) {    \
-        D_80060658[0].x = 319;       \
-    }                                \
-    if (D_80060658[0].y >= 240) {    \
-        D_80060658[0].y = 239;       \
-    }                                \
-    if (D_80060658[0].x < 0) {       \
-        D_80060658[0].x = 0;         \
-    }                                \
-    if (D_80060658[0].y < 0) {       \
-        D_80060658[0].y = 0;         \
+#define MOVE_CURSOR(_x, _y)     \
+    D_80060658[0].x = _x;       \
+    D_80060658[0].y = _y;       \
+    if (D_80060658[0].x >= 320) \
+    {                           \
+        D_80060658[0].x = 319;  \
+    }                           \
+    if (D_80060658[0].y >= 240) \
+    {                           \
+        D_80060658[0].y = 239;  \
+    }                           \
+    if (D_80060658[0].x < 0)    \
+    {                           \
+        D_80060658[0].x = 0;    \
+    }                           \
+    if (D_80060658[0].y < 0)    \
+    {                           \
+        D_80060658[0].y = 0;    \
     }
 
 extern s32 D_800779E0[5]; /* insects of each kind */

@@ -1,0 +1,26 @@
+# Allman braces. Apply with tools/format.sh.
+Language: Cpp
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 120
+BreakBeforeBraces: Allman
+PointerAlignment: Left
+DerivePointerAlignment: false
+IndentCaseLabels: true
+AllowShortFunctionsOnASingleLine: None
+AllowShortBlocksOnASingleLine: Never
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+AlignAfterOpenBracket: DontAlign
+BreakBeforeBinaryOperators: NonAssignment
+BinPackArguments: true
+AlignEscapedNewlines: Left
+AlignTrailingComments:
+  Kind: Leave
+Cpp11BracedListStyle: false
+SpaceAfterCStyleCast: false
+SortIncludes: Never
+ReflowComments: false

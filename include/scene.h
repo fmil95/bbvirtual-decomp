@@ -9,7 +9,8 @@
 #include "pst.h"
 
 /* An object of the scene. */
-typedef struct {
+typedef struct
+{
     u8 direction;
     u8 turn;  /* direction it is turning to */
     u8 delay;
@@ -26,7 +27,8 @@ typedef struct {
 } Actor;
 
 /* A line between two floor rectangles the player can cross. */
-typedef struct {
+typedef struct
+{
     s16 x, y;
     s16 length;
     u8 vertical;
@@ -34,7 +36,8 @@ typedef struct {
 } Edge;
 
 /* A floor rectangle and its neighbours. */
-typedef struct Area {
+typedef struct Area
+{
     VnmRect rect;
     u8 visited;
     u32 linkCount;
@@ -44,7 +47,8 @@ typedef struct Area {
 } Area;
 
 /* State of the adventure (saved to the memory card). */
-typedef struct {
+typedef struct
+{
     s32 unk0[9];
     u32 state;          /* 24 */
     u32 scene;          /* 28 */
@@ -81,12 +85,12 @@ typedef struct {
     s32 time;           /* 4924 */
 } GameState;
 
-#define LIST_SPRITE(_sprite, _x, _y, _depth)\
-    list[n].sprite = _sprite;               \
-    list[n].x = _x;                         \
-    list[n].y = _y;                         \
-    list[n].depth = _depth;                 \
-    list[n].brightness = brightness;        \
+#define LIST_SPRITE(_sprite, _x, _y, _depth) \
+    list[n].sprite = _sprite;                \
+    list[n].x = _x;                          \
+    list[n].y = _y;                          \
+    list[n].depth = _depth;                  \
+    list[n].brightness = brightness;         \
     n++
 
 #define RELOCATE(p) (p) = (void*)((u32)(p) + base)

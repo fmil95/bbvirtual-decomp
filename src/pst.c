@@ -9,40 +9,49 @@ PstPrint D_8005F7D0 = func_80019BE0; /* called with errors */
 
 s32 D_80060728; /* last error */
 
-void func_80019BE0(char* fmt, ...) {
+void func_80019BE0(char* fmt, ...)
+{
 }
 
-s32 func_80019BF8(PstModule* a, PstModule* b) {
+s32 func_80019BF8(PstModule* a, PstModule* b)
+{
     return a->spriteCount - b->spriteCount;
 }
 
-s32 func_80019C08(PstModule* module) {
+s32 func_80019C08(PstModule* module)
+{
     u32 i;
 
-    for (i = 0; i < 5; i++) {
-        if (module->magic[i] != "PSTL"[i]) {
+    for (i = 0; i < 5; i++)
+    {
+        if (module->magic[i] != "PSTL"[i])
+        {
             return 0;
         }
     }
     return module->version == 3;
 }
 
-s32 func_80019C54(void* ptr, s32 size) {
+s32 func_80019C54(void* ptr, s32 size)
+{
     PstModule* module = ptr;
     u8* pages;
 
     D_80060728 = 0;
-    if (module == NULL) {
+    if (module == NULL)
+    {
         D_80060728 = 5;
         D_8005F7D0("%s %s %s is zero", "PST_Error:", "PSTInitModule", "ModulePtr");
         return 0;
     }
-    if (!func_80019C08(module)) {
+    if (!func_80019C08(module))
+    {
         D_80060728 = 1;
         D_8005F7D0("%s %s Module is not a VnmSpriteModule", "PST_Error:", "PSTInitModule");
         return 0;
     }
-    if (!module->loaded) {
+    if (!module->loaded)
+    {
         module->loaded = 1;
         module->sprites = (PstSprite*)((u8*)module + (s32)module->sprites);
         module->map = (u16*)((u8*)module + (s32)module->map);
@@ -63,12 +72,14 @@ s32 func_80019C54(void* ptr, s32 size) {
 }
 
 /* Upload the textures. */
-void func_80019DE0(PstModule* module) {
+void func_80019DE0(PstModule* module)
+{
     RECT rect;
     s32 i;
     s32 x, y;
 
-    for (i = 0; (u32)i < module->pageCount; i++) {
+    for (i = 0; (u32)i < module->pageCount; i++)
+    {
         x = (i % 11) * 64 + 320;
         y = (i / 11) * 256;
         rect.x = x;
@@ -82,7 +93,8 @@ void func_80019DE0(PstModule* module) {
 }
 
 /* Upload the CLUTs. */
-void func_80019EFC(PstModule* module) {
+void func_80019EFC(PstModule* module)
+{
     s32 i = 0;
     s32 w = 256;
     RECT rect;
@@ -93,10 +105,12 @@ void func_80019EFC(PstModule* module) {
     rect.w = w;
     rect.h = h;
     LoadImage(&rect, module->cluts);
-    for (; i < module->cluts256; i++) {
+    for (; i < module->cluts256; i++)
+    {
         D_8006E1E8[i] = getClut(0, i + 480);
     }
-    for (i = 0; i < module->cluts16; i++) {
+    for (i = 0; i < module->cluts16; i++)
+    {
         s32 x = (i % 16) * 16;
         s32 y = i / 16 + 480;
         s32 row;
@@ -108,48 +122,58 @@ void func_80019EFC(PstModule* module) {
 }
 
 /* Draw a list of sprites, which also gets sorted. */
-s32 func_8001A014(DrawSprite* list, u32 count, void* ptr) {
+s32 func_8001A014(DrawSprite* list, u32 count, void* ptr)
+{
     PstModule* module;
     u32 i = 0;
     u32 used = 0;
 
-    if (D_8005F7C8 == NULL) {
+    if (D_8005F7C8 == NULL)
+    {
         return 0;
     }
     D_80060728 = 0;
     module = ptr;
-    if (module == NULL) {
+    if (module == NULL)
+    {
         D_80060728 = 5;
         D_8005F7D0("%s %s %s is zero", "PST_Error:", "PSTDraw", "ModulePtr");
         return 0;
     }
-    if (!func_80019C08(module)) {
+    if (!func_80019C08(module))
+    {
         D_80060728 = 1;
         D_8005F7D0("%s %s Module is not a VnmSpriteModule", "PST_Error:", "PSTDraw");
         return 0;
     }
-    if (!module->loaded) {
+    if (!module->loaded)
+    {
         D_80060728 = 2;
         D_8005F7D0("%s %s Module is uninitialized", "PST_Error:", "PSTDraw");
         return 0;
     }
-    if (list == NULL) {
+    if (list == NULL)
+    {
         D_80060728 = 5;
         D_8005F7D0("%s %s %s is zero", "PST_Error:", "PSTDraw", "DrawListPtr");
         return 0;
     }
-    for (; i < count - 1; i++) {
+    for (; i < count - 1; i++)
+    {
         s32 depth = list[i].depth;
         u32 best = i;
         u32 j;
 
-        for (j = i + 1; j < count; j++) {
-            if (depth < list[j].depth) {
+        for (j = i + 1; j < count; j++)
+        {
+            if (depth < list[j].depth)
+            {
                 depth = list[j].depth;
                 best = j;
             }
         }
-        if (i != best) {
+        if (i != best)
+        {
             DrawSprite tmp = list[i];
 
             list[i] = list[best];
@@ -157,7 +181,8 @@ s32 func_8001A014(DrawSprite* list, u32 count, void* ptr) {
         }
     }
     ClearOTag(&D_8005F7C8->ot, 1);
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < count; i++)
+    {
         PstSprite* sprite = &module->sprites[list[i].sprite];
         u8 brightness = list[i].brightness;
         s32 x = list[i].x + sprite->x;
@@ -165,17 +190,21 @@ s32 func_8001A014(DrawSprite* list, u32 count, void* ptr) {
         s32 cell = sprite->map;
         s32 row, col;
 
-        for (row = 0; row < sprite->h; row++) {
-            for (col = 0; col < sprite->w; col++, cell++) {
+        for (row = 0; row < sprite->h; row++)
+        {
+            for (col = 0; col < sprite->w; col++, cell++)
+            {
                 u16 num = module->map[cell];
 
-                if (num != 0) {
+                if (num != 0)
+                {
                     PstPrim* prim;
                     PstTile* tile;
                     DR_TPAGE* mode;
                     u32* ot;
 
-                    if (D_8005F7C8->count < used) {
+                    if (D_8005F7C8->count < used)
+                    {
                         break;
                     }
                     prim = &D_8005F7C8->prims[used];
@@ -201,58 +230,73 @@ s32 func_8001A014(DrawSprite* list, u32 count, void* ptr) {
     return 1;
 }
 
-void func_8001A4B4() {
-    if (D_8005F7C8 != NULL) {
+void func_8001A4B4()
+{
+    if (D_8005F7C8 != NULL)
+    {
         DrawOTag(&D_8005F7C8->ot);
     }
 }
 
-void func_8001A4DC() {
-    if (D_8005F7C8 != NULL) {
+void func_8001A4DC()
+{
+    if (D_8005F7C8 != NULL)
+    {
         PstBuffer* buffer = D_8005F7C8;
 
-        if (buffer == &D_8006E178[0]) {
+        if (buffer == &D_8006E178[0])
+        {
             buffer++;
         }
         D_8005F7C8 = buffer;
     }
 }
 
-void func_8001A50C() {
+void func_8001A50C()
+{
     ClearOTag(&D_8006E178[0].ot, 1);
     ClearOTag(&D_8006E178[1].ot, 1);
 }
 
-void func_8001A54C(s32 arg0) {
+void func_8001A54C(s32 arg0)
+{
     D_8005F7CC = arg0;
 }
 
 /* Read a file from the disc. */
-u32* func_8001A558(char* name, u32* buf, u32 size) {
+u32* func_8001A558(char* name, u32* buf, u32 size)
+{
     DslFILE file;
     u8 result[8];
     s32 left;
     u32 sectors;
 
-    if (DsSearchFile(&file, name) == NULL) {
+    if (DsSearchFile(&file, name) == NULL)
+    {
         return NULL;
     }
     sectors = (file.size + 0x7FF) >> 11;
-    if (size < sectors << 11) {
+    if (size < sectors << 11)
+    {
         return NULL;
     }
 retry:
-    while (DsRead(&file.pos, sectors, buf, 0x80) == 0) {
+    while (DsRead(&file.pos, sectors, buf, 0x80) == 0)
+    {
     }
-    while (1) {
+    while (1)
+    {
         left = DsReadSync(result);
-        if (left < 0 && (DsStatus() & DslStatShellOpen)) {
-            while (DsSystemStatus() == 2) {
+        if (left < 0 && (DsStatus() & DslStatShellOpen))
+        {
+            while (DsSystemStatus() == 2)
+            {
                 VSync(0);
             }
             goto retry;
         }
-        if (left <= 0) {
+        if (left <= 0)
+        {
             break;
         }
         VSync(0);

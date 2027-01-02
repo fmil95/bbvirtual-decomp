@@ -18,7 +18,8 @@
 #define KIND_RETURN 7 /* ball shot back */
 #define KIND_BUTTON 2 /* on the title screen */
 
-typedef struct {
+typedef struct
+{
     s32 kind;
     s32 x, y;
     s32 unkC[2];
@@ -40,50 +41,56 @@ typedef struct {
 #define SCREEN_OVER_A 2
 
 /* Blink, and then disappear. */
-#define BLINK(hit)                                \
-    if (D_8006053C[i].state == hit) {             \
-        D_8006053C[i].wait--;                     \
-        if (D_8006053C[i].wait & 1) {             \
-            list[n].y = 600;                      \
-        }                                         \
-        if (D_8006053C[i].wait == 0) {            \
-            D_8006053C[i].kind = KIND_NONE;       \
-        }                                         \
+#define BLINK(hit)                          \
+    if (D_8006053C[i].state == hit)         \
+    {                                       \
+        D_8006053C[i].wait--;               \
+        if (D_8006053C[i].wait & 1)         \
+        {                                   \
+            list[n].y = 600;                \
+        }                                   \
+        if (D_8006053C[i].wait == 0)        \
+        {                                   \
+            D_8006053C[i].kind = KIND_NONE; \
+        }                                   \
     }
 
 /* Move a ball. */
-#define MOVE(i)                                     \
-    D_8006053C[i].fx -= D_8006053C[i].dx;           \
-    D_8006053C[i].x = D_8006053C[i].fx;             \
-    D_8006053C[i].fy -= D_8006053C[i].dy;           \
+#define MOVE(i)                           \
+    D_8006053C[i].fx -= D_8006053C[i].dx; \
+    D_8006053C[i].x = D_8006053C[i].fx;   \
+    D_8006053C[i].fy -= D_8006053C[i].dy; \
     D_8006053C[i].y = D_8006053C[i].fy;
 
-#define BALL_HIT_VARS                       \
-    VnmRect* box;                           \
-    VnmRect* box2;                          \
-    s32 ax0, ax1, ay0, ay1;                 \
-    s32 x0, x1, y0, y1;                     \
+#define BALL_HIT_VARS       \
+    VnmRect* box;           \
+    VnmRect* box2;          \
+    s32 ax0, ax1, ay0, ay1; \
+    s32 x0, x1, y0, y1;     \
     s32 n;
 
 /* Look for a ball hitting sprite i. */
-#define FOR_EACH_BALL(i, _hitboxes)                 \
-    box = _hitboxes[D_8006053C[i].frame];           \
-    ax0 = D_8006053C[i].x + box->x;                 \
-    ax1 = ax0 + box->w;                             \
-    ay0 = D_8006053C[i].y + box->y;                 \
-    ay1 = ay0 + box->h;                             \
-    do {                                            \
+#define FOR_EACH_BALL(i, _hitboxes)                      \
+    box = _hitboxes[D_8006053C[i].frame];                \
+    ax0 = D_8006053C[i].x + box->x;                      \
+    ax1 = ax0 + box->w;                                  \
+    ay0 = D_8006053C[i].y + box->y;                      \
+    ay1 = ay0 + box->h;                                  \
+    do                                                   \
+    {                                                    \
         box2 = D_800472DC.hitboxes[D_8006053C[n].frame]; \
-        x0 = D_8006053C[n].x + box2->x;             \
-        x1 = x0 + box2->w;                          \
-        y0 = D_8006053C[n].y + box2->y;             \
+        x0 = D_8006053C[n].x + box2->x;                  \
+        x1 = x0 + box2->w;                               \
+        y0 = D_8006053C[n].y + box2->y;                  \
         y1 = y0 + box2->h;
 
 #define HIT (x1 >= ax0 && ax1 >= x0 && y1 >= ay0 && ay1 >= y0)
 
+/* clang-format off */
 #define END_FOR_EACH_BALL                           \
         n++;                                        \
     } while (func_8002170C(&n));
+/* clang-format on */
 
 /* Defined in minigame_a.c */
 extern VnmRect D_8005F800;
